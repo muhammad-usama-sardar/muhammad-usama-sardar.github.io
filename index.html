@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vulnerabilities | Security Research &amp; Advisories</title>
+  <!-- Google Fonts: Inter & JetBrains Mono for crisp academic/technical typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            brand: {
+              red: '#DC0018',
+              dark: '#111827',
+              slate: '#334155',
+              subtle: '#F8FAFC',
+              border: '#E2E8F0',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar and subtle transitions */
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1E293B;
+      background-color: #FFFFFF;
+      -webkit-font-smoothing: antialiased;
+    }
+    .cvss-bar {
+      transition: height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, transform 0.2s ease;
+    }
+    .cvss-bar:hover {
+      transform: translateY(-2px);
+    }
+    /* Custom subtle scrollbar for code blocks */
+    pre::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    pre::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-white text-slate-800">
+
+  <!-- Top Swiss-Style Minimal Research Navigation Bar -->
+  <header class="border-b border-slate-200 bg-white sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Minimal Text Header Identity -->
+        <div class="flex items-center">
+          <a href="#" class="flex flex-col group focus:outline-none">
+            <span class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 group-hover:text-brand-red transition-colors">
+              Early Attestation Vulnerabilities
+            </span>
+            <span class="text-[11px] text-slate-500 hidden sm:inline leading-none mt-0.5">
+              Early Attestation Ecosystem · CVEs, GHSAs &amp; EUVDs
+            </span>
+          </a>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+          <a href="#overview" onclick="switchNavToast('Home')" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
+            Home
+          </a>
+          <a href="#projects" onclick="switchNavToast('Projects')" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
+            Projects
+          </a>
+          <a href="#publications" onclick="switchNavToast('Publications')" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
+            Publications
+          </a>
+          <a href="#vulnerabilities" class="text-slate-900 font-semibold py-5 border-b-2 border-brand-red">
+            Vulnerabilities
+          </a>
+        </nav>
+
+        <!-- GitHub Pages Setup / Add CVE Action Button -->
+        <div class="flex items-center gap-2">
+          <button
+            onclick="openEatModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-colors cursor-pointer"
+          >
+            <span>EAT &amp; Draft Notes</span>
+          </button>
+          <button
+            onclick="openSetupModal()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 hover:border-slate-400 transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4 text-slate-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+            </svg>
+            <span>GitHub Pages Setup / JSON</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="vulnerabilities" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+    <!-- Breadcrumb -->
+    <nav class="text-xs text-slate-500 mb-4 flex items-center gap-1.5" aria-label="Breadcrumb">
+      <span>Projects</span>
+      <span>/</span>
+      <span class="text-slate-900 font-medium">Vulnerabilities</span>
+    </nav>
+
+    <!-- Page Title & Responsible Disclosure Intro -->
+    <section class="mb-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-3">
+            Vulnerabilities
+          </h1>
+          <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Security advisories, CVEs, GitHub Security Advisories (GHSAs), and EU Vulnerability Database (EUVD) entries documented in <span class="font-mono text-xs sm:text-sm text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">draft-intra-handshake-fail</span> across early (intra-handshake) attestation and confidential computing research.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CVSS Base Score Distribution Interactive Visualization -->
+    <section class="mb-8 bg-slate-50/70 border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-900 uppercase tracking-wider">
+            CVSS v3.1 Base Score Distribution
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Click any score bucket (0–10) to filter advisories by exact score range, or click again to clear.
+          </p>
+        </div>
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span> Low (0.1–3.9)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span> Medium (4.0–6.9)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-orange-500"></span> High (7.0–8.9)
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-rose-600"></span> Critical (9.0–10.0)
+          </span>
+        </div>
+      </div>
+
+      <!-- Bar Chart Container -->
+      <div class="relative pt-4 pb-1">
+        <div id="cvssChartGrid" class="grid grid-cols-11 gap-1.5 sm:gap-3 items-end h-36 border-b border-slate-300 px-1 sm:px-4">
+          <!-- Bars rendered dynamically by JS -->
+        </div>
+        <!-- X-axis labels (0 to 10) -->
+        <div id="cvssChartLabels" class="grid grid-cols-11 gap-1.5 sm:gap-3 text-center mt-2 px-1 sm:px-4 text-xs font-mono text-slate-600">
+          <!-- Labels rendered dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Active Score Bucket Indicator -->
+      <div id="scoreFilterBanner" class="hidden mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+        <span class="text-slate-700 font-medium" id="scoreFilterText"></span>
+        <button onclick="clearScoreBucket()" class="text-brand-red hover:underline font-medium cursor-pointer">
+          Clear score filter
+        </button>
+      </div>
+    </section>
+
+    <!-- Search, Severity Filter Pills, and Sort Controls -->
+    <section class="mb-5 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-grow max-w-xl">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search ID, title, product/vendor, finders, or research/draft..."
+            class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-500 transition"
+          />
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
+            title="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="flex items-center gap-2 self-start lg:self-auto">
+          <label for="sortSelect" class="text-xs font-medium text-slate-500 whitespace-nowrap">Sort by:</label>
+          <select
+            id="sortSelect"
+            class="text-sm bg-white border border-slate-300 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900/10 focus:border-slate-500 cursor-pointer"
+          >
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="cvss-desc">CVSS score high to low</option>
+            <option value="cvss-asc">CVSS score low to high</option>
+            <option value="id-asc">Identifier A–Z</option>
+            <option value="product-asc">Component/Vendor A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Identifier Type Pills, Severity Pills & Result Count -->
+      <div class="flex flex-col gap-2.5 pt-1">
+        <div class="flex flex-wrap items-center gap-2" id="typePills">
+          <span class="text-xs font-medium text-slate-500 mr-1">Type:</span>
+          <button data-type="ALL" class="type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white">
+            All IDs <span class="ml-1 opacity-80" id="type-count-ALL">0</span>
+          </button>
+          <button data-type="CVE" class="type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            CVE <span class="ml-1 opacity-75" id="type-count-CVE">0</span>
+          </button>
+          <button data-type="GHSA" class="type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            GHSA <span class="ml-1 opacity-75" id="type-count-GHSA">0</span>
+          </button>
+          <button data-type="EUVD" class="type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            EUVD <span class="ml-1 opacity-75" id="type-count-EUVD">0</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2" id="severityPills">
+            <span class="text-xs font-medium text-slate-500 mr-1">Severity:</span>
+            <button data-severity="ALL" class="severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white">
+              All <span class="ml-1 opacity-80" id="count-ALL">0</span>
+            </button>
+            <button data-severity="Critical" class="severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Critical <span class="ml-1 opacity-75" id="count-Critical">0</span>
+            </button>
+            <button data-severity="High" class="severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              High <span class="ml-1 opacity-75" id="count-High">0</span>
+            </button>
+            <button data-severity="Medium" class="severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Medium <span class="ml-1 opacity-75" id="count-Medium">0</span>
+            </button>
+            <button data-severity="Low" class="severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+              Low <span class="ml-1 opacity-75" id="count-Low">0</span>
+            </button>
+          </div>
+
+          <div class="text-xs text-slate-500 font-medium" id="resultsCountText">
+            Showing 0 vulnerabilities
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vulnerabilities Data Table -->
+    <section class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-left">
+          <thead class="bg-slate-50/90 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <tr>
+              <th scope="col" class="py-3.5 pl-4 pr-3 sm:pl-6 w-32">Published</th>
+              <th scope="col" class="py-3.5 px-3 w-44">CVE</th>
+              <th scope="col" class="py-3.5 px-3">Title</th>
+              <th scope="col" class="py-3.5 px-3 w-52">Product</th>
+              <th scope="col" class="py-3.5 pl-3 pr-4 sm:pr-6 w-36 text-right">Severity</th>
+            </tr>
+          </thead>
+          <tbody id="cveTableBody" class="divide-y divide-slate-200 text-sm bg-white">
+            <!-- Table rows populated via JavaScript -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden py-14 px-4 text-center">
+        <svg class="mx-auto h-10 w-10 text-slate-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <h3 class="text-sm font-semibold text-slate-900">No matching vulnerabilities found</h3>
+        <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
+          Try clearing your search terms, severity filter, or CVSS score selection.
+        </p>
+        <button onclick="resetAllFilters()" class="mt-4 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          Reset all filters
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-slate-200 bg-slate-50/60 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+        <span>Security Research &amp; Coordinated Vulnerability Disclosure</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">CVE.org</a>
+        <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">NVD Database</a>
+        <a href="https://www.first.org/cvss/v3.1/specification-document" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">CVSS v3.1 Spec</a>
+        <button onclick="openSetupModal()" class="text-slate-700 font-medium hover:text-brand-red transition cursor-pointer">
+          Host on GitHub Pages
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Advisory Detail Modal -->
+  <div id="advisoryModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <!-- Backdrop -->
+      <div onclick="closeAdvisoryModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <!-- Modal Panel -->
+      <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl w-full border border-slate-200">
+        <div class="px-6 py-5 border-b border-slate-200 flex items-start justify-between gap-4">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span id="modalCveBadge" class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded bg-slate-100 text-slate-800 border border-slate-200"></span>
+              <span id="modalSeverityBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full"></span>
+              <span id="modalDateText" class="text-xs text-slate-500"></span>
+            </div>
+            <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
+          </div>
+          <button onclick="closeAdvisoryModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="px-6 py-5 space-y-5 text-sm text-slate-700 max-h-[70vh] overflow-y-auto">
+          <!-- Product & Vector Metadata -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 text-xs">
+            <div>
+              <span class="text-slate-500 block mb-0.5">Affected Product / Component</span>
+              <span id="modalProduct" class="font-semibold text-slate-900"></span>
+            </div>
+            <div>
+              <span class="text-slate-500 block mb-0.5">Research / Draft Source</span>
+              <span id="modalResearch" class="font-semibold text-slate-900"></span>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="text-slate-500 block mb-0.5">Finders / Credits</span>
+              <span id="modalFinders" class="font-medium text-slate-800"></span>
+            </div>
+            <div>
+              <span class="text-slate-500 block mb-0.5">Affected Versions</span>
+              <span id="modalAffectedVersions" class="font-mono text-slate-800"></span>
+            </div>
+            <div>
+              <span class="text-slate-500 block mb-0.5">Patched Version / Status</span>
+              <span id="modalPatchedVersion" class="font-mono font-medium text-emerald-700"></span>
+            </div>
+            <div class="sm:col-span-2">
+              <span class="text-slate-500 block mb-0.5">CVSS v3.1 Vector / Score Notes</span>
+              <span id="modalVector" class="font-mono text-slate-800 break-all"></span>
+            </div>
+          </div>
+
+          <!-- Summary -->
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Technical Summary</h4>
+            <p id="modalDescription" class="leading-relaxed text-slate-700"></p>
+          </div>
+
+          <!-- Remediation -->
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Remediation &amp; Mitigation</h4>
+            <p id="modalRemediation" class="leading-relaxed text-slate-700"></p>
+          </div>
+
+          <!-- Disclosure Timeline -->
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Disclosure Timeline</h4>
+            <ul id="modalTimeline" class="space-y-1.5 text-xs text-slate-600 border-l-2 border-slate-200 pl-3.5"></ul>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+          <div id="modalReferenceLinks" class="flex flex-wrap items-center gap-4"></div>
+          <button onclick="closeAdvisoryModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EAT & Draft Notes Modal -->
+  <div id="eatModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div onclick="closeEatModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl w-full border border-slate-200">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">EarlyAttestationTschüss (EAT) &amp; Draft Notes</h3>
+            <p class="text-xs text-slate-500">Summary from <span class="font-mono">draft-intra-handshake-fail</span> across open-source implementations and IETF drafts.</p>
+          </div>
+          <button onclick="closeEatModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="px-6 py-5 space-y-5 max-h-[75vh] overflow-y-auto text-xs sm:text-sm text-slate-700">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-600">Key Takeaway</h4>
+            <p class="leading-relaxed">
+              Formal analysis in ProVerif across <em>Intra-handshake.fail</em>, <em>ID-Crisis</em>, <em>EarlyAttestationBleed</em>, and <em>EarlyAttestationTschüss (EAT)</em> shows that early (intra-handshake) attestation adds complexity while failing to achieve application-traffic binding (G3) without additional assumptions, enabling relay, diversion, and misbinding attacks. Separation via post-handshake attestation (such as <span class="font-mono">draft-fossati-seat-expat</span>) is recommended.
+            </p>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Implementation &amp; Specification Status</h4>
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <table class="min-w-full divide-y divide-slate-200 text-xs">
+                <thead class="bg-slate-50 text-slate-600 font-semibold">
+                  <tr>
+                    <th class="py-2.5 px-3 text-left">Component / Specification</th>
+                    <th class="py-2.5 px-3 text-center">Archived</th>
+                    <th class="py-2.5 px-3 text-center">Migrated</th>
+                    <th class="py-2.5 px-3 text-center">Withdrawn</th>
+                    <th class="py-2.5 px-3 text-left">Notes</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 bg-white">
+                  <tr>
+                    <td class="py-2.5 px-3 font-medium text-slate-900">Privasys rustls &lt;= v0.2.0</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-slate-900">Yes</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-emerald-700">Yes</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3">Archived early attestation (04.09.2026); moved to post-handshake</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-medium text-slate-900">Privasys Go &lt;= v0.3.0-go1.26.5</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-slate-900">Yes</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-emerald-700">Yes</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3">Archived early attestation (04.09.2026); moved to post-handshake</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-medium text-slate-900">Cocos AI &lt;= v0.8.2</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-emerald-700">Yes</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3">Migrated to post-handshake attestation since v0.9.0</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-medium text-slate-900">CCC Attestation SIG PoC</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-slate-900">Yes</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3">Declared vulnerable to relay attacks &amp; archived (22.07.2026)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono text-slate-900">draft-fossati-tls-attestation-10</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-rose-700">Yes</td>
+                    <td class="py-2.5 px-3">Withdrawn by authors (23.07.2026)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono text-slate-900">draft-ritz-seat-facts</td>
+                    <td class="py-2.5 px-3 text-center font-semibold text-slate-900">Yes</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3">Archived (02.09.2026); violates G3</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2.5 px-3 font-mono text-slate-900">draft-fossati-seat-early-attestation-09</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 text-center text-slate-400">—</td>
+                    <td class="py-2.5 px-3 font-medium text-amber-800">Still vulnerable: no shared secrets in binder</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
+          <button onclick="closeEatModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Pages Deployment & JSON Editor Modal -->
+  <div id="setupModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+      <div onclick="closeSetupModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+      <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl w-full border border-slate-200">
+        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h3 class="text-base sm:text-lg font-bold text-slate-900">Deploy to GitHub Pages &amp; Edit Advisory JSON</h3>
+            <p class="text-xs text-slate-500">Live-edit, copy, or download the CVE/GHSA/EUVD JSON dataset for <code class="font-mono text-slate-700">&lt;username&gt;.github.io</code>.</p>
+          </div>
+          <button onclick="closeSetupModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="px-6 py-5 space-y-5 max-h-[75vh] overflow-y-auto text-sm">
+          <!-- Step-by-step GitHub Pages instructions -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs text-slate-700">
+            <div class="font-semibold text-slate-900 text-sm">How to publish this page on GitHub Pages in 60 seconds:</div>
+            <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+              <li>Create a public repository on GitHub named <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">&lt;your-org-or-username&gt;.github.io</code> (or any repository with <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">/projects/vulnerabilities/</code> folder).</li>
+              <li>Save this single HTML file as <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">index.html</code> (or <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">projects/vulnerabilities/index.html</code>).</li>
+              <li>Open <strong>Repository Settings &rarr; Pages</strong>, set Source to <strong>Deploy from a branch</strong> (<code class="font-mono">main</code> / <code class="font-mono">/root</code>), and click <strong>Save</strong>.</li>
+              <li>Download or copy <code class="font-mono">advisories.json</code> below or replace <code class="font-mono">DEFAULT_VULNERABILITIES</code> in <code class="font-mono">index.html</code>.</li>
+            </ol>
+          </div>
+
+          <!-- Interactive JSON Editor -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+              <label for="jsonEditor" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                Live Advisory Dataset (JSON)
+              </label>
+              <div class="flex items-center gap-2">
+                <button onclick="copyJsonDataset()" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
+                  Copy JSON
+                </button>
+                <button onclick="downloadJsonDataset()" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
+                  Download JSON
+                </button>
+                <button onclick="applyJsonDataset()" class="text-xs px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer">
+                  Apply to Table
+                </button>
+              </div>
+            </div>
+            <textarea
+              id="jsonEditor"
+              rows="11"
+              spellcheck="false"
+              class="w-full font-mono text-xs bg-slate-900 text-slate-100 p-3.5 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-red"
+            ></textarea>
+            <p id="jsonErrorMsg" class="hidden text-xs text-rose-600 mt-1.5 font-medium"></p>
+          </div>
+        </div>
+
+        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+          <button onclick="resetDefaultDataset()" class="text-xs text-slate-600 hover:text-slate-900 font-medium cursor-pointer">
+            Restore Draft Dataset
+          </button>
+          <button onclick="closeSetupModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-200">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Advisory dataset extracted from draft-intra-handshake-fail.md
+     * Includes CVEs, GHSAs, and EUVDs with severity, CVSS score, finders, research source, and references.
+     */
+    const DEFAULT_VULNERABILITIES = [
+      {
+        id: "CVE-2026-33697",
+        type: "CVE",
+        published: "2026-03-26",
+        title: "CoCoS attested TLS is vulnerable to relay attacks via extracted ephemeral TLS keys",
+        product: "CoCoS / Cocos AI Attested TLS",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS:3.1 (draft-intra-handshake-fail)",
+        affectedVersions: "Early / intra-handshake attested TLS",
+        patchedVersion: "Migrated to post-handshake attestation (v0.9.0+)",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, and Jean-Marie Jacquet",
+        research: "Intra-handshake.fail (ESORICS 2026) & draft-intra-handshake-fail",
+        description: "Formal analysis and disclosure demonstrating relay attacks against intra-handshake attestation where ephemeral TLS keys or unauthenticated binding allow relaying attestation evidence across connections.",
+        remediation: "Move away from intra-handshake attestation to post-handshake attestation (such as draft-fossati-seat-expat) and ensure strong session/channel binding.",
+        timeline: [
+          "07.10.2025 — Initial responsible disclosure to vendor",
+          "23.03.2026 — Cocos AI published GHSA-vfgg-mvxx-mgg7",
+          "26.03.2026 — CVE-2026-33697 published"
+        ],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-33697" },
+          { label: "ResearchGate", url: "https://www.researchgate.net/publication/408219182_Intra-handshakefail_CVE-2026-33697_High-severity_CVE_in_Attested_TLS" },
+          { label: "Artifact Repo", url: "https://github.com/muhammad-usama-sardar/intra-handshake.fail" }
+        ]
+      },
+      {
+        id: "EUVD-2026-16488",
+        type: "EUVD",
+        published: "2026-03-26",
+        title: "CoCoS attested TLS is vulnerable to relay attacks via extracted ephemeral TLS keys",
+        product: "CoCoS / Cocos AI Attested TLS",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Early / intra-handshake attested TLS",
+        patchedVersion: "Migrated to post-handshake attestation",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, and Jean-Marie Jacquet",
+        research: "Intra-handshake.fail & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to the CoCoS attested TLS relay vulnerability via extracted ephemeral TLS keys.",
+        remediation: "Adopt post-handshake attestation and bind evidence to an authenticated session.",
+        timeline: ["26.03.2026 — ENISA published EUVD-2026-16488"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-16488" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-33697" }
+        ]
+      },
+      {
+        id: "GHSA-vfgg-mvxx-mgg7",
+        type: "GHSA",
+        published: "2026-03-23",
+        title: "CoCoS attested TLS is vulnerable to relay attacks via extracted ephemeral TLS keys",
+        product: "Ultraviolet Cocos AI (ultravioletrs/cocos)",
+        cvss: 7.8,
+        severityOverride: "High",
+        vector: "GHSA-Cocos-AI (draft-intra-handshake-fail)",
+        affectedVersions: "Cocos AI <= v0.8.2",
+        patchedVersion: "v0.9.0 (post-handshake attestation)",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, and Jean-Marie Jacquet",
+        research: "Intra-handshake.fail & draft-intra-handshake-fail",
+        description: "GitHub Security Advisory for CoCoS attested TLS relay attacks via extracted ephemeral TLS keys.",
+        remediation: "Upgrade to Cocos AI v0.9.0+ using post-handshake attestation.",
+        timeline: ["23.03.2026 — Cocos AI published GHSA-vfgg-mvxx-mgg7"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/ultravioletrs/cocos/security/advisories/GHSA-vfgg-mvxx-mgg7" }
+        ]
+      },
+      {
+        id: "GHSA-4px3-wj2x-xx47",
+        type: "GHSA",
+        published: "2026-08-16",
+        title: "Cocos AI intra-handshake attested TLS implementation is vulnerable to session-misbinding attacks for Intel TDX verifier path",
+        product: "Ultraviolet Cocos AI (Intel TDX path)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Cocos-AI2 (EarlyAttestationBleed)",
+        affectedVersions: "Cocos AI <= v0.8.2",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "Session-misbinding vulnerability in the Intel TDX verifier path of Cocos AI intra-handshake attested TLS.",
+        remediation: "Upgrade to fixed/post-handshake release and verify session binding.",
+        timeline: ["16.08.2026 — Cocos AI published GHSA-4px3-wj2x-xx47"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/ultravioletrs/cocos/security/advisories/GHSA-4px3-wj2x-xx47" }
+        ]
+      },
+      {
+        id: "GHSA-4r6g-mp48-j2rw",
+        type: "GHSA",
+        published: "2026-08-16",
+        title: "Cocos AI intra-handshake attested TLS implementation can accept Evidence with nil, empty, or omitted reportData in the AMD SEV-SNP path",
+        product: "Ultraviolet Cocos AI (AMD SEV-SNP path)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Cocos-AI3 (EarlyAttestationBleed)",
+        affectedVersions: "Cocos AI <= v0.8.2",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "AMD SEV-SNP verification path could accept attestation Evidence with nil, empty, or omitted reportData.",
+        remediation: "Enforce strict reportData validation and upgrade to a patched release.",
+        timeline: ["16.08.2026 — Cocos AI published GHSA-4r6g-mp48-j2rw"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/ultravioletrs/cocos/security/advisories/GHSA-4r6g-mp48-j2rw" }
+        ]
+      },
+      {
+        id: "CVE-2026-92701",
+        type: "CVE",
+        published: "2026-09-18",
+        title: "Cocos AI Intra-handshake attested TLS implementation is vulnerable to session-misbinding attacks for Intel TDX verifier path",
+        product: "Cocos AI (Intel TDX verifier path)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationBleed)",
+        affectedVersions: "Cocos AI <= v0.8.2",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "CVE assigned for session-misbinding attacks in the Cocos AI intra-handshake attested TLS Intel TDX verifier path.",
+        remediation: "Upgrade to a remediated version and migrate to post-handshake attestation.",
+        timeline: [
+          "16.08.2026 — GHSA published",
+          "18.09.2026 — CVE-2026-92701 published"
+        ],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-92701" },
+          { label: "EarlyAttestationBleed", url: "https://www.researchgate.net/publication/414529199_EarlyAttestationBleed_Three_Critical-severity_Vulnerabilities_of_CVSS_90_in_Confidential_Computing" }
+        ]
+      },
+      {
+        id: "CVE-2026-92702",
+        type: "CVE",
+        published: "2026-09-18",
+        title: "Cocos AI Intra-handshake attested TLS implementation can accept Evidence with nil, empty, or omitted reportData in the AMD SEV-SNP path",
+        product: "Cocos AI (AMD SEV-SNP path)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationBleed)",
+        affectedVersions: "Cocos AI <= v0.8.2",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "CVE assigned for accepting Evidence with nil, empty, or omitted reportData in the AMD SEV-SNP path.",
+        remediation: "Upgrade to a patched version and require non-empty bound reportData.",
+        timeline: [
+          "16.08.2026 — GHSA published",
+          "18.09.2026 — CVE-2026-92702 published"
+        ],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-92702" }
+        ]
+      },
+      {
+        id: "EUVD-2026-83194",
+        type: "EUVD",
+        published: "2026-09-18",
+        title: "Cocos AI Intra-handshake attested TLS implementation is vulnerable to session-misbinding attacks for Intel TDX verifier path",
+        product: "Cocos AI (Intel TDX verifier path)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationBleed)",
+        affectedVersions: "Cocos AI <= v0.8.2",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "ENISA EUVD record published on 18 September 2026 for Cocos AI early attestation session misbinding.",
+        remediation: "Apply vendor mitigations and migrate away from intra-handshake attestation.",
+        timeline: ["18.09.2026 — ENISA published EUVD-2026-83194"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-83194" }
+        ]
+      },
+      {
+        id: "EUVD-2026-83192",
+        type: "EUVD",
+        published: "2026-09-18",
+        title: "Cocos AI Intra-handshake attested TLS implementation can accept Evidence with nil, empty, or omitted reportData in the AMD SEV-SNP path",
+        product: "Cocos AI (AMD SEV-SNP path)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationBleed)",
+        affectedVersions: "Cocos AI <= v0.8.2",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "ENISA EUVD record published on 18 September 2026 for Cocos AI AMD SEV-SNP reportData handling.",
+        remediation: "Apply vendor mitigations and migrate away from intra-handshake attestation.",
+        timeline: ["18.09.2026 — ENISA published EUVD-2026-83192"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-83192" }
+        ]
+      },
+      {
+        id: "GHSA-hjgc-jc5v-fw7h",
+        type: "GHSA",
+        published: "2026-07-29",
+        title: "Remote attestation is susceptible to relay attacks",
+        product: "Edgeless Systems Contrast (edgelesssys/contrast)",
+        cvss: 7.4,
+        severityOverride: "High",
+        vector: "GHSA-Edgeless-Systems (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast < 1.16.0",
+        patchedVersion: "1.16.0+",
+        finders: "Muhammad Usama Sardar",
+        research: "Intra-handshake.fail & draft-intra-handshake-fail",
+        description: "Remote attestation relay vulnerability in Edgeless Systems Contrast prior to 1.16.0.",
+        remediation: "Upgrade Contrast to 1.16.0 or later and verify session binding.",
+        timeline: ["29.07.2026 — Edgeless Systems published GHSA-hjgc-jc5v-fw7h"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-hjgc-jc5v-fw7h" }
+        ]
+      },
+      {
+        id: "GHSA-jw33-f4wc-8736",
+        type: "GHSA",
+        published: "2026-08-01",
+        title: "Contrast before 1.16.0 is susceptible to remote attestation relay attacks",
+        product: "Edgeless Systems Contrast",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Edgeless-Systems5 (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast < 1.16.0",
+        patchedVersion: "1.16.0+",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "GitHub advisory catalog entry for Contrast before 1.16.0 susceptibility to remote attestation relay attacks.",
+        remediation: "Upgrade Edgeless Systems Contrast to >= 1.16.0.",
+        timeline: ["08.2026 — Advisory published"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/advisories/GHSA-jw33-f4wc-8736" }
+        ]
+      },
+      {
+        id: "GHSA-m2qg-wrxv-h898",
+        type: "GHSA",
+        published: "2026-08-24",
+        title: "Generated policies don't detect all image substitutions",
+        product: "Edgeless Systems Contrast",
+        cvss: 9.6,
+        severityOverride: "Critical",
+        vector: "GHSA-Edgeless-Systems2 (EarlyAttestationBleed)",
+        affectedVersions: "Contrast v1.14.0..v1.23.0",
+        patchedVersion: "1.23.1+",
+        finders: "Markus Rudy; independently by Songbo Bu and Muhammad Usama Sardar",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "Generated runtime policies in Contrast fail to detect all container image substitutions.",
+        remediation: "Upgrade Contrast to 1.23.1 or later.",
+        timeline: ["24.08.2026 — Edgeless Systems published GHSA-m2qg-wrxv-h898"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-m2qg-wrxv-h898" }
+        ]
+      },
+      {
+        id: "GHSA-MJJ6-PX65-JQ92",
+        type: "GHSA",
+        published: "2026-09-27",
+        title: "Contrast (edgelesssys/contrast) versions 1.14.0 before 1.23.1 generate runtime policies that fail to detect all container image substitutions.",
+        product: "Edgeless Systems Contrast (edgelesssys/contrast)",
+        cvss: 7.6,
+        severityOverride: "High",
+        vector: "GHSA-Edgeless-Systems6 (draft-intra-handshake-fail)",
+        affectedVersions: "1.14.0 < version < 1.23.1",
+        patchedVersion: "1.23.1",
+        finders: "Markus Rudy; independently by Songbo Bu and Muhammad Usama Sardar",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "GitHub Security Advisory for container image substitution policy detection gaps in Contrast.",
+        remediation: "Upgrade to Contrast 1.23.1 or later.",
+        timeline: ["27.09.2026 — Published GHSA-MJJ6-PX65-JQ92"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/advisories/GHSA-MJJ6-PX65-JQ92" }
+        ]
+      },
+      {
+        id: "CVE-2026-100833",
+        type: "CVE",
+        published: "2026-09-27",
+        title: "Contrast before 1.23.1 Image Substitution via Policy Generation",
+        product: "Edgeless Systems Contrast",
+        cvss: 9.6,
+        severityOverride: "Critical",
+        vector: "CVSS v3.1 9.6 (EarlyAttestationBleed)",
+        affectedVersions: "Contrast < 1.23.1",
+        patchedVersion: "1.23.1",
+        finders: "Markus Rudy; independently by Songbo Bu and Muhammad Usama Sardar",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "Image substitution vulnerability via runtime policy generation in Contrast prior to version 1.23.1.",
+        remediation: "Upgrade Contrast to version 1.23.1 or newer.",
+        timeline: ["27.09.2026 — CVE-2026-100833 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-100833" }
+        ]
+      },
+      {
+        id: "EUVD-2026-87853",
+        type: "EUVD",
+        published: "2026-09-27",
+        title: "Contrast before 1.23.1 Image Substitution via Policy Generation",
+        product: "Edgeless Systems Contrast",
+        cvss: 8.6,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast < 1.23.1",
+        patchedVersion: "1.23.1",
+        finders: "Markus Rudy; independently by Songbo Bu and Muhammad Usama Sardar",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 27 September 2026 for Contrast policy generation image substitution.",
+        remediation: "Upgrade Contrast to 1.23.1 or later.",
+        timeline: ["27.09.2026 — ENISA published EUVD-2026-87853"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-87853" }
+        ]
+      },
+      {
+        id: "CVE-2026-100835",
+        type: "CVE",
+        published: "2026-09-27",
+        title: "Contrast before 1.16.0 Remote Attestation Relay Attack",
+        product: "Edgeless Systems Contrast",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Contrast < 1.16.0",
+        patchedVersion: "1.16.0+",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Remote attestation relay attack vulnerability affecting Edgeless Systems Contrast prior to 1.16.0.",
+        remediation: "Upgrade Contrast to version 1.16.0 or later.",
+        timeline: ["27.09.2026 — CVE-2026-100835 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-100835" }
+        ]
+      },
+      {
+        id: "EUVD-2026-87851",
+        type: "EUVD",
+        published: "2026-09-27",
+        title: "Contrast before 1.16.0 Remote Attestation Relay Attack",
+        product: "Edgeless Systems Contrast",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Contrast < 1.16.0",
+        patchedVersion: "1.16.0+",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD record for Contrast remote attestation relay attack prior to v1.16.0.",
+        remediation: "Upgrade Contrast to >= 1.16.0.",
+        timeline: ["27.09.2026 — ENISA published EUVD-2026-87851"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-87851" }
+        ]
+      },
+      {
+        id: "GHSA-rxcv-p3px-m3c3",
+        type: "GHSA",
+        published: "2026-09-24",
+        title: "Existing Mesh CA key can cross manifest boundaries during Contrast peer recovery",
+        product: "Edgeless Systems Contrast",
+        cvss: 7.7,
+        severityOverride: "High",
+        vector: "GHSA-Edgeless-Systems3 (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast peer recovery",
+        patchedVersion: "Vendor advisory patch",
+        finders: "Sebastian Jylanki",
+        research: "draft-intra-handshake-fail",
+        description: "Mesh CA key handling during Contrast peer recovery could cross manifest boundaries.",
+        remediation: "Apply vendor patch and rotate affected keys if exposed.",
+        timeline: ["24.09.2026 — Edgeless Systems published GHSA-rxcv-p3px-m3c3"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-rxcv-p3px-m3c3" }
+        ]
+      },
+      {
+        id: "GHSA-376m-h37w-4rvq",
+        type: "GHSA",
+        published: "2026-09-24",
+        title: "Node installer leaves the host containerd configuration world-writable (0666), allowing local privilege escalation",
+        product: "Edgeless Systems Contrast",
+        cvss: 7.8,
+        severityOverride: "High",
+        vector: "GHSA-Edgeless-Systems4 (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast node installer",
+        patchedVersion: "Vendor advisory patch",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "World-writable (0666) host containerd configuration permissions left by node installer allow local privilege escalation.",
+        remediation: "Restrict containerd configuration permissions and apply the vendor fix.",
+        timeline: ["24.09.2026 — Edgeless Systems published GHSA-376m-h37w-4rvq"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-376m-h37w-4rvq" }
+        ]
+      },
+      {
+        id: "GHSA-j6qv-435v-r492",
+        type: "GHSA",
+        published: "2026-09-03",
+        title: "Privasys RA-TLS challenge mode did not bind attestation evidence to the TLS session",
+        product: "Privasys rustls",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Privasys-rustls (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys rustls <= v0.2.0",
+        patchedVersion: "Archived (04.09.2026); migrated to post-handshake",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "RA-TLS challenge mode in Privasys rustls lacked session binding between attestation evidence and the TLS session.",
+        remediation: "Do not use archived early attestation; use post-handshake attestation.",
+        timeline: [
+          "03.09.2026 — Published GHSA-j6qv-435v-r492",
+          "04.09.2026 — Early attestation archived and migrated to post-handshake"
+        ],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/rustls/security/advisories/GHSA-j6qv-435v-r492" }
+        ]
+      },
+      {
+        id: "GHSA-7jfw-53rm-phh2",
+        type: "GHSA",
+        published: "2026-09-03",
+        title: "Privasys Go fork: RA-TLS challenge mode did not bind attestation evidence to the TLS session",
+        product: "Privasys Go",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Privasys-go (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys Go <= v0.3.0-go1.26.5",
+        patchedVersion: "Archived (04.09.2026); migrated to post-handshake",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Privasys Go fork RA-TLS challenge mode failed to bind attestation evidence to the TLS session.",
+        remediation: "Migrate to post-handshake attestation.",
+        timeline: [
+          "03.09.2026 — Published GHSA-7jfw-53rm-phh2",
+          "04.09.2026 — Early attestation archived and migrated to post-handshake"
+        ],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/go/security/advisories/GHSA-7jfw-53rm-phh2" }
+        ]
+      },
+      {
+        id: "GHSA-p5fp-g94g-g9m9",
+        type: "GHSA",
+        published: "2026-09-03",
+        title: "enclave-os-virtual: RA-TLS challenge certificates were not bound to the TLS session",
+        product: "Privasys enclave-os-virtual",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Privasys-eov (EarlyAttestationTschüss)",
+        affectedVersions: "enclave-os-virtual early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "RA-TLS challenge certificates in enclave-os-virtual were not bound to the TLS session.",
+        remediation: "Apply Privasys mitigations and ensure session binding.",
+        timeline: ["03.09.2026 — Published GHSA-p5fp-g94g-g9m9"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-p5fp-g94g-g9m9" }
+        ]
+      },
+      {
+        id: "GHSA-49qm-4pj3-w2c6",
+        type: "GHSA",
+        published: "2026-09-03",
+        title: "enclave-os-mini: RA-TLS challenge certificates were not bound to the TLS session",
+        product: "Privasys enclave-os-mini",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Privasys-eom (EarlyAttestationTschüss)",
+        affectedVersions: "enclave-os-mini early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "RA-TLS challenge certificates in enclave-os-mini were not bound to the TLS session.",
+        remediation: "Apply Privasys mitigations and ensure session binding.",
+        timeline: ["03.09.2026 — Published GHSA-49qm-4pj3-w2c6"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-49qm-4pj3-w2c6" }
+        ]
+      },
+      {
+        id: "GHSA-5qrc-v874-mxvx",
+        type: "GHSA",
+        published: "2026-09-03",
+        title: "ra-tls-clients: RA-TLS challenge verifier accepted quotes not bound to the TLS session",
+        product: "Privasys ra-tls-clients",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA-Privasys-rtc (EarlyAttestationTschüss)",
+        affectedVersions: "ra-tls-clients early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "RA-TLS challenge verifier in ra-tls-clients accepted quotes not bound to the TLS session.",
+        remediation: "Update ra-tls-clients and enforce session binding.",
+        timeline: ["03.09.2026 — Published GHSA-5qrc-v874-mxvx"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/ra-tls-clients/security/advisories/GHSA-5qrc-v874-mxvx" }
+        ]
+      },
+      {
+        id: "GHSA-pj2x-5wqv-fh57",
+        type: "GHSA",
+        published: "2026-09-06",
+        title: "Privasys Intra-handshake attested TLS implementation is vulnerable to Diversion Attacks",
+        product: "Privasys ra-tls-clients",
+        cvss: 7.4,
+        severityOverride: "High",
+        vector: "GHSA-Privasys-rtc-da (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys intra-handshake attested TLS",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar",
+        research: "ID-Crisis & draft-intra-handshake-fail",
+        description: "Diversion attack vulnerability in Privasys intra-handshake attested TLS implementation.",
+        remediation: "Apply Privasys updates and avoid unauthenticated early attestation.",
+        timeline: ["06.09.2026 — Published GHSA-pj2x-5wqv-fh57"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/ra-tls-clients/security/advisories/GHSA-pj2x-5wqv-fh57" }
+        ]
+      },
+      {
+        id: "GHSA-gg8q-mfhh-wrrc",
+        type: "GHSA",
+        published: "2026-09-06",
+        title: "Privasys Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks",
+        product: "Privasys ra-tls-clients",
+        cvss: 6.3,
+        severityOverride: "Medium",
+        vector: "GHSA-Privasys-rtc-tcu (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys intra-handshake attested TLS",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Time-of-check to time-of-use (TOCTOU) vulnerability in Privasys intra-handshake attested TLS.",
+        remediation: "Apply Privasys updates and migrate to post-handshake attestation.",
+        timeline: ["06.09.2026 — Published GHSA-gg8q-mfhh-wrrc"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/ra-tls-clients/security/advisories/GHSA-gg8q-mfhh-wrrc" }
+        ]
+      },
+      {
+        id: "GHSA-v5m8-5wxc-vjgp",
+        type: "GHSA",
+        published: "2026-09-25",
+        title: "Cocos Intra-handshake attested TLS implementation is vulnerable to Diversion Attacks",
+        product: "Ultraviolet Cocos AI",
+        cvss: 7.4,
+        severityOverride: "High",
+        vector: "GHSA-Cocos-AI4 (draft-intra-handshake-fail)",
+        affectedVersions: "Cocos intra-handshake attested TLS",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar",
+        research: "ID-Crisis & draft-intra-handshake-fail",
+        description: "Diversion attack vulnerability affecting Cocos intra-handshake attested TLS.",
+        remediation: "Upgrade to Cocos AI v0.9.0+.",
+        timeline: ["25.09.2026 — Cocos AI published GHSA-v5m8-5wxc-vjgp"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/ultravioletrs/cocos/security/advisories/GHSA-v5m8-5wxc-vjgp" }
+        ]
+      },
+      {
+        id: "GHSA-ghwv-vrp2-2975",
+        type: "GHSA",
+        published: "2026-09-25",
+        title: "Cocos AI Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks",
+        product: "Ultraviolet Cocos AI",
+        cvss: 6.3,
+        severityOverride: "Medium",
+        vector: "GHSA-Cocos-AI5 (draft-intra-handshake-fail)",
+        affectedVersions: "Cocos AI intra-handshake attested TLS",
+        patchedVersion: "v0.9.0+",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "TOCTOU vulnerability in Cocos AI intra-handshake attested TLS.",
+        remediation: "Upgrade to Cocos AI v0.9.0+.",
+        timeline: ["25.09.2026 — Cocos AI published GHSA-ghwv-vrp2-2975"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/ultravioletrs/cocos/security/advisories/GHSA-ghwv-vrp2-2975" }
+        ]
+      },
+      {
+        id: "CVE-2026-108265",
+        type: "CVE",
+        published: "2026-10-09",
+        title: "Privasys Enclave OS / Early Attestation Relay Vulnerability",
+        product: "Privasys",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Critical-severity relay vulnerability in Privasys early attestation identified in EarlyAttestationTschüss.",
+        remediation: "Apply Privasys patches and migrate to post-handshake attestation.",
+        timeline: ["09.10.2026 — CVE-2026-108265 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-108265" }
+        ]
+      },
+      {
+        id: "EUVD-2026-95996",
+        type: "EUVD",
+        published: "2026-10-09",
+        title: "Privasys Early Attestation Relay Vulnerability (CVE-2026-108265)",
+        product: "Privasys",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 9 October 2026 corresponding to CVE-2026-108265.",
+        remediation: "Apply Privasys updates and migrate to post-handshake attestation.",
+        timeline: ["09.10.2026 — ENISA published EUVD-2026-95996"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-95996" }
+        ]
+      },
+      {
+        id: "CVE-2026-108266",
+        type: "CVE",
+        published: "2026-10-09",
+        title: "Privasys rustls Early Attestation Relay Vulnerability",
+        product: "Privasys rustls",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys rustls <= privasys-v0.2.0",
+        patchedVersion: "Archived; migrated to post-handshake",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Relay vulnerability in Privasys rustls early attestation.",
+        remediation: "Use post-handshake attestation rather than archived early attestation.",
+        timeline: ["09.10.2026 — CVE-2026-108266 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-108266" }
+        ]
+      },
+      {
+        id: "EUVD-2026-95997",
+        type: "EUVD",
+        published: "2026-10-09",
+        title: "Privasys rustls Early Attestation Relay Vulnerability (CVE-2026-108266)",
+        product: "Privasys rustls",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys rustls <= privasys-v0.2.0",
+        patchedVersion: "Archived; migrated to post-handshake",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD record published on 9 October 2026 for CVE-2026-108266.",
+        remediation: "Migrate to post-handshake attestation.",
+        timeline: ["09.10.2026 — ENISA published EUVD-2026-95997"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-95997" }
+        ]
+      },
+      {
+        id: "CVE-2026-108267",
+        type: "CVE",
+        published: "2026-10-09",
+        title: "Privasys Go Early Attestation Relay Vulnerability",
+        product: "Privasys Go",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys go <= privasys-v0.3.0-go1.26.5",
+        patchedVersion: "Archived; migrated to post-handshake",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Relay vulnerability in Privasys Go early attestation.",
+        remediation: "Migrate to post-handshake attestation.",
+        timeline: ["09.10.2026 — CVE-2026-108267 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-108267" }
+        ]
+      },
+      {
+        id: "EUVD-2026-96017",
+        type: "EUVD",
+        published: "2026-10-09",
+        title: "Privasys Go Early Attestation Relay Vulnerability (CVE-2026-108267)",
+        product: "Privasys Go",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys go <= privasys-v0.3.0-go1.26.5",
+        patchedVersion: "Archived; migrated to post-handshake",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 9 October 2026 corresponding to CVE-2026-108267.",
+        remediation: "Migrate to post-handshake attestation.",
+        timeline: ["09.10.2026 — ENISA published EUVD-2026-96017"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-96017" }
+        ]
+      },
+      {
+        id: "CVE-2026-108268",
+        type: "CVE",
+        published: "2026-10-09",
+        title: "Privasys Enclave OS Early Attestation Relay Vulnerability",
+        product: "Privasys Enclave OS",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys Enclave OS early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Relay vulnerability in Privasys Enclave OS early attestation.",
+        remediation: "Apply Privasys updates and enforce session binding.",
+        timeline: ["09.10.2026 — CVE-2026-108268 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-108268" }
+        ]
+      },
+      {
+        id: "EUVD-2026-96018",
+        type: "EUVD",
+        published: "2026-10-09",
+        title: "Privasys Enclave OS Early Attestation Relay Vulnerability (CVE-2026-108268)",
+        product: "Privasys Enclave OS",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys Enclave OS early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 9 October 2026 corresponding to CVE-2026-108268.",
+        remediation: "Apply Privasys updates and enforce session binding.",
+        timeline: ["09.10.2026 — ENISA published EUVD-2026-96018"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-96018" }
+        ]
+      },
+      {
+        id: "CVE-2026-108269",
+        type: "CVE",
+        published: "2026-10-09",
+        title: "Privasys RA-TLS Clients Early Attestation Relay Vulnerability",
+        product: "Privasys RA-TLS Clients",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys RA-TLS clients early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Relay vulnerability in Privasys RA-TLS clients early attestation.",
+        remediation: "Update affected clients and enforce session binding.",
+        timeline: ["09.10.2026 — CVE-2026-108269 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-108269" }
+        ]
+      },
+      {
+        id: "EUVD-2026-96019",
+        type: "EUVD",
+        published: "2026-10-09",
+        title: "Privasys RA-TLS Clients Early Attestation Relay Vulnerability (CVE-2026-108269)",
+        product: "Privasys RA-TLS Clients",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys RA-TLS clients early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, Jean-Marie Jacquet, and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 9 October 2026 corresponding to CVE-2026-108269.",
+        remediation: "Update affected clients and enforce session binding.",
+        timeline: ["09.10.2026 — ENISA published EUVD-2026-96019"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-96019" }
+        ]
+      },
+      {
+        id: "CVE-2026-108361",
+        type: "CVE",
+        published: "2026-10-12",
+        title: "Early Attestation Vulnerability (CVE-2026-108361)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.2,
+        severityOverride: "High",
+        vector: "CVSS 7.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation implementations",
+        patchedVersion: "See advisory / post-handshake attestation",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 7.2) in early attestation documented in draft-intra-handshake-fail.",
+        remediation: "Review affected implementation and migrate to post-handshake attestation.",
+        timeline: ["12.10.2026 — CVE-2026-108361 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-108361" }
+        ]
+      },
+      {
+        id: "EUVD-2026-97782",
+        type: "EUVD",
+        published: "2026-10-12",
+        title: "Early Attestation Vulnerability (EUVD-2026-97782)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.2,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation implementations",
+        patchedVersion: "See advisory / post-handshake attestation",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 12 October 2026 (CVSS 7.2, High).",
+        remediation: "Review affected implementation and migrate to post-handshake attestation.",
+        timeline: ["12.10.2026 — ENISA published EUVD-2026-97782"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-97782" }
+        ]
+      },
+      {
+        id: "CVE-2026-108362",
+        type: "CVE",
+        published: "2026-10-12",
+        title: "Privasys Early Attestation Relay Vulnerability (CVE-2026-108362)",
+        product: "Privasys",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Critical-severity relay vulnerability (CVSS 9.1) against Privasys in EarlyAttestationTschüss.",
+        remediation: "Apply Privasys updates and migrate to post-handshake attestation.",
+        timeline: ["12.10.2026 — CVE-2026-108362 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-108362" }
+        ]
+      },
+      {
+        id: "EUVD-2026-97781",
+        type: "EUVD",
+        published: "2026-10-12",
+        title: "Privasys Early Attestation Relay Vulnerability (EUVD-2026-97781)",
+        product: "Privasys",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Privasys early attestation",
+        patchedVersion: "See vendor advisory",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 12 October 2026 corresponding to CVE-2026-108362.",
+        remediation: "Apply Privasys updates and migrate to post-handshake attestation.",
+        timeline: ["12.10.2026 — ENISA published EUVD-2026-97781"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-97781" }
+        ]
+      },
+      {
+        id: "CVE-2026-112377",
+        type: "CVE",
+        published: "2026-10-19",
+        title: "CCC Attestation SIG Early Attestation Relay Vulnerability",
+        product: "CCC Attestation SIG (attested-tls-poc)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "CCC Attestation SIG intra-handshake PoC",
+        patchedVersion: "Repository archived (22.07.2026)",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Critical-severity relay vulnerability (CVSS 9.1) against CCC Attestation SIG early attestation.",
+        remediation: "Do not deploy the archived PoC; use post-handshake attestation.",
+        timeline: [
+          "17.07.2026 — Declared vulnerable to relay attacks",
+          "22.07.2026 — Repository archived",
+          "19.10.2026 — CVE-2026-112377 published"
+        ],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-112377" }
+        ]
+      },
+      {
+        id: "EUVD-2026-104535",
+        type: "EUVD",
+        published: "2026-10-19",
+        title: "CCC Attestation SIG Early Attestation Relay Vulnerability (EUVD-2026-104535)",
+        product: "CCC Attestation SIG (attested-tls-poc)",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "CCC Attestation SIG intra-handshake PoC",
+        patchedVersion: "Repository archived",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "ENISA EUVD entry published on 19 October 2026 corresponding to CVE-2026-112377.",
+        remediation: "Avoid the archived intra-handshake PoC and use post-handshake attestation.",
+        timeline: ["19.10.2026 — ENISA published EUVD-2026-104535"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-104535" }
+        ]
+      },
+      {
+        id: "CVE-2026-119344",
+        type: "CVE",
+        published: "2026-11-02",
+        title: "Cocos AI Early Attestation Relay Vulnerability (CVE-2026-119344)",
+        product: "Cocos AI",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (EarlyAttestationTschüss)",
+        affectedVersions: "Cocos AI early attestation",
+        patchedVersion: "v0.9.0+ (post-handshake attestation)",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Critical-severity relay vulnerability (CVSS 9.1) against Cocos AI early attestation.",
+        remediation: "Upgrade to Cocos AI v0.9.0+ using post-handshake attestation.",
+        timeline: ["02.11.2026 — CVE-2026-119344 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-119344" }
+        ]
+      },
+      {
+        id: "CVE-2026-119345",
+        type: "CVE",
+        published: "2026-11-02",
+        title: "Early Attestation Vulnerability (CVE-2026-119345)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.2,
+        severityOverride: "High",
+        vector: "CVSS 7.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation implementations",
+        patchedVersion: "See advisory / post-handshake attestation",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 7.2) published on 2 November 2026 in draft-intra-handshake-fail.",
+        remediation: "Review implementation and transition to post-handshake attestation.",
+        timeline: ["02.11.2026 — CVE-2026-119345 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-119345" }
+        ]
+      },
+      {
+        id: "CVE-2026-129092",
+        type: "CVE",
+        published: "2026-11-13",
+        title: "Early Attestation Vulnerability (CVE-2026-129092)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.0,
+        severityOverride: "High",
+        vector: "CVSS 7.0 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation implementations",
+        patchedVersion: "See advisory / post-handshake attestation",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 7.0) published on 13 November 2026 in draft-intra-handshake-fail.",
+        remediation: "Review implementation and transition to post-handshake attestation.",
+        timeline: ["13.11.2026 — CVE-2026-129092 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-129092" }
+        ]
+      },
+      {
+        id: "GHSA-fg4x-3qwj-v2w5",
+        type: "GHSA",
+        published: "2026-11-30",
+        title: "Early attestation implementation of Cocos AI leaked hardware-level Claims including hardware identities",
+        product: "Cocos AI (ultravioletrs/cocos)",
+        cvss: 6.9,
+        severityOverride: "Medium",
+        vector: "GHSA (draft-intra-handshake-fail)",
+        affectedVersions: "Cocos AI early attestation",
+        patchedVersion: "See Cocos AI advisory",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationBleed & draft-intra-handshake-fail",
+        description: "Early attestation in Cocos AI exposed hardware-level claims including hardware identities prior to mutual authentication.",
+        remediation: "Upgrade Cocos AI and avoid leaking sensitive hardware claims before authentication.",
+        timeline: ["30.11.2026 — Cocos AI published GHSA-fg4x-3qwj-v2w5"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/ultravioletrs/cocos/security/advisories/GHSA-fg4x-3qwj-v2w5" }
+        ]
+      },
+      {
+        id: "GHSA-cfr4-mrfp-44px",
+        type: "GHSA",
+        published: "2026-12-06",
+        title: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake.",
+        product: "Edgeless Systems Contrast",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "GHSA (EarlyAttestationTschüss)",
+        affectedVersions: "Contrast <= 1.28.1",
+        patchedVersion: "See GitHub Advisory",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "GitHub Security Advisory noting that Contrast through 1.28.1 binds attestation evidence to the TLS public key rather than the TLS handshake.",
+        remediation: "Upgrade and apply session/handshake binding mitigations.",
+        timeline: ["06.12.2026 — Published GHSA-cfr4-mrfp-44px"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/advisories/GHSA-cfr4-mrfp-44px" }
+        ]
+      },
+      {
+        id: "CVE-2026-137018",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137018)",
+        product: "Early Attestation Ecosystem",
+        cvss: 9.8,
+        severityOverride: "Critical",
+        vector: "CVSS 9.8 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Critical-severity vulnerability (CVSS 9.8) in the early attestation ecosystem published by GitHub on 30 November 2026.",
+        remediation: "Review advisory details and migrate to post-handshake attestation.",
+        timeline: ["30.11.2026 — CVE-2026-137018 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137018" }
+        ]
+      },
+      {
+        id: "CVE-2026-137019",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137019)",
+        product: "Early Attestation Ecosystem",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Critical-severity vulnerability (CVSS 9.1) published on 30 November 2026.",
+        remediation: "Review advisory details and migrate to post-handshake attestation.",
+        timeline: ["30.11.2026 — CVE-2026-137019 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137019" }
+        ]
+      },
+      {
+        id: "CVE-2026-137020",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137020)",
+        product: "Early Attestation Ecosystem",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "CVSS 6.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity vulnerability (CVSS 6.5) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137020 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137020" }
+        ]
+      },
+      {
+        id: "CVE-2026-137021",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137021)",
+        product: "Early Attestation Ecosystem",
+        cvss: 8.2,
+        severityOverride: "High",
+        vector: "CVSS 8.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 8.2) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137021 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137021" }
+        ]
+      },
+      {
+        id: "CVE-2026-137022",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137022)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.4,
+        severityOverride: "High",
+        vector: "CVSS 7.4 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 7.4) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137022 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137022" }
+        ]
+      },
+      {
+        id: "CVE-2026-137023",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137023)",
+        product: "Early Attestation Ecosystem",
+        cvss: 6.3,
+        severityOverride: "Medium",
+        vector: "CVSS 6.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity vulnerability (CVSS 6.3) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137023 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137023" }
+        ]
+      },
+      {
+        id: "CVE-2026-137024",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137024)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 7.5) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137024 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137024" }
+        ]
+      },
+      {
+        id: "CVE-2026-137025",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137025)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 7.5) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137025 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137025" }
+        ]
+      },
+      {
+        id: "CVE-2026-137026",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137026)",
+        product: "Early Attestation Ecosystem",
+        cvss: 7.7,
+        severityOverride: "High",
+        vector: "CVSS 7.7 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity vulnerability (CVSS 7.7) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137026 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137026" }
+        ]
+      },
+      {
+        id: "CVE-2026-137027",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137027)",
+        product: "Early Attestation Ecosystem",
+        cvss: 5.3,
+        severityOverride: "Medium",
+        vector: "CVSS 5.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity vulnerability (CVSS 5.3) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137027 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137027" }
+        ]
+      },
+      {
+        id: "CVE-2026-137028",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137028)",
+        product: "Early Attestation Ecosystem",
+        cvss: 4.4,
+        severityOverride: "Medium",
+        vector: "CVSS 4.4 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity vulnerability (CVSS 4.4) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137028 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137028" }
+        ]
+      },
+      {
+        id: "CVE-2026-137029",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137029)",
+        product: "Early Attestation Ecosystem",
+        cvss: 3.7,
+        severityOverride: "Low",
+        vector: "CVSS 3.7 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Low-severity vulnerability (CVSS 3.7) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137029 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137029" }
+        ]
+      },
+      {
+        id: "CVE-2026-137030",
+        type: "CVE",
+        published: "2026-11-30",
+        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137030)",
+        product: "Early Attestation Ecosystem",
+        cvss: 4.2,
+        severityOverride: "Medium",
+        vector: "CVSS 4.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation ecosystem",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity vulnerability (CVSS 4.2) published on 30 November 2026.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — CVE-2026-137030 published"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137030" }
+        ]
+      },
+      {
+        id: "GHSA-322v-xwfj-63cm",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-322v-xwfj-63cm)",
+        product: "Privasys enclave-os-mini",
+        cvss: 9.8,
+        severityOverride: "Critical",
+        vector: "CVSS 9.8 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Critical-severity GitHub Security Advisory (CVSS 9.8) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch and migrate to post-handshake attestation.",
+        timeline: ["19.09.2026 — Privasys published GHSA-322v-xwfj-63cm"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-322v-xwfj-63cm" }
+        ]
+      },
+      {
+        id: "GHSA-m9p9-3hxp-4j6j",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-m9p9-3hxp-4j6j)",
+        product: "Privasys enclave-os-mini",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "CVSS 9.1 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Critical-severity GitHub Security Advisory (CVSS 9.1) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-m9p9-3hxp-4j6j"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-m9p9-3hxp-4j6j" }
+        ]
+      },
+      {
+        id: "GHSA-ppc4-fg56-x397",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-ppc4-fg56-x397)",
+        product: "Privasys enclave-os-mini",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "CVSS 6.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 6.5) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-ppc4-fg56-x397"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-ppc4-fg56-x397" }
+        ]
+      },
+      {
+        id: "GHSA-6j47-3cm6-9cg6",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-6j47-3cm6-9cg6)",
+        product: "Privasys enclave-os-mini",
+        cvss: 8.2,
+        severityOverride: "High",
+        vector: "CVSS 8.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 8.2) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-6j47-3cm6-9cg6"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6j47-3cm6-9cg6" }
+        ]
+      },
+      {
+        id: "GHSA-4755-rh6c-694j",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-4755-rh6c-694j)",
+        product: "Privasys enclave-os-mini",
+        cvss: 7.4,
+        severityOverride: "High",
+        vector: "CVSS 7.4 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.4) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-4755-rh6c-694j"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-4755-rh6c-694j" }
+        ]
+      },
+      {
+        id: "GHSA-6f8q-88mv-c8vr",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-6f8q-88mv-c8vr)",
+        product: "Privasys enclave-os-mini",
+        cvss: 6.3,
+        severityOverride: "Medium",
+        vector: "CVSS 6.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 6.3) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-6f8q-88mv-c8vr"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6f8q-88mv-c8vr" }
+        ]
+      },
+      {
+        id: "GHSA-qqq3-6c47-684v",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-qqq3-6c47-684v)",
+        product: "Privasys enclave-os-mini",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-qqq3-6c47-684v"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-qqq3-6c47-684v" }
+        ]
+      },
+      {
+        id: "GHSA-xxr6-w252-4ggx",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-xxr6-w252-4ggx)",
+        product: "Privasys enclave-os-mini",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-xxr6-w252-4ggx"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-xxr6-w252-4ggx" }
+        ]
+      },
+      {
+        id: "GHSA-fmrx-fjqw-37gp",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-fmrx-fjqw-37gp)",
+        product: "Privasys enclave-os-mini",
+        cvss: 7.7,
+        severityOverride: "High",
+        vector: "CVSS 7.7 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.7) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-fmrx-fjqw-37gp"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fmrx-fjqw-37gp" }
+        ]
+      },
+      {
+        id: "GHSA-f96w-jjf8-xpw3",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-f96w-jjf8-xpw3)",
+        product: "Privasys enclave-os-mini",
+        cvss: 5.3,
+        severityOverride: "Medium",
+        vector: "CVSS 5.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 5.3) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-f96w-jjf8-xpw3"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-f96w-jjf8-xpw3" }
+        ]
+      },
+      {
+        id: "GHSA-fqrx-3wc2-4g49",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-fqrx-3wc2-4g49)",
+        product: "Privasys enclave-os-mini",
+        cvss: 4.4,
+        severityOverride: "Medium",
+        vector: "CVSS 4.4 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 4.4) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-fqrx-3wc2-4g49"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fqrx-3wc2-4g49" }
+        ]
+      },
+      {
+        id: "GHSA-mrgr-34cc-fcg8",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-mrgr-34cc-fcg8)",
+        product: "Privasys enclave-os-mini",
+        cvss: 3.7,
+        severityOverride: "Low",
+        vector: "CVSS 3.7 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Low-severity GitHub Security Advisory (CVSS 3.7) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-mrgr-34cc-fcg8"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-mrgr-34cc-fcg8" }
+        ]
+      },
+      {
+        id: "GHSA-wqf9-jfmm-f68v",
+        type: "GHSA",
+        published: "2026-09-19",
+        title: "Privasys enclave-os-mini Security Advisory (GHSA-wqf9-jfmm-f68v)",
+        product: "Privasys enclave-os-mini",
+        cvss: 4.2,
+        severityOverride: "Medium",
+        vector: "CVSS 4.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-mini",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 4.2) in Privasys enclave-os-mini.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.09.2026 — Privasys published GHSA-wqf9-jfmm-f68v"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-wqf9-jfmm-f68v" }
+        ]
+      },
+      {
+        id: "GHSA-q46g-34w4-vhmp",
+        type: "GHSA",
+        published: "2026-10-01",
+        title: "Veraison Services Security Advisory (GHSA-q46g-34w4-vhmp)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-q46g-34w4-vhmp"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" }
+        ]
+      },
+      {
+        id: "GHSA-jj9v-7353-35cv",
+        type: "GHSA",
+        published: "2026-10-01",
+        title: "Veraison Services Security Advisory (GHSA-jj9v-7353-35cv)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-jj9v-7353-35cv"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" }
+        ]
+      },
+      {
+        id: "GHSA-9rfg-55gm-hwvw",
+        type: "GHSA",
+        published: "2026-10-01",
+        title: "Veraison Services Security Advisory (GHSA-9rfg-55gm-hwvw)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-9rfg-55gm-hwvw"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" }
+        ]
+      },
+      {
+        id: "GHSA-ccfw-q8vr-cww3",
+        type: "GHSA",
+        published: "2026-10-01",
+        title: "Veraison Services Security Advisory (GHSA-ccfw-q8vr-cww3)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 5.5,
+        severityOverride: "Medium",
+        vector: "CVSS 5.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 5.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-ccfw-q8vr-cww3"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" }
+        ]
+      },
+      {
+        id: "GHSA-ffg7-hfjp-rj7v",
+        type: "GHSA",
+        published: "2026-10-01",
+        title: "Veraison Services Security Advisory (GHSA-ffg7-hfjp-rj7v)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "CVSS 6.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 6.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-ffg7-hfjp-rj7v"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ffg7-hfjp-rj7v" }
+        ]
+      },
+      {
+        id: "GHSA-cxxj-pvvx-6xcv",
+        type: "GHSA",
+        published: "2026-10-01",
+        title: "Veraison Services Security Advisory (GHSA-cxxj-pvvx-6xcv)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 4.3,
+        severityOverride: "Medium",
+        vector: "CVSS 4.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 4.3) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-cxxj-pvvx-6xcv"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" }
+        ]
+      },
+      {
+        id: "GHSA-pv6g-4385-q8c8",
+        type: "GHSA",
+        published: "2026-10-01",
+        title: "Veraison Services Security Advisory (GHSA-pv6g-4385-q8c8)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "CVSS 6.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 6.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-pv6g-4385-q8c8"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" }
+        ]
+      },
+      {
+        id: "GHSA-86rg-3pxr-6h8c",
+        type: "GHSA",
+        published: "2026-10-16",
+        title: "Veraison Services Security Advisory (GHSA-86rg-3pxr-6h8c)",
+        product: "Veraison Services (veraison/services)",
+        cvss: 3.7,
+        severityOverride: "Low",
+        vector: "CVSS 3.7 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu and Chengxin Huang; independently by Kaled Aljebur",
+        research: "draft-intra-handshake-fail",
+        description: "Low-severity GitHub Security Advisory (CVSS 3.7) in Veraison Services published 16 October 2026.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["16.10.2026 — Veraison published GHSA-86rg-3pxr-6h8c"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c" }
+        ]
+      },
+      {
+        id: "GHSA-x3w3-7mvg-hxw5",
+        type: "GHSA",
+        published: "2026-10-19",
+        title: "Weight Custody Manifest Security Advisory (GHSA-x3w3-7mvg-hxw5)",
+        product: "Weight Custody Manifest (agentrust-io/weight-custody-manifest)",
+        cvss: 5.9,
+        severityOverride: "Medium",
+        vector: "CVSS 5.9 (draft-intra-handshake-fail)",
+        affectedVersions: "weight-custody-manifest",
+        patchedVersion: "See advisory",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 5.9) in weight-custody-manifest published 19 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.10.2026 — WCM published GHSA-x3w3-7mvg-hxw5"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-x3w3-7mvg-hxw5" }
+        ]
+      },
+      {
+        id: "GHSA-jr5r-w684-fg5m",
+        type: "GHSA",
+        published: "2026-10-19",
+        title: "Weight Custody Manifest Security Advisory (GHSA-jr5r-w684-fg5m)",
+        product: "Weight Custody Manifest (agentrust-io/weight-custody-manifest)",
+        cvss: 5.9,
+        severityOverride: "Medium",
+        vector: "CVSS 5.9 (draft-intra-handshake-fail)",
+        affectedVersions: "weight-custody-manifest",
+        patchedVersion: "See advisory",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 5.9) in weight-custody-manifest published 19 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["19.10.2026 — WCM published GHSA-jr5r-w684-fg5m"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-jr5r-w684-fg5m" }
+        ]
+      },
+      {
+        id: "GHSA-2w6f-8xrm-f9xw",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-2w6f-8xrm-f9xw)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 8.3,
+        severityOverride: "High",
+        vector: "CVSS 8.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 8.3) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-2w6f-8xrm-f9xw"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-2w6f-8xrm-f9xw" }
+        ]
+      },
+      {
+        id: "GHSA-4456-rr46-r7v6",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-4456-rr46-r7v6)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 8.2,
+        severityOverride: "High",
+        vector: "CVSS 8.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 8.2) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-4456-rr46-r7v6"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4456-rr46-r7v6" }
+        ]
+      },
+      {
+        id: "GHSA-4pqf-h3v4-fq3c",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-4pqf-h3v4-fq3c)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 2.3,
+        severityOverride: "Low",
+        vector: "CVSS 2.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Low-severity GitHub Security Advisory (CVSS 2.3) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-4pqf-h3v4-fq3c"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4pqf-h3v4-fq3c" }
+        ]
+      },
+      {
+        id: "GHSA-58mm-x75f-qv9h",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-58mm-x75f-qv9h)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 6.9,
+        severityOverride: "Medium",
+        vector: "CVSS 6.9 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 6.9) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-58mm-x75f-qv9h"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-58mm-x75f-qv9h" }
+        ]
+      },
+      {
+        id: "GHSA-83wg-c3jj-cf77",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-83wg-c3jj-cf77)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 9.2,
+        severityOverride: "Critical",
+        vector: "CVSS 9.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Critical-severity GitHub Security Advisory (CVSS 9.2) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-83wg-c3jj-cf77"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-83wg-c3jj-cf77" }
+        ]
+      },
+      {
+        id: "GHSA-gh56-wjpj-xppq",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-gh56-wjpj-xppq)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 8.2,
+        severityOverride: "High",
+        vector: "CVSS 8.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 8.2) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-gh56-wjpj-xppq"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-gh56-wjpj-xppq" }
+        ]
+      },
+      {
+        id: "GHSA-j83r-456j-5qj2",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-j83r-456j-5qj2)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 6.9,
+        severityOverride: "Medium",
+        vector: "CVSS 6.9 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 6.9) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-j83r-456j-5qj2"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-j83r-456j-5qj2" }
+        ]
+      },
+      {
+        id: "GHSA-qp28-6j56-j83v",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-qp28-6j56-j83v)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 9.2,
+        severityOverride: "Critical",
+        vector: "CVSS 9.2 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Critical-severity GitHub Security Advisory (CVSS 9.2) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-qp28-6j56-j83v"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v" }
+        ]
+      },
+      {
+        id: "GHSA-qrvp-grrm-qpqv",
+        type: "GHSA",
+        published: "2026-10-20",
+        title: "Privasys enclave-os-virtual Security Advisory (GHSA-qrvp-grrm-qpqv)",
+        product: "Privasys enclave-os-virtual",
+        cvss: 9.4,
+        severityOverride: "Critical",
+        vector: "CVSS 9.4 (draft-intra-handshake-fail)",
+        affectedVersions: "Privasys enclave-os-virtual",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Critical-severity GitHub Security Advisory (CVSS 9.4) in Privasys enclave-os-virtual published 20 October 2026.",
+        remediation: "Apply vendor advisory patch.",
+        timeline: ["20.10.2026 — Privasys published GHSA-qrvp-grrm-qpqv"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv" }
+        ]
+      }
+    ];
+
+    // Application State
+    let vulnerabilities = [...DEFAULT_VULNERABILITIES];
+    let state = {
+      search: "",
+      type: "ALL",
+      severity: "ALL",
+      scoreBucket: null,
+      sortBy: "date-desc"
+    };
+
+    function getAdvisoryId(item) {
+      return item.id || item.cve || "";
+    }
+
+    function getAdvisoryType(item) {
+      if (item.type) return item.type.toUpperCase();
+      const id = getAdvisoryId(item).toUpperCase();
+      if (id.startsWith("GHSA-")) return "GHSA";
+      if (id.startsWith("EUVD-")) return "EUVD";
+      return "CVE";
+    }
+
+    /**
+     * Derive CVSS v3.1 qualitative severity rating from numeric score
+     */
+    function getSeverityLabel(scoreOrItem) {
+      const item = typeof scoreOrItem === "object" && scoreOrItem !== null ? scoreOrItem : null;
+      if (item && item.severityOverride) return item.severityOverride;
+      const score = item ? Number(item.cvss) : Number(scoreOrItem);
+      if (score >= 9.0) return "Critical";
+      if (score >= 7.0) return "High";
+      if (score >= 4.0) return "Medium";
+      if (score > 0.0) return "Low";
+      return "None";
+    }
+
+    /**
+     * Styling tokens per severity level
+     */
+    function getSeverityStyles(severity) {
+      switch (severity) {
+        case "Critical":
+          return {
+            badge: "bg-rose-50 text-rose-700 border border-rose-200",
+            dot: "bg-rose-600",
+            bar: "bg-rose-600"
+          };
+        case "High":
+          return {
+            badge: "bg-orange-50 text-orange-700 border border-orange-200",
+            dot: "bg-orange-500",
+            bar: "bg-orange-500"
+          };
+        case "Medium":
+          return {
+            badge: "bg-amber-50 text-amber-800 border border-amber-200",
+            dot: "bg-amber-400",
+            bar: "bg-amber-400"
+          };
+        default:
+          return {
+            badge: "bg-emerald-50 text-emerald-700 border border-emerald-200",
+            dot: "bg-emerald-500",
+            bar: "bg-emerald-500"
+          };
+      }
+    }
+
+    /**
+     * Format ISO date (YYYY-MM-DD) into European/Swiss DD.MM.YYYY style
+     */
+    function formatDate(isoStr) {
+      if (!isoStr || !isoStr.includes("-")) return isoStr;
+      const [y, m, d] = isoStr.split("-");
+      return `${d}.${m}.${y}`;
+    }
+
+    /**
+     * Filter and sort vulnerabilities based on current state
+     */
+    function getFilteredVulnerabilities({ ignoreScoreBucket = false } = {}) {
+      const query = state.search.trim().toLowerCase();
+
+      let filtered = vulnerabilities.filter((item) => {
+        const advType = getAdvisoryType(item);
+        const sev = getSeverityLabel(item);
+
+        if (state.type !== "ALL" && advType !== state.type) {
+          return false;
+        }
+
+        if (state.severity !== "ALL" && sev !== state.severity) {
+          return false;
+        }
+
+        if (!ignoreScoreBucket && state.scoreBucket !== null) {
+          const bucket = Math.min(10, Math.max(0, Math.floor(Number(item.cvss) || 0)));
+          if (bucket !== state.scoreBucket) return false;
+        }
+
+        if (query) {
+          const idStr = getAdvisoryId(item);
+          const haystack = `${idStr} ${advType} ${item.title || ""} ${item.product || ""} ${item.finders || ""} ${item.research || ""} ${item.description || ""}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        switch (state.sortBy) {
+          case "date-asc":
+            return (a.published || "").localeCompare(b.published || "");
+          case "cvss-desc":
+            return Number(b.cvss) - Number(a.cvss) || (b.published || "").localeCompare(a.published || "");
+          case "cvss-asc":
+            return Number(a.cvss) - Number(b.cvss) || (b.published || "").localeCompare(a.published || "");
+          case "id-asc":
+            return getAdvisoryId(a).localeCompare(getAdvisoryId(b));
+          case "product-asc":
+            return (a.product || "").localeCompare(b.product || "");
+          case "date-desc":
+          default:
+            return (b.published || "").localeCompare(a.published || "");
+        }
+      });
+
+      return filtered;
+    }
+
+    /**
+     * Render interactive CVSS Base Score Distribution Bar Chart (0..10)
+     */
+    function renderCvssChart() {
+      const grid = document.getElementById("cvssChartGrid");
+      const labels = document.getElementById("cvssChartLabels");
+      const banner = document.getElementById("scoreFilterBanner");
+      const bannerText = document.getElementById("scoreFilterText");
+
+      const dataset = getFilteredVulnerabilities({ ignoreScoreBucket: true });
+      const buckets = Array(11).fill(0);
+      dataset.forEach((v) => {
+        const idx = Math.min(10, Math.max(0, Math.floor(Number(v.cvss) || 0)));
+        buckets[idx]++;
+      });
+
+      const maxCount = Math.max(...buckets, 1);
+
+      grid.innerHTML = "";
+      labels.innerHTML = "";
+
+      for (let score = 0; score <= 10; score++) {
+        const count = buckets[score];
+        const heightPct = count === 0 ? 4 : Math.max(14, Math.round((count / maxCount) * 100));
+        const sev = score === 0 ? "Low" : getSeverityLabel(score);
+        const styles = getSeverityStyles(sev);
+        const isSelected = state.scoreBucket === score;
+        const isDimmed = state.scoreBucket !== null && !isSelected;
+
+        const barCol = document.createElement("button");
+        barCol.type = "button";
+        barCol.onclick = () => toggleScoreBucket(score);
+        barCol.title = score === 10
+          ? `CVSS 10.0: ${count} advisories`
+          : `CVSS ${score}.0 – ${score}.9: ${count} advisories`;
+        barCol.className = "h-full flex flex-col justify-end items-center group focus:outline-none cursor-pointer";
+
+        const countSpan = document.createElement("span");
+        countSpan.textContent = count > 0 ? count : "";
+        countSpan.className = `text-[11px] font-mono mb-1 transition-opacity ${
+          count > 0 ? "text-slate-700 font-semibold" : "opacity-0"
+        }`;
+
+        const barDiv = document.createElement("div");
+        barDiv.style.height = `${heightPct}%`;
+        barDiv.className = `cvss-bar w-full max-w-[34px] rounded-t-sm ${
+          count === 0 ? "bg-slate-200/70" : styles.bar
+        } ${isSelected ? "ring-2 ring-offset-2 ring-slate-900" : ""} ${
+          isDimmed ? "opacity-30" : "opacity-95 group-hover:opacity-100"
+        }`;
+
+        barCol.appendChild(countSpan);
+        barCol.appendChild(barDiv);
+        grid.appendChild(barCol);
+
+        const lbl = document.createElement("button");
+        lbl.type = "button";
+        lbl.onclick = () => toggleScoreBucket(score);
+        lbl.textContent = score;
+        lbl.className = `py-0.5 rounded cursor-pointer transition ${
+          isSelected
+            ? "bg-slate-900 text-white font-bold"
+            : "text-slate-600 hover:text-slate-900"
+        }`;
+        labels.appendChild(lbl);
+      }
+
+      if (state.scoreBucket !== null) {
+        banner.classList.remove("hidden");
+        bannerText.textContent =
+          state.scoreBucket === 10
+            ? "Filtered by CVSS Base Score: 10.0"
+            : `Filtered by CVSS Base Score range: ${state.scoreBucket}.0 – ${state.scoreBucket}.9`;
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    /**
+     * Update type and severity pill counters and active styling
+     */
+    function renderFilterPills() {
+      const typeCounts = { ALL: vulnerabilities.length, CVE: 0, GHSA: 0, EUVD: 0 };
+      const sevCounts = { ALL: vulnerabilities.length, Critical: 0, High: 0, Medium: 0, Low: 0 };
+
+      vulnerabilities.forEach((v) => {
+        const t = getAdvisoryType(v);
+        if (typeCounts[t] !== undefined) typeCounts[t]++;
+        const sev = getSeverityLabel(v);
+        if (sevCounts[sev] !== undefined) sevCounts[sev]++;
+      });
+
+      Object.keys(typeCounts).forEach((key) => {
+        const el = document.getElementById(`type-count-${key}`);
+        if (el) el.textContent = `(${typeCounts[key]})`;
+      });
+
+      document.querySelectorAll(".type-pill").forEach((btn) => {
+        const t = btn.getAttribute("data-type");
+        if (t === state.type) {
+          btn.className =
+            "type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white shadow-2xs";
+        } else {
+          btn.className =
+            "type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+
+      Object.keys(sevCounts).forEach((key) => {
+        const el = document.getElementById(`count-${key}`);
+        if (el) el.textContent = `(${sevCounts[key]})`;
+      });
+
+      document.querySelectorAll(".severity-pill").forEach((btn) => {
+        const sev = btn.getAttribute("data-severity");
+        if (sev === state.severity) {
+          btn.className =
+            "severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white shadow-2xs";
+        } else {
+          btn.className =
+            "severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+    }
+
+    /**
+     * Render main advisory table
+     */
+    function renderTable() {
+      const tbody = document.getElementById("cveTableBody");
+      const emptyState = document.getElementById("emptyState");
+      const resultsCountText = document.getElementById("resultsCountText");
+
+      const items = getFilteredVulnerabilities();
+      resultsCountText.textContent = `Showing ${items.length} of ${vulnerabilities.length} ${
+        vulnerabilities.length === 1 ? "advisory" : "advisories"
+      }`;
+
+      if (items.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      tbody.innerHTML = items
+        .map((item) => {
+          const advId = getAdvisoryId(item);
+          const advType = getAdvisoryType(item);
+          const sev = getSeverityLabel(item);
+          const styles = getSeverityStyles(sev);
+          const scoreFormatted = Number(item.cvss).toFixed(1);
+
+          return `
+            <tr class="hover:bg-slate-50/90 transition-colors group">
+              <td class="py-4 pl-4 pr-3 sm:pl-6 whitespace-nowrap text-slate-600 font-mono text-xs">
+                ${escapeHtml(formatDate(item.published))}
+              </td>
+              <td class="py-4 px-3 whitespace-nowrap">
+                <button
+                  type="button"
+                  onclick="openAdvisoryModal('${escapeHtml(advId)}')"
+                  class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200/90 hover:border-slate-400 hover:bg-white transition cursor-pointer"
+                >
+                  <span class="text-[10px] px-1 py-0.2 rounded bg-slate-200/80 text-slate-700">${escapeHtml(advType)}</span>
+                  <span>${escapeHtml(advId)}</span>
+                </button>
+              </td>
+              <td class="py-4 px-3">
+                <button
+                  type="button"
+                  onclick="openAdvisoryModal('${escapeHtml(advId)}')"
+                  class="text-left font-medium text-slate-900 group-hover:text-brand-red transition-colors leading-snug cursor-pointer"
+                >
+                  ${escapeHtml(item.title)}
+                </button>
+                ${item.research ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.research)}</div>` : ""}
+              </td>
+              <td class="py-4 px-3 text-slate-700 text-xs sm:text-sm">
+                ${escapeHtml(item.product)}
+              </td>
+              <td class="py-4 pl-3 pr-4 sm:pr-6 whitespace-nowrap text-right">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${styles.badge}">
+                  <span class="w-1.5 h-1.5 rounded-full ${styles.dot}"></span>
+                  <span>${sev}</span>
+                  <span class="font-mono opacity-90">${scoreFormatted}</span>
+                </span>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * Master UI re-render
+     */
+    function renderAll() {
+      renderFilterPills();
+      renderCvssChart();
+      renderTable();
+    }
+
+    function toggleScoreBucket(score) {
+      state.scoreBucket = state.scoreBucket === score ? null : score;
+      renderAll();
+    }
+
+    function clearScoreBucket() {
+      state.scoreBucket = null;
+      renderAll();
+    }
+
+    function clearSearch() {
+      state.search = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderAll();
+    }
+
+    function resetAllFilters() {
+      state = {
+        search: "",
+        type: "ALL",
+        severity: "ALL",
+        scoreBucket: null,
+        sortBy: "date-desc"
+      };
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sortSelect").value = "date-desc";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderAll();
+    }
+
+    /**
+     * Advisory Detail Modal Controls
+     */
+    function openAdvisoryModal(advId) {
+      const item = vulnerabilities.find((v) => getAdvisoryId(v) === advId);
+      if (!item) return;
+
+      const idStr = getAdvisoryId(item);
+      const advType = getAdvisoryType(item);
+      const sev = getSeverityLabel(item);
+      const styles = getSeverityStyles(sev);
+
+      document.getElementById("modalCveBadge").textContent = `${advType} · ${idStr}`;
+      const sevBadge = document.getElementById("modalSeverityBadge");
+      sevBadge.textContent = `${sev} ${Number(item.cvss).toFixed(1)}`;
+      sevBadge.className = `text-xs font-semibold px-2.5 py-0.5 rounded-full ${styles.badge}`;
+
+      document.getElementById("modalDateText").textContent = `Published ${formatDate(item.published)}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalProduct").textContent = item.product;
+      document.getElementById("modalResearch").textContent = item.research || "draft-intra-handshake-fail";
+      document.getElementById("modalFinders").textContent = item.finders || "See draft-intra-handshake-fail";
+      document.getElementById("modalVector").textContent = item.vector || "CVSS v3.1 (draft-intra-handshake-fail)";
+      document.getElementById("modalAffectedVersions").textContent = item.affectedVersions || "See advisory";
+      document.getElementById("modalPatchedVersion").textContent = item.patchedVersion || "See advisory";
+      document.getElementById("modalDescription").textContent = item.description || "No technical description provided.";
+      document.getElementById("modalRemediation").textContent = item.remediation || "Apply the latest security updates and migrate to post-handshake attestation.";
+
+      const timelineList = document.getElementById("modalTimeline");
+      const events = item.timeline && item.timeline.length > 0
+        ? item.timeline
+        : [`${formatDate(item.published)} — Public advisory published`];
+      timelineList.innerHTML = events.map((ev) => `<li>${escapeHtml(ev)}</li>`).join("");
+
+      const linksContainer = document.getElementById("modalReferenceLinks");
+      const links = Array.isArray(item.links) && item.links.length > 0
+        ? item.links
+        : (advType === "EUVD"
+            ? [{ label: "ENISA EUVD", url: `https://euvd.enisa.europa.eu/enisa/${encodeURIComponent(idStr)}` }]
+            : advType === "GHSA"
+            ? [{ label: "GitHub Advisories", url: `https://github.com/advisories?query=${encodeURIComponent(idStr)}` }]
+            : [
+                { label: "CVE.org", url: `https://www.cve.org/CVERecord?id=${encodeURIComponent(idStr)}` },
+                { label: "NVD", url: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(idStr)}` }
+              ]);
+
+      linksContainer.innerHTML = links
+        .map(
+          (l) => `
+          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-brand-red transition">
+            <span>${escapeHtml(l.label)}</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+        `
+        )
+        .join("");
+
+      document.getElementById("advisoryModal").classList.remove("hidden");
+    }
+
+    function closeAdvisoryModal() {
+      document.getElementById("advisoryModal").classList.add("hidden");
+    }
+
+    /**
+     * EAT & Draft Notes Modal Controls
+     */
+    function openEatModal() {
+      document.getElementById("eatModal").classList.remove("hidden");
+    }
+
+    function closeEatModal() {
+      document.getElementById("eatModal").classList.add("hidden");
+    }
+
+    /**
+     * GitHub Pages Setup & Live JSON Editor Modal
+     */
+    function openSetupModal() {
+      const editor = document.getElementById("jsonEditor");
+      const err = document.getElementById("jsonErrorMsg");
+      err.classList.add("hidden");
+      editor.value = JSON.stringify(vulnerabilities, null, 2);
+      document.getElementById("setupModal").classList.remove("hidden");
+    }
+
+    function closeSetupModal() {
+      document.getElementById("setupModal").classList.add("hidden");
+    }
+
+    function applyJsonDataset() {
+      const editor = document.getElementById("jsonEditor");
+      const err = document.getElementById("jsonErrorMsg");
+      try {
+        const parsed = JSON.parse(editor.value);
+        if (!Array.isArray(parsed)) {
+          throw new Error("JSON root must be an array of advisory objects.");
+        }
+        parsed.forEach((entry, idx) => {
+          const idVal = entry.id || entry.cve;
+          if (!idVal || !entry.title || !entry.product || typeof entry.cvss !== "number") {
+            throw new Error(`Item #${idx + 1} must include 'id' (or 'cve'), 'title', 'product', and numeric 'cvss'.`);
+          }
+        });
+        vulnerabilities = parsed;
+        err.classList.add("hidden");
+        renderAll();
+        showToast(`Loaded ${vulnerabilities.length} advisories into table`);
+      } catch (e) {
+        err.textContent = `Invalid JSON: ${e.message}`;
+        err.classList.remove("hidden");
+      }
+    }
+
+    function resetDefaultDataset() {
+      vulnerabilities = [...DEFAULT_VULNERABILITIES];
+      document.getElementById("jsonEditor").value = JSON.stringify(vulnerabilities, null, 2);
+      document.getElementById("jsonErrorMsg").classList.add("hidden");
+      renderAll();
+      showToast("Restored draft-intra-handshake-fail dataset");
+    }
+
+    function copyJsonDataset() {
+      const editor = document.getElementById("jsonEditor");
+      editor.select();
+      editor.setSelectionRange(0, 999999);
+      document.execCommand("copy");
+      showToast("Advisory JSON copied to clipboard");
+    }
+
+    function downloadJsonDataset() {
+      const editor = document.getElementById("jsonEditor");
+      const content = editor.value || JSON.stringify(vulnerabilities, null, 2);
+      const blob = new Blob([content], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "advisories.json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded advisories.json");
+    }
+
+    function switchNavToast(sectionName) {
+      showToast(`Navigation demo: "${sectionName}" link (currently viewing Vulnerabilities)`);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastMessage").textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Event Listeners
+    document.addEventListener("DOMContentLoaded", () => {
+      const searchInput = document.getElementById("searchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const sortSelect = document.getElementById("sortSelect");
+
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        if (state.search.length > 0) {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
+        renderAll();
+      });
+
+      sortSelect.addEventListener("change", (e) => {
+        state.sortBy = e.target.value;
+        renderAll();
+      });
+
+      document.querySelectorAll(".type-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.type = btn.getAttribute("data-type");
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".severity-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.severity = btn.getAttribute("data-severity");
+          renderAll();
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeAdvisoryModal();
+          closeEatModal();
+          closeSetupModal();
+        }
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
