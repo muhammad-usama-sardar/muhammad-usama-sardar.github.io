@@ -65,9 +65,14 @@
         <!-- Minimal Text Header Identity -->
         <div class="flex items-center">
           <a href="#" class="flex flex-col group focus:outline-none">
-            <span class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 group-hover:text-brand-red transition-colors">
-              Early Attestation Vulnerabilities
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-sm sm:text-base font-semibold tracking-tight text-slate-900 group-hover:text-brand-red transition-colors">
+                Early Attestation Vulnerabilities
+              </span>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wide bg-amber-50 text-amber-800 border border-amber-200">
+                Preview
+              </span>
+            </div>
             <span class="text-[11px] text-slate-500 hidden sm:inline leading-none mt-0.5">
               Early Attestation Ecosystem · CVEs, GHSAs &amp; EUVDs
             </span>
@@ -141,10 +146,10 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
         <div>
           <h2 class="text-sm font-semibold text-slate-900 uppercase tracking-wider">
-            CVSS v3.1 Base Score Distribution
+            CVSS Base Score Distribution
           </h2>
           <p class="text-xs text-slate-500 mt-0.5">
-            Click any score bucket (0–10) to filter advisories by exact score range, or click again to clear.
+            Click any interval bar between integer scores (0–10) to filter advisories in that range, or click again to clear.
           </p>
         </div>
         <!-- Legend -->
@@ -164,14 +169,15 @@
         </div>
       </div>
 
-      <!-- Bar Chart Container -->
-      <div class="relative pt-4 pb-1">
-        <div id="cvssChartGrid" class="grid grid-cols-11 gap-1.5 sm:gap-3 items-end h-36 border-b border-slate-300 px-1 sm:px-4">
+      <!-- 10-Interval Bar Chart with 11 Boundary Tick Marks (0..10) -->
+      <div class="relative pt-4 pb-1 px-2 sm:px-5">
+        <!-- 10 Interval Columns (each spans between consecutive integer ticks i and i+1) -->
+        <div id="cvssChartGrid" class="grid grid-cols-10 gap-1.5 sm:gap-2.5 items-end h-36 border-b border-slate-300 px-1 sm:px-2">
           <!-- Bars rendered dynamically by JS -->
         </div>
-        <!-- X-axis labels (0 to 10) -->
-        <div id="cvssChartLabels" class="grid grid-cols-11 gap-1.5 sm:gap-3 text-center mt-2 px-1 sm:px-4 text-xs font-mono text-slate-600">
-          <!-- Labels rendered dynamically by JS -->
+        <!-- 11 Integer Boundary Tick Marks & Labels (0 at far left edge, 1..9 between bars, 10 at far right edge) -->
+        <div id="cvssChartLabels" class="relative h-6 mt-1.5 text-xs font-mono text-slate-600 select-none">
+          <!-- Boundary tick labels rendered dynamically by JS -->
         </div>
       </div>
 
@@ -312,15 +318,11 @@
 
   <!-- Minimalist Footer -->
   <footer class="border-t border-slate-200 bg-slate-50/60 mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-      <div class="flex items-center gap-2">
-        <span class="w-2 h-2 rounded-full bg-brand-red"></span>
-        <span>Security Research &amp; Coordinated Vulnerability Disclosure</span>
-      </div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-end gap-4 text-xs text-slate-500">
       <div class="flex flex-wrap items-center gap-5">
         <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">CVE.org</a>
         <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">NVD Database</a>
-        <a href="https://www.first.org/cvss/v3.1/specification-document" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">CVSS v3.1 Spec</a>
+        <a href="https://www.first.org/cvss/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">FIRST CVSS</a>
         <button onclick="openSetupModal()" class="text-slate-700 font-medium hover:text-brand-red transition cursor-pointer">
           Host on GitHub Pages
         </button>
@@ -378,7 +380,7 @@
               <span id="modalPatchedVersion" class="font-mono font-medium text-emerald-700"></span>
             </div>
             <div class="sm:col-span-2">
-              <span class="text-slate-500 block mb-0.5">CVSS v3.1 Vector / Score Notes</span>
+              <span class="text-slate-500 block mb-0.5">CVSS Vector / Score Notes</span>
               <span id="modalVector" class="font-mono text-slate-800 break-all"></span>
             </div>
           </div>
@@ -610,7 +612,7 @@
         product: "CoCoS / Cocos AI Attested TLS",
         cvss: 7.5,
         severityOverride: "High",
-        vector: "CVSS:3.1 (draft-intra-handshake-fail)",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
         affectedVersions: "Early / intra-handshake attested TLS",
         patchedVersion: "Migrated to post-handshake attestation (v0.9.0+)",
         finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, and Jean-Marie Jacquet",
@@ -884,7 +886,7 @@
         product: "Edgeless Systems Contrast",
         cvss: 9.6,
         severityOverride: "Critical",
-        vector: "CVSS v3.1 9.6 (EarlyAttestationBleed)",
+        vector: "CVSS 9.6 (EarlyAttestationBleed)",
         affectedVersions: "Contrast < 1.23.1",
         patchedVersion: "1.23.1",
         finders: "Markus Rudy; independently by Songbo Bu and Muhammad Usama Sardar",
@@ -2531,11 +2533,22 @@
     }
 
     /**
-     * Derive CVSS v3.1 qualitative severity rating from numeric score
+     * Map numeric CVSS score (0.0 - 10.0) into one of the 10 interval buckets:
+     * 0: [0.0, 1.0), 1: [1.0, 2.0), ..., 8: [8.0, 9.0), 9: [9.0, 10.0]
+     */
+    function getScoreIntervalIndex(cvss) {
+      const val = Number(cvss);
+      if (Number.isNaN(val) || val <= 0) return 0;
+      if (val >= 9.0) return 9;
+      return Math.floor(val);
+    }
+
+    /**
+     * Derive CVSS qualitative severity rating from numeric score
      */
     function getSeverityLabel(scoreOrItem) {
       const item = typeof scoreOrItem === "object" && scoreOrItem !== null ? scoreOrItem : null;
-      if (item && item.severityOverride) return item.severityOverride;
+      if (item && ["Critical", "High", "Medium", "Low", "None"].includes(item.severityOverride)) return item.severityOverride;
       const score = item ? Number(item.cvss) : Number(scoreOrItem);
       if (score >= 9.0) return "Critical";
       if (score >= 7.0) return "High";
@@ -2604,7 +2617,7 @@
         }
 
         if (!ignoreScoreBucket && state.scoreBucket !== null) {
-          const bucket = Math.min(10, Math.max(0, Math.floor(Number(item.cvss) || 0)));
+          const bucket = getScoreIntervalIndex(item.cvss);
           if (bucket !== state.scoreBucket) return false;
         }
 
@@ -2639,7 +2652,9 @@
     }
 
     /**
-     * Render interactive CVSS Base Score Distribution Bar Chart (0..10)
+     * Render interactive CVSS Base Score Distribution Bar Chart:
+     * 10 interval bars ([0,1), [1,2), ..., [9,10]) positioned strictly between
+     * 11 integer boundary ticks (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10).
      */
     function renderCvssChart() {
       const grid = document.getElementById("cvssChartGrid");
@@ -2648,9 +2663,9 @@
       const bannerText = document.getElementById("scoreFilterText");
 
       const dataset = getFilteredVulnerabilities({ ignoreScoreBucket: true });
-      const buckets = Array(11).fill(0);
+      const buckets = Array(10).fill(0);
       dataset.forEach((v) => {
-        const idx = Math.min(10, Math.max(0, Math.floor(Number(v.cvss) || 0)));
+        const idx = getScoreIntervalIndex(v.cvss);
         buckets[idx]++;
       });
 
@@ -2659,32 +2674,34 @@
       grid.innerHTML = "";
       labels.innerHTML = "";
 
-      for (let score = 0; score <= 10; score++) {
-        const count = buckets[score];
-        const heightPct = count === 0 ? 4 : Math.max(14, Math.round((count / maxCount) * 100));
-        const sev = score === 0 ? "Low" : getSeverityLabel(score);
+      for (let idx = 0; idx < 10; idx++) {
+        const count = buckets[idx];
+        const lower = idx;
+        const upper = idx + 1;
+        const rangeLabel = idx === 9 ? "9.0 – 10.0" : `${lower}.0 – ${lower}.9`;
+        const heightPct = count === 0 ? 3 : Math.max(12, Math.round((count / maxCount) * 100));
+        const representativeScore = idx === 0 ? 0.5 : idx + 0.5;
+        const sev = getSeverityLabel(representativeScore);
         const styles = getSeverityStyles(sev);
-        const isSelected = state.scoreBucket === score;
+        const isSelected = state.scoreBucket === idx;
         const isDimmed = state.scoreBucket !== null && !isSelected;
 
         const barCol = document.createElement("button");
         barCol.type = "button";
-        barCol.onclick = () => toggleScoreBucket(score);
-        barCol.title = score === 10
-          ? `CVSS 10.0: ${count} advisories`
-          : `CVSS ${score}.0 – ${score}.9: ${count} advisories`;
+        barCol.onclick = () => toggleScoreBucket(idx);
+        barCol.title = `CVSS ${rangeLabel}: ${count} ${count === 1 ? "advisory" : "advisories"}`;
         barCol.className = "h-full flex flex-col justify-end items-center group focus:outline-none cursor-pointer";
 
         const countSpan = document.createElement("span");
-        countSpan.textContent = count > 0 ? count : "";
-        countSpan.className = `text-[11px] font-mono mb-1 transition-opacity ${
-          count > 0 ? "text-slate-700 font-semibold" : "opacity-0"
+        countSpan.textContent = count;
+        countSpan.className = `text-[11px] font-mono mb-1 transition-colors ${
+          count > 0 ? "text-slate-700 font-semibold" : "text-slate-400"
         }`;
 
         const barDiv = document.createElement("div");
         barDiv.style.height = `${heightPct}%`;
-        barDiv.className = `cvss-bar w-full max-w-[34px] rounded-t-sm ${
-          count === 0 ? "bg-slate-200/70" : styles.bar
+        barDiv.className = `cvss-bar w-full rounded-t-sm ${
+          count === 0 ? "bg-slate-200/80" : styles.bar
         } ${isSelected ? "ring-2 ring-offset-2 ring-slate-900" : ""} ${
           isDimmed ? "opacity-30" : "opacity-95 group-hover:opacity-100"
         }`;
@@ -2692,25 +2709,37 @@
         barCol.appendChild(countSpan);
         barCol.appendChild(barDiv);
         grid.appendChild(barCol);
+      }
 
-        const lbl = document.createElement("button");
-        lbl.type = "button";
-        lbl.onclick = () => toggleScoreBucket(score);
-        lbl.textContent = score;
-        lbl.className = `py-0.5 rounded cursor-pointer transition ${
-          isSelected
-            ? "bg-slate-900 text-white font-bold"
-            : "text-slate-600 hover:text-slate-900"
-        }`;
-        labels.appendChild(lbl);
+      // Render 11 boundary ticks (0..10) at exact interval edges between bars
+      for (let tick = 0; tick <= 10; tick++) {
+        const tickEl = document.createElement("div");
+        tickEl.style.left = `${tick * 10}%`;
+        tickEl.className = "absolute top-0 -translate-x-1/2 flex flex-col items-center";
+
+        const tickMark = document.createElement("span");
+        tickMark.className = "w-px h-1.5 bg-slate-400 mb-0.5";
+
+        const tickText = document.createElement("span");
+        tickText.textContent = tick;
+        const isFlankingSelected =
+          state.scoreBucket !== null && (tick === state.scoreBucket || tick === state.scoreBucket + 1);
+        tickText.className = isFlankingSelected
+          ? "font-bold text-slate-900"
+          : "text-slate-600";
+
+        tickEl.appendChild(tickMark);
+        tickEl.appendChild(tickText);
+        labels.appendChild(tickEl);
       }
 
       if (state.scoreBucket !== null) {
         banner.classList.remove("hidden");
-        bannerText.textContent =
-          state.scoreBucket === 10
-            ? "Filtered by CVSS Base Score: 10.0"
-            : `Filtered by CVSS Base Score range: ${state.scoreBucket}.0 – ${state.scoreBucket}.9`;
+        const activeRange =
+          state.scoreBucket === 9
+            ? "9.0 – 10.0"
+            : `${state.scoreBucket}.0 – ${state.scoreBucket}.9`;
+        bannerText.textContent = `Filtered by CVSS Base Score interval: ${activeRange}`;
       } else {
         banner.classList.add("hidden");
       }
@@ -2800,7 +2829,7 @@
               <td class="py-4 px-3 whitespace-nowrap">
                 <button
                   type="button"
-                  onclick="openAdvisoryModal('${escapeHtml(advId)}')"
+                  data-advisory-id="${escapeHtml(advId)}"
                   class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200/90 hover:border-slate-400 hover:bg-white transition cursor-pointer"
                 >
                   <span class="text-[10px] px-1 py-0.2 rounded bg-slate-200/80 text-slate-700">${escapeHtml(advType)}</span>
@@ -2810,7 +2839,7 @@
               <td class="py-4 px-3">
                 <button
                   type="button"
-                  onclick="openAdvisoryModal('${escapeHtml(advId)}')"
+                  data-advisory-id="${escapeHtml(advId)}"
                   class="text-left font-medium text-slate-900 group-hover:text-brand-red transition-colors leading-snug cursor-pointer"
                 >
                   ${escapeHtml(item.title)}
@@ -2874,6 +2903,20 @@
     }
 
     /**
+     * Only permit absolute HTTPS references from imported advisory data.
+     * This blocks javascript:, data:, vbscript:, and other active URL schemes.
+     */
+    function safeExternalUrl(value) {
+      if (typeof value !== "string" || value.length > 2048) return null;
+      try {
+        const url = new URL(value);
+        return url.protocol === "https:" ? url.href : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    /**
      * Advisory Detail Modal Controls
      */
     function openAdvisoryModal(advId) {
@@ -2895,7 +2938,7 @@
       document.getElementById("modalProduct").textContent = item.product;
       document.getElementById("modalResearch").textContent = item.research || "draft-intra-handshake-fail";
       document.getElementById("modalFinders").textContent = item.finders || "See draft-intra-handshake-fail";
-      document.getElementById("modalVector").textContent = item.vector || "CVSS v3.1 (draft-intra-handshake-fail)";
+      document.getElementById("modalVector").textContent = item.vector || "CVSS (draft-intra-handshake-fail)";
       document.getElementById("modalAffectedVersions").textContent = item.affectedVersions || "See advisory";
       document.getElementById("modalPatchedVersion").textContent = item.patchedVersion || "See advisory";
       document.getElementById("modalDescription").textContent = item.description || "No technical description provided.";
@@ -2919,18 +2962,32 @@
                 { label: "NVD", url: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(idStr)}` }
               ]);
 
-      linksContainer.innerHTML = links
-        .map(
-          (l) => `
-          <a href="${escapeHtml(l.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-brand-red transition">
-            <span>${escapeHtml(l.label)}</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-            </svg>
-          </a>
-        `
-        )
-        .join("");
+      linksContainer.replaceChildren();
+      links.forEach((link) => {
+        const safeUrl = link && safeExternalUrl(link.url);
+        if (!safeUrl) return;
+        const anchor = document.createElement("a");
+        anchor.href = safeUrl;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.className = "inline-flex items-center gap-1 text-xs font-medium text-slate-700 hover:text-brand-red transition";
+        const label = document.createElement("span");
+        label.textContent = String(link.label || "Reference").slice(0, 200);
+        anchor.appendChild(label);
+        const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        icon.setAttribute("class", "w-3.5 h-3.5");
+        icon.setAttribute("fill", "none");
+        icon.setAttribute("stroke", "currentColor");
+        icon.setAttribute("viewBox", "0 0 24 24");
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("stroke-linejoin", "round");
+        path.setAttribute("stroke-width", "2");
+        path.setAttribute("d", "M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14");
+        icon.appendChild(path);
+        anchor.appendChild(icon);
+        linksContainer.appendChild(anchor);
+      });
 
       document.getElementById("advisoryModal").classList.remove("hidden");
     }
@@ -2969,14 +3026,56 @@
       const editor = document.getElementById("jsonEditor");
       const err = document.getElementById("jsonErrorMsg");
       try {
+        if (editor.value.length > 2_000_000) {
+          throw new Error("Dataset exceeds the 2 MB import limit.");
+        }
         const parsed = JSON.parse(editor.value);
         if (!Array.isArray(parsed)) {
           throw new Error("JSON root must be an array of advisory objects.");
         }
+        if (parsed.length > 500) {
+          throw new Error("Dataset cannot contain more than 500 advisories.");
+        }
+        const seenIds = new Set();
+        const allowedTypes = new Set(["CVE", "GHSA", "EUVD"]);
+        const allowedSeverities = new Set(["Critical", "High", "Medium", "Low", "None"]);
+        const textFields = ["title", "product", "vector", "affectedVersions", "patchedVersion", "finders", "research", "description", "remediation"];
         parsed.forEach((entry, idx) => {
+          if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+            throw new Error(`Item #${idx + 1} must be an advisory object.`);
+          }
           const idVal = entry.id || entry.cve;
-          if (!idVal || !entry.title || !entry.product || typeof entry.cvss !== "number") {
-            throw new Error(`Item #${idx + 1} must include 'id' (or 'cve'), 'title', 'product', and numeric 'cvss'.`);
+          if (typeof idVal !== "string" || !/^(CVE-\d{4}-\d{4,}|GHSA-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}|EUVD-\d{4}-\d+)$/i.test(idVal)) {
+            throw new Error(`Item #${idx + 1} has an invalid advisory identifier.`);
+          }
+          const normalizedId = idVal.toUpperCase();
+          if (seenIds.has(normalizedId)) throw new Error(`Duplicate advisory identifier: ${idVal}.`);
+          seenIds.add(normalizedId);
+          if (typeof entry.title !== "string" || !entry.title.trim() || entry.title.length > 500 || typeof entry.product !== "string" || !entry.product.trim() || entry.product.length > 500) {
+            throw new Error(`Item #${idx + 1} needs a title and product (1–500 characters each).`);
+          }
+          if (typeof entry.cvss !== "number" || !Number.isFinite(entry.cvss) || entry.cvss < 0 || entry.cvss > 10) {
+            throw new Error(`Item #${idx + 1} CVSS score must be a number from 0 to 10.`);
+          }
+          if (entry.type !== undefined && (typeof entry.type !== "string" || !allowedTypes.has(entry.type.toUpperCase()))) {
+            throw new Error(`Item #${idx + 1} has an unsupported advisory type.`);
+          }
+          if (entry.severityOverride !== undefined && !allowedSeverities.has(entry.severityOverride)) {
+            throw new Error(`Item #${idx + 1} has an invalid severity override.`);
+          }
+          if (entry.published !== undefined && (typeof entry.published !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(entry.published) || Number.isNaN(Date.parse(entry.published)))) {
+            throw new Error(`Item #${idx + 1} has an invalid publication date; use YYYY-MM-DD.`);
+          }
+          for (const field of textFields) {
+            if (entry[field] !== undefined && (typeof entry[field] !== "string" || entry[field].length > 10000)) {
+              throw new Error(`Item #${idx + 1} field '${field}' must be text no longer than 10,000 characters.`);
+            }
+          }
+          if (entry.timeline !== undefined && (!Array.isArray(entry.timeline) || entry.timeline.length > 100 || entry.timeline.some((event) => typeof event !== "string" || event.length > 1000))) {
+            throw new Error(`Item #${idx + 1} timeline must be an array of up to 100 text events.`);
+          }
+          if (entry.links !== undefined && (!Array.isArray(entry.links) || entry.links.length > 50 || entry.links.some((link) => !link || typeof link.label !== "string" || link.label.length > 200 || !safeExternalUrl(link.url)))) {
+            throw new Error(`Item #${idx + 1} links must contain labels and HTTPS URLs only (maximum 50).`);
           }
         });
         vulnerabilities = parsed;
@@ -3048,6 +3147,13 @@
       const searchInput = document.getElementById("searchInput");
       const clearBtn = document.getElementById("clearSearchBtn");
       const sortSelect = document.getElementById("sortSelect");
+      const tableBody = document.getElementById("cveTableBody");
+      tableBody.addEventListener("click", (event) => {
+        const trigger = event.target.closest("[data-advisory-id]");
+        if (trigger && tableBody.contains(trigger)) {
+          openAdvisoryModal(trigger.getAttribute("data-advisory-id"));
+        }
+      });
 
       searchInput.addEventListener("input", (e) => {
         state.search = e.target.value;
