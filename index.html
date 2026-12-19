@@ -3,34 +3,1590 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HX23wqPFaGyjqOGof9tt1ARXwP3Uy57EhxE8Se0TB2k='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
-  <!-- Google Fonts: Inter & JetBrains Mono for crisp academic/technical typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-          },
-          colors: {
-            brand: {
-              red: '#DC0018',
-              dark: '#111827',
-              slate: '#334155',
-              subtle: '#F8FAFC',
-              border: '#E2E8F0',
-            }
-          }
+  <style id="tailwind-static">
+/*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
+@layer properties;
+@layer theme, base, components, utilities;
+@layer theme {
+  :root, :host {
+    --font-sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --color-orange-50: oklch(98% 0.016 73.684);
+    --color-orange-200: oklch(90.1% 0.076 70.697);
+    --color-orange-500: oklch(70.5% 0.213 47.604);
+    --color-orange-700: oklch(55.3% 0.195 38.402);
+    --color-amber-50: oklch(98.7% 0.022 95.277);
+    --color-amber-200: oklch(92.4% 0.12 95.746);
+    --color-amber-400: oklch(82.8% 0.189 84.429);
+    --color-amber-800: oklch(47.3% 0.137 46.201);
+    --color-emerald-50: oklch(97.9% 0.021 166.113);
+    --color-emerald-200: oklch(90.5% 0.093 164.15);
+    --color-emerald-400: oklch(76.5% 0.177 163.223);
+    --color-emerald-500: oklch(69.6% 0.17 162.48);
+    --color-emerald-700: oklch(50.8% 0.118 165.612);
+    --color-blue-50: oklch(97% 0.014 254.604);
+    --color-blue-100: oklch(93.2% 0.032 255.585);
+    --color-blue-200: oklch(88.2% 0.059 254.128);
+    --color-blue-800: oklch(42.4% 0.199 265.638);
+    --color-rose-50: oklch(96.9% 0.015 12.422);
+    --color-rose-200: oklch(89.2% 0.058 10.001);
+    --color-rose-600: oklch(58.6% 0.253 17.585);
+    --color-rose-700: oklch(51.4% 0.222 16.935);
+    --color-slate-50: oklch(98.4% 0.003 247.858);
+    --color-slate-100: oklch(96.8% 0.007 247.896);
+    --color-slate-200: oklch(92.9% 0.013 255.508);
+    --color-slate-300: oklch(86.9% 0.022 252.894);
+    --color-slate-400: oklch(70.4% 0.04 256.788);
+    --color-slate-500: oklch(55.4% 0.046 257.417);
+    --color-slate-600: oklch(44.6% 0.043 257.281);
+    --color-slate-700: oklch(37.2% 0.044 257.287);
+    --color-slate-800: oklch(27.9% 0.041 260.031);
+    --color-slate-900: oklch(20.8% 0.042 265.755);
+    --color-white: #fff;
+    --spacing: 0.25rem;
+    --container-sm: 24rem;
+    --container-xl: 36rem;
+    --container-2xl: 42rem;
+    --container-3xl: 48rem;
+    --container-6xl: 72rem;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: calc(1 / 0.75);
+    --text-sm: 0.875rem;
+    --text-sm--line-height: calc(1.25 / 0.875);
+    --text-base: 1rem;
+    --text-base--line-height: calc(1.5 / 1);
+    --text-lg: 1.125rem;
+    --text-lg--line-height: calc(1.75 / 1.125);
+    --text-xl: 1.25rem;
+    --text-xl--line-height: calc(1.75 / 1.25);
+    --text-3xl: 1.875rem;
+    --text-3xl--line-height: calc(2.25 / 1.875);
+    --text-4xl: 2.25rem;
+    --text-4xl--line-height: calc(2.5 / 2.25);
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --tracking-tight: -0.025em;
+    --tracking-wide: 0.025em;
+    --tracking-wider: 0.05em;
+    --leading-snug: 1.375;
+    --leading-relaxed: 1.625;
+    --radius-xs: 0.125rem;
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --blur-xs: 4px;
+    --default-transition-duration: 150ms;
+    --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    --default-font-family: var(--font-sans);
+    --default-mono-font-family: var(--font-mono);
+    --color-brand-red: #DC0018;
+  }
+}
+@layer base {
+  *, ::after, ::before, ::backdrop, ::file-selector-button {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  html, :host {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    tab-size: 4;
+    font-family: var(--default-font-family, ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+    font-feature-settings: var(--default-font-feature-settings, normal);
+    font-variation-settings: var(--default-font-variation-settings, normal);
+    -webkit-tap-highlight-color: transparent;
+  }
+  hr {
+    height: 0;
+    color: inherit;
+    border-top-width: 1px;
+  }
+  abbr:where([title]) {
+    -webkit-text-decoration: underline dotted;
+    text-decoration: underline dotted;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-size: inherit;
+    font-weight: inherit;
+  }
+  a {
+    color: inherit;
+    -webkit-text-decoration: inherit;
+    text-decoration: inherit;
+  }
+  b, strong {
+    font-weight: bolder;
+  }
+  code, kbd, samp, pre {
+    font-family: var(--default-mono-font-family, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+    font-feature-settings: var(--default-mono-font-feature-settings, normal);
+    font-variation-settings: var(--default-mono-font-variation-settings, normal);
+    font-size: 1em;
+  }
+  small {
+    font-size: 80%;
+  }
+  sub, sup {
+    font-size: 75%;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  sub {
+    bottom: -0.25em;
+  }
+  sup {
+    top: -0.5em;
+  }
+  table {
+    text-indent: 0;
+    border-color: inherit;
+    border-collapse: collapse;
+  }
+  :-moz-focusring {
+    outline: auto;
+  }
+  progress {
+    vertical-align: baseline;
+  }
+  summary {
+    display: list-item;
+  }
+  ol, ul, menu {
+    list-style: none;
+  }
+  img, svg, video, canvas, audio, iframe, embed, object {
+    display: block;
+    vertical-align: middle;
+  }
+  img, video {
+    max-width: 100%;
+    height: auto;
+  }
+  button, input, select, optgroup, textarea, ::file-selector-button {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    border-radius: 0;
+    background-color: transparent;
+    opacity: 1;
+  }
+  :where(select:is([multiple], [size])) optgroup {
+    font-weight: bolder;
+  }
+  :where(select:is([multiple], [size])) optgroup option {
+    padding-inline-start: 20px;
+  }
+  ::file-selector-button {
+    margin-inline-end: 4px;
+  }
+  ::placeholder {
+    opacity: 1;
+  }
+  @supports (not (-webkit-appearance: -apple-pay-button))  or (contain-intrinsic-size: 1px) {
+    ::placeholder {
+      color: currentcolor;
+      @supports (color: color-mix(in lab, red, red)) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+  }
+  textarea {
+    resize: vertical;
+  }
+  ::-webkit-search-decoration {
+    -webkit-appearance: none;
+  }
+  ::-webkit-date-and-time-value {
+    min-height: 1lh;
+    text-align: inherit;
+  }
+  ::-webkit-datetime-edit {
+    display: inline-flex;
+  }
+  ::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+  }
+  ::-webkit-datetime-edit, ::-webkit-datetime-edit-year-field, ::-webkit-datetime-edit-month-field, ::-webkit-datetime-edit-day-field, ::-webkit-datetime-edit-hour-field, ::-webkit-datetime-edit-minute-field, ::-webkit-datetime-edit-second-field, ::-webkit-datetime-edit-millisecond-field, ::-webkit-datetime-edit-meridiem-field {
+    padding-block: 0;
+  }
+  :-moz-ui-invalid {
+    box-shadow: none;
+  }
+  button, input:where([type="button"], [type="reset"], [type="submit"]), ::file-selector-button {
+    appearance: button;
+  }
+  ::-webkit-inner-spin-button, ::-webkit-outer-spin-button {
+    height: auto;
+  }
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+}
+@layer utilities {
+  .pointer-events-none {
+    pointer-events: none;
+  }
+  .absolute {
+    position: absolute;
+  }
+  .fixed {
+    position: fixed;
+  }
+  .relative {
+    position: relative;
+  }
+  .sticky {
+    position: sticky;
+  }
+  .inset-0 {
+    inset: calc(var(--spacing) * 0);
+  }
+  .inset-y-0 {
+    inset-block: calc(var(--spacing) * 0);
+  }
+  .top-0 {
+    top: calc(var(--spacing) * 0);
+  }
+  .right-0 {
+    right: calc(var(--spacing) * 0);
+  }
+  .right-5 {
+    right: calc(var(--spacing) * 5);
+  }
+  .bottom-5 {
+    bottom: calc(var(--spacing) * 5);
+  }
+  .left-0 {
+    left: calc(var(--spacing) * 0);
+  }
+  .z-30 {
+    z-index: 30;
+  }
+  .z-50 {
+    z-index: 50;
+  }
+  .mx-auto {
+    margin-inline: auto;
+  }
+  .mt-0\.5 {
+    margin-top: calc(var(--spacing) * 0.5);
+  }
+  .mt-1 {
+    margin-top: calc(var(--spacing) * 1);
+  }
+  .mt-1\.5 {
+    margin-top: calc(var(--spacing) * 1.5);
+  }
+  .mt-4 {
+    margin-top: calc(var(--spacing) * 4);
+  }
+  .mt-16 {
+    margin-top: calc(var(--spacing) * 16);
+  }
+  .mr-1 {
+    margin-right: calc(var(--spacing) * 1);
+  }
+  .mb-0\.5 {
+    margin-bottom: calc(var(--spacing) * 0.5);
+  }
+  .mb-1 {
+    margin-bottom: calc(var(--spacing) * 1);
+  }
+  .mb-1\.5 {
+    margin-bottom: calc(var(--spacing) * 1.5);
+  }
+  .mb-2 {
+    margin-bottom: calc(var(--spacing) * 2);
+  }
+  .mb-3 {
+    margin-bottom: calc(var(--spacing) * 3);
+  }
+  .mb-4 {
+    margin-bottom: calc(var(--spacing) * 4);
+  }
+  .mb-5 {
+    margin-bottom: calc(var(--spacing) * 5);
+  }
+  .mb-8 {
+    margin-bottom: calc(var(--spacing) * 8);
+  }
+  .ml-1 {
+    margin-left: calc(var(--spacing) * 1);
+  }
+  .block {
+    display: block;
+  }
+  .flex {
+    display: flex;
+  }
+  .grid {
+    display: grid;
+  }
+  .hidden {
+    display: none;
+  }
+  .inline-block {
+    display: inline-block;
+  }
+  .inline-flex {
+    display: inline-flex;
+  }
+  .h-1\.5 {
+    height: calc(var(--spacing) * 1.5);
+  }
+  .h-2 {
+    height: calc(var(--spacing) * 2);
+  }
+  .h-2\.5 {
+    height: calc(var(--spacing) * 2.5);
+  }
+  .h-3\.5 {
+    height: calc(var(--spacing) * 3.5);
+  }
+  .h-4 {
+    height: calc(var(--spacing) * 4);
+  }
+  .h-5 {
+    height: calc(var(--spacing) * 5);
+  }
+  .h-6 {
+    height: calc(var(--spacing) * 6);
+  }
+  .h-10 {
+    height: calc(var(--spacing) * 10);
+  }
+  .h-16 {
+    height: calc(var(--spacing) * 16);
+  }
+  .h-36 {
+    height: calc(var(--spacing) * 36);
+  }
+  .h-full {
+    height: 100%;
+  }
+  .max-h-\[70vh\] {
+    max-height: 70vh;
+  }
+  .max-h-\[75vh\] {
+    max-height: 75vh;
+  }
+  .min-h-screen {
+    min-height: 100vh;
+  }
+  .w-1\.5 {
+    width: calc(var(--spacing) * 1.5);
+  }
+  .w-2 {
+    width: calc(var(--spacing) * 2);
+  }
+  .w-2\.5 {
+    width: calc(var(--spacing) * 2.5);
+  }
+  .w-3\.5 {
+    width: calc(var(--spacing) * 3.5);
+  }
+  .w-4 {
+    width: calc(var(--spacing) * 4);
+  }
+  .w-5 {
+    width: calc(var(--spacing) * 5);
+  }
+  .w-10 {
+    width: calc(var(--spacing) * 10);
+  }
+  .w-32 {
+    width: calc(var(--spacing) * 32);
+  }
+  .w-36 {
+    width: calc(var(--spacing) * 36);
+  }
+  .w-44 {
+    width: calc(var(--spacing) * 44);
+  }
+  .w-52 {
+    width: calc(var(--spacing) * 52);
+  }
+  .w-full {
+    width: 100%;
+  }
+  .w-px {
+    width: 1px;
+  }
+  .max-w-3xl {
+    max-width: var(--container-3xl);
+  }
+  .max-w-6xl {
+    max-width: var(--container-6xl);
+  }
+  .max-w-sm {
+    max-width: var(--container-sm);
+  }
+  .max-w-xl {
+    max-width: var(--container-xl);
+  }
+  .min-w-full {
+    min-width: 100%;
+  }
+  .flex-grow {
+    flex-grow: 1;
+  }
+  .-translate-x-1\/2 {
+    --tw-translate-x: calc(calc(1/2 * 100%) * -1);
+    translate: var(--tw-translate-x) var(--tw-translate-y);
+  }
+  .transform {
+    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
+  }
+  .cursor-pointer {
+    cursor: pointer;
+  }
+  .list-inside {
+    list-style-position: inside;
+  }
+  .list-decimal {
+    list-style-type: decimal;
+  }
+  .grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  .grid-cols-10 {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+  .flex-col {
+    flex-direction: column;
+  }
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+  .items-center {
+    align-items: center;
+  }
+  .items-end {
+    align-items: flex-end;
+  }
+  .items-start {
+    align-items: flex-start;
+  }
+  .justify-between {
+    justify-content: space-between;
+  }
+  .justify-center {
+    justify-content: center;
+  }
+  .justify-end {
+    justify-content: flex-end;
+  }
+  .gap-1 {
+    gap: calc(var(--spacing) * 1);
+  }
+  .gap-1\.5 {
+    gap: calc(var(--spacing) * 1.5);
+  }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
+  .gap-2\.5 {
+    gap: calc(var(--spacing) * 2.5);
+  }
+  .gap-3 {
+    gap: calc(var(--spacing) * 3);
+  }
+  .gap-4 {
+    gap: calc(var(--spacing) * 4);
+  }
+  .gap-5 {
+    gap: calc(var(--spacing) * 5);
+  }
+  .space-y-1\.5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 1.5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 1.5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-2 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-3 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 3) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 3) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-4 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-y-5 {
+    :where(& > :not(:last-child)) {
+      --tw-space-y-reverse: 0;
+      margin-block-start: calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));
+      margin-block-end: calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)));
+    }
+  }
+  .space-x-7 {
+    :where(& > :not(:last-child)) {
+      --tw-space-x-reverse: 0;
+      margin-inline-start: calc(calc(var(--spacing) * 7) * var(--tw-space-x-reverse));
+      margin-inline-end: calc(calc(var(--spacing) * 7) * calc(1 - var(--tw-space-x-reverse)));
+    }
+  }
+  .divide-y {
+    :where(& > :not(:last-child)) {
+      --tw-divide-y-reverse: 0;
+      border-bottom-style: var(--tw-border-style);
+      border-top-style: var(--tw-border-style);
+      border-top-width: calc(1px * var(--tw-divide-y-reverse));
+      border-bottom-width: calc(1px * calc(1 - var(--tw-divide-y-reverse)));
+    }
+  }
+  .divide-slate-200 {
+    :where(& > :not(:last-child)) {
+      border-color: var(--color-slate-200);
+    }
+  }
+  .self-start {
+    align-self: flex-start;
+  }
+  .overflow-hidden {
+    overflow: hidden;
+  }
+  .overflow-x-auto {
+    overflow-x: auto;
+  }
+  .overflow-y-auto {
+    overflow-y: auto;
+  }
+  .rounded {
+    border-radius: 0.25rem;
+  }
+  .rounded-2xl {
+    border-radius: var(--radius-2xl);
+  }
+  .rounded-full {
+    border-radius: calc(infinity * 1px);
+  }
+  .rounded-lg {
+    border-radius: var(--radius-lg);
+  }
+  .rounded-md {
+    border-radius: var(--radius-md);
+  }
+  .rounded-xl {
+    border-radius: var(--radius-xl);
+  }
+  .rounded-xs {
+    border-radius: var(--radius-xs);
+  }
+  .rounded-t-sm {
+    border-top-left-radius: var(--radius-sm);
+    border-top-right-radius: var(--radius-sm);
+  }
+  .border {
+    border-style: var(--tw-border-style);
+    border-width: 1px;
+  }
+  .border-t {
+    border-top-style: var(--tw-border-style);
+    border-top-width: 1px;
+  }
+  .border-b {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 1px;
+  }
+  .border-b-2 {
+    border-bottom-style: var(--tw-border-style);
+    border-bottom-width: 2px;
+  }
+  .border-l-2 {
+    border-left-style: var(--tw-border-style);
+    border-left-width: 2px;
+  }
+  .border-amber-200 {
+    border-color: var(--color-amber-200);
+  }
+  .border-blue-100 {
+    border-color: var(--color-blue-100);
+  }
+  .border-blue-200 {
+    border-color: var(--color-blue-200);
+  }
+  .border-brand-red {
+    border-color: var(--color-brand-red);
+  }
+  .border-emerald-200 {
+    border-color: var(--color-emerald-200);
+  }
+  .border-orange-200 {
+    border-color: var(--color-orange-200);
+  }
+  .border-rose-200 {
+    border-color: var(--color-rose-200);
+  }
+  .border-slate-200 {
+    border-color: var(--color-slate-200);
+  }
+  .border-slate-200\/80 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+  .border-slate-200\/90 {
+    border-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      border-color: color-mix(in oklab, var(--color-slate-200) 90%, transparent);
+    }
+  }
+  .border-slate-300 {
+    border-color: var(--color-slate-300);
+  }
+  .border-slate-700 {
+    border-color: var(--color-slate-700);
+  }
+  .border-transparent {
+    border-color: transparent;
+  }
+  .bg-amber-50 {
+    background-color: var(--color-amber-50);
+  }
+  .bg-amber-400 {
+    background-color: var(--color-amber-400);
+  }
+  .bg-blue-50\/50 {
+    background-color: color-mix(in srgb, oklch(97% 0.014 254.604) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-blue-50) 50%, transparent);
+    }
+  }
+  .bg-emerald-50 {
+    background-color: var(--color-emerald-50);
+  }
+  .bg-emerald-400 {
+    background-color: var(--color-emerald-400);
+  }
+  .bg-emerald-500 {
+    background-color: var(--color-emerald-500);
+  }
+  .bg-orange-50 {
+    background-color: var(--color-orange-50);
+  }
+  .bg-orange-500 {
+    background-color: var(--color-orange-500);
+  }
+  .bg-rose-50 {
+    background-color: var(--color-rose-50);
+  }
+  .bg-rose-600 {
+    background-color: var(--color-rose-600);
+  }
+  .bg-slate-50 {
+    background-color: var(--color-slate-50);
+  }
+  .bg-slate-50\/60 {
+    background-color: color-mix(in srgb, oklch(98.4% 0.003 247.858) 60%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-50) 60%, transparent);
+    }
+  }
+  .bg-slate-50\/70 {
+    background-color: color-mix(in srgb, oklch(98.4% 0.003 247.858) 70%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-50) 70%, transparent);
+    }
+  }
+  .bg-slate-50\/90 {
+    background-color: color-mix(in srgb, oklch(98.4% 0.003 247.858) 90%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-50) 90%, transparent);
+    }
+  }
+  .bg-slate-100 {
+    background-color: var(--color-slate-100);
+  }
+  .bg-slate-200\/80 {
+    background-color: color-mix(in srgb, oklch(92.9% 0.013 255.508) 80%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-200) 80%, transparent);
+    }
+  }
+  .bg-slate-400 {
+    background-color: var(--color-slate-400);
+  }
+  .bg-slate-900 {
+    background-color: var(--color-slate-900);
+  }
+  .bg-slate-900\/50 {
+    background-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 50%, transparent);
+    @supports (color: color-mix(in lab, red, red)) {
+      background-color: color-mix(in oklab, var(--color-slate-900) 50%, transparent);
+    }
+  }
+  .bg-white {
+    background-color: var(--color-white);
+  }
+  .p-1\.5 {
+    padding: calc(var(--spacing) * 1.5);
+  }
+  .p-2\.5 {
+    padding: calc(var(--spacing) * 2.5);
+  }
+  .p-3\.5 {
+    padding: calc(var(--spacing) * 3.5);
+  }
+  .p-4 {
+    padding: calc(var(--spacing) * 4);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .px-1 {
+    padding-inline: calc(var(--spacing) * 1);
+  }
+  .px-1\.5 {
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+  .px-2 {
+    padding-inline: calc(var(--spacing) * 2);
+  }
+  .px-2\.5 {
+    padding-inline: calc(var(--spacing) * 2.5);
+  }
+  .px-3 {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+  .px-3\.5 {
+    padding-inline: calc(var(--spacing) * 3.5);
+  }
+  .px-4 {
+    padding-inline: calc(var(--spacing) * 4);
+  }
+  .px-6 {
+    padding-inline: calc(var(--spacing) * 6);
+  }
+  .py-0\.5 {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+  .py-1 {
+    padding-block: calc(var(--spacing) * 1);
+  }
+  .py-1\.5 {
+    padding-block: calc(var(--spacing) * 1.5);
+  }
+  .py-2 {
+    padding-block: calc(var(--spacing) * 2);
+  }
+  .py-2\.5 {
+    padding-block: calc(var(--spacing) * 2.5);
+  }
+  .py-3\.5 {
+    padding-block: calc(var(--spacing) * 3.5);
+  }
+  .py-4 {
+    padding-block: calc(var(--spacing) * 4);
+  }
+  .py-5 {
+    padding-block: calc(var(--spacing) * 5);
+  }
+  .py-8 {
+    padding-block: calc(var(--spacing) * 8);
+  }
+  .py-14 {
+    padding-block: calc(var(--spacing) * 14);
+  }
+  .pt-1 {
+    padding-top: calc(var(--spacing) * 1);
+  }
+  .pt-3 {
+    padding-top: calc(var(--spacing) * 3);
+  }
+  .pt-4 {
+    padding-top: calc(var(--spacing) * 4);
+  }
+  .pr-3 {
+    padding-right: calc(var(--spacing) * 3);
+  }
+  .pr-4 {
+    padding-right: calc(var(--spacing) * 4);
+  }
+  .pr-9 {
+    padding-right: calc(var(--spacing) * 9);
+  }
+  .pb-1 {
+    padding-bottom: calc(var(--spacing) * 1);
+  }
+  .pb-20 {
+    padding-bottom: calc(var(--spacing) * 20);
+  }
+  .pl-3 {
+    padding-left: calc(var(--spacing) * 3);
+  }
+  .pl-3\.5 {
+    padding-left: calc(var(--spacing) * 3.5);
+  }
+  .pl-4 {
+    padding-left: calc(var(--spacing) * 4);
+  }
+  .pl-10 {
+    padding-left: calc(var(--spacing) * 10);
+  }
+  .text-center {
+    text-align: center;
+  }
+  .text-left {
+    text-align: left;
+  }
+  .text-right {
+    text-align: right;
+  }
+  .align-bottom {
+    vertical-align: bottom;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+  .text-3xl {
+    font-size: var(--text-3xl);
+    line-height: var(--tw-leading, var(--text-3xl--line-height));
+  }
+  .text-base {
+    font-size: var(--text-base);
+    line-height: var(--tw-leading, var(--text-base--line-height));
+  }
+  .text-lg {
+    font-size: var(--text-lg);
+    line-height: var(--tw-leading, var(--text-lg--line-height));
+  }
+  .text-sm {
+    font-size: var(--text-sm);
+    line-height: var(--tw-leading, var(--text-sm--line-height));
+  }
+  .text-xs {
+    font-size: var(--text-xs);
+    line-height: var(--tw-leading, var(--text-xs--line-height));
+  }
+  .text-\[10px\] {
+    font-size: 10px;
+  }
+  .text-\[11px\] {
+    font-size: 11px;
+  }
+  .leading-none {
+    --tw-leading: 1;
+    line-height: 1;
+  }
+  .leading-relaxed {
+    --tw-leading: var(--leading-relaxed);
+    line-height: var(--leading-relaxed);
+  }
+  .leading-snug {
+    --tw-leading: var(--leading-snug);
+    line-height: var(--leading-snug);
+  }
+  .font-bold {
+    --tw-font-weight: var(--font-weight-bold);
+    font-weight: var(--font-weight-bold);
+  }
+  .font-medium {
+    --tw-font-weight: var(--font-weight-medium);
+    font-weight: var(--font-weight-medium);
+  }
+  .font-semibold {
+    --tw-font-weight: var(--font-weight-semibold);
+    font-weight: var(--font-weight-semibold);
+  }
+  .tracking-tight {
+    --tw-tracking: var(--tracking-tight);
+    letter-spacing: var(--tracking-tight);
+  }
+  .tracking-wide {
+    --tw-tracking: var(--tracking-wide);
+    letter-spacing: var(--tracking-wide);
+  }
+  .tracking-wider {
+    --tw-tracking: var(--tracking-wider);
+    letter-spacing: var(--tracking-wider);
+  }
+  .break-all {
+    word-break: break-all;
+  }
+  .whitespace-nowrap {
+    white-space: nowrap;
+  }
+  .text-amber-800 {
+    color: var(--color-amber-800);
+  }
+  .text-blue-800 {
+    color: var(--color-blue-800);
+  }
+  .text-brand-red {
+    color: var(--color-brand-red);
+  }
+  .text-emerald-700 {
+    color: var(--color-emerald-700);
+  }
+  .text-orange-700 {
+    color: var(--color-orange-700);
+  }
+  .text-rose-600 {
+    color: var(--color-rose-600);
+  }
+  .text-rose-700 {
+    color: var(--color-rose-700);
+  }
+  .text-slate-100 {
+    color: var(--color-slate-100);
+  }
+  .text-slate-300 {
+    color: var(--color-slate-300);
+  }
+  .text-slate-400 {
+    color: var(--color-slate-400);
+  }
+  .text-slate-500 {
+    color: var(--color-slate-500);
+  }
+  .text-slate-600 {
+    color: var(--color-slate-600);
+  }
+  .text-slate-700 {
+    color: var(--color-slate-700);
+  }
+  .text-slate-800 {
+    color: var(--color-slate-800);
+  }
+  .text-slate-900 {
+    color: var(--color-slate-900);
+  }
+  .text-white {
+    color: var(--color-white);
+  }
+  .uppercase {
+    text-transform: uppercase;
+  }
+  .placeholder-slate-400 {
+    &::placeholder {
+      color: var(--color-slate-400);
+    }
+  }
+  .opacity-30 {
+    opacity: 30%;
+  }
+  .opacity-75 {
+    opacity: 75%;
+  }
+  .opacity-80 {
+    opacity: 80%;
+  }
+  .opacity-90 {
+    opacity: 90%;
+  }
+  .opacity-95 {
+    opacity: 95%;
+  }
+  .shadow-2xs {
+    --tw-shadow: 0 1px var(--tw-shadow-color, rgb(0 0 0 / 0.05));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-lg {
+    --tw-shadow: 0 10px 15px -3px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 4px 6px -4px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .shadow-xl {
+    --tw-shadow: 0 20px 25px -5px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 8px 10px -6px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-2 {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .ring-slate-900 {
+    --tw-ring-color: var(--color-slate-900);
+  }
+  .ring-offset-2 {
+    --tw-ring-offset-width: 2px;
+    --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+  }
+  .backdrop-blur-xs {
+    --tw-backdrop-blur: blur(var(--blur-xs));
+    -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+    backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  }
+  .transition {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, visibility, content-visibility, overlay, pointer-events;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-all {
+    transition-property: all;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-colors {
+    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .transition-opacity {
+    transition-property: opacity;
+    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
+    transition-duration: var(--tw-duration, var(--default-transition-duration));
+  }
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+  .select-none {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .group-hover\:text-brand-red {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        color: var(--color-brand-red);
+      }
+    }
+  }
+  .group-hover\:opacity-100 {
+    &:is(:where(.group):hover *) {
+      @media (hover: hover) {
+        opacity: 100%;
+      }
+    }
+  }
+  .hover\:border-slate-400 {
+    &:hover {
+      @media (hover: hover) {
+        border-color: var(--color-slate-400);
+      }
+    }
+  }
+  .hover\:bg-slate-50 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-50);
+      }
+    }
+  }
+  .hover\:bg-slate-50\/90 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: color-mix(in srgb, oklch(98.4% 0.003 247.858) 90%, transparent);
+        @supports (color: color-mix(in lab, red, red)) {
+          background-color: color-mix(in oklab, var(--color-slate-50) 90%, transparent);
         }
       }
-    };
-  </script>
+    }
+  }
+  .hover\:bg-slate-100 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-100);
+      }
+    }
+  }
+  .hover\:bg-slate-200 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-200);
+      }
+    }
+  }
+  .hover\:bg-slate-800 {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-slate-800);
+      }
+    }
+  }
+  .hover\:bg-white {
+    &:hover {
+      @media (hover: hover) {
+        background-color: var(--color-white);
+      }
+    }
+  }
+  .hover\:text-brand-red {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-brand-red);
+      }
+    }
+  }
+  .hover\:text-slate-600 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-slate-600);
+      }
+    }
+  }
+  .hover\:text-slate-700 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-slate-700);
+      }
+    }
+  }
+  .hover\:text-slate-800 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-slate-800);
+      }
+    }
+  }
+  .hover\:text-slate-900 {
+    &:hover {
+      @media (hover: hover) {
+        color: var(--color-slate-900);
+      }
+    }
+  }
+  .hover\:underline {
+    &:hover {
+      @media (hover: hover) {
+        text-decoration-line: underline;
+      }
+    }
+  }
+  .focus\:border-slate-500 {
+    &:focus {
+      border-color: var(--color-slate-500);
+    }
+  }
+  .focus\:ring-2 {
+    &:focus {
+      --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+      box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+    }
+  }
+  .focus\:ring-brand-red {
+    &:focus {
+      --tw-ring-color: var(--color-brand-red);
+    }
+  }
+  .focus\:ring-slate-900\/10 {
+    &:focus {
+      --tw-ring-color: color-mix(in srgb, oklch(20.8% 0.042 265.755) 10%, transparent);
+      @supports (color: color-mix(in lab, red, red)) {
+        --tw-ring-color: color-mix(in oklab, var(--color-slate-900) 10%, transparent);
+      }
+    }
+  }
+  .focus\:outline-none {
+    &:focus {
+      --tw-outline-style: none;
+      outline-style: none;
+    }
+  }
+  .sm\:col-span-2 {
+    @media (width >= 40rem) {
+      grid-column: span 2 / span 2;
+    }
+  }
+  .sm\:my-8 {
+    @media (width >= 40rem) {
+      margin-block: calc(var(--spacing) * 8);
+    }
+  }
+  .sm\:block {
+    @media (width >= 40rem) {
+      display: block;
+    }
+  }
+  .sm\:inline {
+    @media (width >= 40rem) {
+      display: inline;
+    }
+  }
+  .sm\:inline-block {
+    @media (width >= 40rem) {
+      display: inline-block;
+    }
+  }
+  .sm\:h-screen {
+    @media (width >= 40rem) {
+      height: 100vh;
+    }
+  }
+  .sm\:max-w-2xl {
+    @media (width >= 40rem) {
+      max-width: var(--container-2xl);
+    }
+  }
+  .sm\:max-w-3xl {
+    @media (width >= 40rem) {
+      max-width: var(--container-3xl);
+    }
+  }
+  .sm\:grid-cols-2 {
+    @media (width >= 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .sm\:flex-row {
+    @media (width >= 40rem) {
+      flex-direction: row;
+    }
+  }
+  .sm\:items-center {
+    @media (width >= 40rem) {
+      align-items: center;
+    }
+  }
+  .sm\:gap-2\.5 {
+    @media (width >= 40rem) {
+      gap: calc(var(--spacing) * 2.5);
+    }
+  }
+  .sm\:p-0 {
+    @media (width >= 40rem) {
+      padding: calc(var(--spacing) * 0);
+    }
+  }
+  .sm\:p-6 {
+    @media (width >= 40rem) {
+      padding: calc(var(--spacing) * 6);
+    }
+  }
+  .sm\:px-2 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 2);
+    }
+  }
+  .sm\:px-5 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 5);
+    }
+  }
+  .sm\:px-6 {
+    @media (width >= 40rem) {
+      padding-inline: calc(var(--spacing) * 6);
+    }
+  }
+  .sm\:py-12 {
+    @media (width >= 40rem) {
+      padding-block: calc(var(--spacing) * 12);
+    }
+  }
+  .sm\:pr-6 {
+    @media (width >= 40rem) {
+      padding-right: calc(var(--spacing) * 6);
+    }
+  }
+  .sm\:pl-6 {
+    @media (width >= 40rem) {
+      padding-left: calc(var(--spacing) * 6);
+    }
+  }
+  .sm\:align-middle {
+    @media (width >= 40rem) {
+      vertical-align: middle;
+    }
+  }
+  .sm\:text-4xl {
+    @media (width >= 40rem) {
+      font-size: var(--text-4xl);
+      line-height: var(--tw-leading, var(--text-4xl--line-height));
+    }
+  }
+  .sm\:text-base {
+    @media (width >= 40rem) {
+      font-size: var(--text-base);
+      line-height: var(--tw-leading, var(--text-base--line-height));
+    }
+  }
+  .sm\:text-lg {
+    @media (width >= 40rem) {
+      font-size: var(--text-lg);
+      line-height: var(--tw-leading, var(--text-lg--line-height));
+    }
+  }
+  .sm\:text-sm {
+    @media (width >= 40rem) {
+      font-size: var(--text-sm);
+      line-height: var(--tw-leading, var(--text-sm--line-height));
+    }
+  }
+  .sm\:text-xl {
+    @media (width >= 40rem) {
+      font-size: var(--text-xl);
+      line-height: var(--tw-leading, var(--text-xl--line-height));
+    }
+  }
+  .md\:flex {
+    @media (width >= 48rem) {
+      display: flex;
+    }
+  }
+  .md\:flex-row {
+    @media (width >= 48rem) {
+      flex-direction: row;
+    }
+  }
+  .md\:items-end {
+    @media (width >= 48rem) {
+      align-items: flex-end;
+    }
+  }
+  .lg\:flex-row {
+    @media (width >= 64rem) {
+      flex-direction: row;
+    }
+  }
+  .lg\:items-center {
+    @media (width >= 64rem) {
+      align-items: center;
+    }
+  }
+  .lg\:self-auto {
+    @media (width >= 64rem) {
+      align-self: auto;
+    }
+  }
+  .lg\:px-8 {
+    @media (width >= 64rem) {
+      padding-inline: calc(var(--spacing) * 8);
+    }
+  }
+}
+@property --tw-translate-x {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-y {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-translate-z {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-rotate-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-rotate-z {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-x {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-skew-y {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-space-x-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-divide-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-tracking {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-shadow-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-shadow-alpha {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-inset-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: #fff;
+}
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 #0000;
+}
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+@property --tw-duration {
+  syntax: "*";
+  inherits: false;
+}
+@layer properties {
+  @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
+    *, ::before, ::after, ::backdrop {
+      --tw-translate-x: 0;
+      --tw-translate-y: 0;
+      --tw-translate-z: 0;
+      --tw-rotate-x: initial;
+      --tw-rotate-y: initial;
+      --tw-rotate-z: initial;
+      --tw-skew-x: initial;
+      --tw-skew-y: initial;
+      --tw-space-y-reverse: 0;
+      --tw-space-x-reverse: 0;
+      --tw-divide-y-reverse: 0;
+      --tw-border-style: solid;
+      --tw-leading: initial;
+      --tw-font-weight: initial;
+      --tw-tracking: initial;
+      --tw-shadow: 0 0 #0000;
+      --tw-shadow-color: initial;
+      --tw-shadow-alpha: 100%;
+      --tw-inset-shadow: 0 0 #0000;
+      --tw-inset-shadow-color: initial;
+      --tw-inset-shadow-alpha: 100%;
+      --tw-ring-color: initial;
+      --tw-ring-shadow: 0 0 #0000;
+      --tw-inset-ring-color: initial;
+      --tw-inset-ring-shadow: 0 0 #0000;
+      --tw-ring-inset: initial;
+      --tw-ring-offset-width: 0px;
+      --tw-ring-offset-color: #fff;
+      --tw-ring-offset-shadow: 0 0 #0000;
+      --tw-backdrop-blur: initial;
+      --tw-backdrop-brightness: initial;
+      --tw-backdrop-contrast: initial;
+      --tw-backdrop-grayscale: initial;
+      --tw-backdrop-hue-rotate: initial;
+      --tw-backdrop-invert: initial;
+      --tw-backdrop-opacity: initial;
+      --tw-backdrop-saturate: initial;
+      --tw-backdrop-sepia: initial;
+      --tw-duration: initial;
+    }
+  }
+}
+
+  </style>
   <style>
     /* Custom scrollbar and subtle transitions */
     body {
@@ -81,13 +1637,13 @@
 
         <!-- Primary Navigation -->
         <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
-          <a href="#overview" onclick="switchNavToast('Home')" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
+          <a href="#overview" data-action="nav-toast" data-action-value="Home" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
             Home
           </a>
-          <a href="#projects" onclick="switchNavToast('Projects')" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
+          <a href="#projects" data-action="nav-toast" data-action-value="Projects" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
             Projects
           </a>
-          <a href="#publications" onclick="switchNavToast('Publications')" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
+          <a href="#publications" data-action="nav-toast" data-action-value="Publications" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
             Publications
           </a>
           <a href="#vulnerabilities" class="text-slate-900 font-semibold py-5 border-b-2 border-brand-red">
@@ -98,13 +1654,13 @@
         <!-- GitHub Pages Setup / Add CVE Action Button -->
         <div class="flex items-center gap-2">
           <button
-            onclick="openEatModal()"
+            data-action="open-eat"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 hover:border-slate-400 transition-colors cursor-pointer"
           >
             <span>EAT &amp; Draft Notes</span>
           </button>
           <button
-            onclick="openSetupModal()"
+            data-action="open-setup"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 hover:border-slate-400 transition-colors cursor-pointer"
           >
             <svg class="w-4 h-4 text-slate-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -184,7 +1740,7 @@
       <!-- Active Score Bucket Indicator -->
       <div id="scoreFilterBanner" class="hidden mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
         <span class="text-slate-700 font-medium" id="scoreFilterText"></span>
-        <button onclick="clearScoreBucket()" class="text-brand-red hover:underline font-medium cursor-pointer">
+        <button data-action="clear-score" class="text-brand-red hover:underline font-medium cursor-pointer">
           Clear score filter
         </button>
       </div>
@@ -208,7 +1764,7 @@
           />
           <button
             id="clearSearchBtn"
-            onclick="clearSearch()"
+            data-action="clear-search"
             class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600 cursor-pointer"
             title="Clear search"
           >
@@ -308,7 +1864,7 @@
         <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
           Try clearing your search terms, severity filter, or CVSS score selection.
         </p>
-        <button onclick="resetAllFilters()" class="mt-4 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+        <button data-action="reset-filters" class="mt-4 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
           Reset all filters
         </button>
       </div>
@@ -323,7 +1879,7 @@
         <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">CVE.org</a>
         <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">NVD Database</a>
         <a href="https://www.first.org/cvss/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">FIRST CVSS</a>
-        <button onclick="openSetupModal()" class="text-slate-700 font-medium hover:text-brand-red transition cursor-pointer">
+        <button data-action="open-setup" class="text-slate-700 font-medium hover:text-brand-red transition cursor-pointer">
           Host on GitHub Pages
         </button>
       </div>
@@ -334,7 +1890,7 @@
   <div id="advisoryModal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
     <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
       <!-- Backdrop -->
-      <div onclick="closeAdvisoryModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+      <div data-action="close-advisory" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
 
       <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
@@ -349,7 +1905,7 @@
             </div>
             <h3 id="modalTitle" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h3>
           </div>
-          <button onclick="closeAdvisoryModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer">
+          <button data-action="close-advisory" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -385,6 +1941,25 @@
             </div>
           </div>
 
+          <!-- CVE Program record details (CVE entries only) -->
+          <section id="modalOfficialRecord" class="hidden rounded-xl border border-blue-200 bg-blue-50/50 p-4 space-y-3" aria-label="Official CVE Program record details">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-700">CVE Program Record</h4>
+              <span id="modalCveStatus" class="text-[11px] font-semibold rounded-full border border-blue-200 bg-white px-2 py-0.5 text-blue-800"></span>
+            </div>
+            <p id="modalOfficialTitle" class="text-sm font-semibold text-slate-900"></p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div><span class="block text-slate-500 mb-0.5">CVE Numbering Authority</span><span id="modalCna" class="font-medium text-slate-800"></span></div>
+              <div><span class="block text-slate-500 mb-0.5">CVE Record Published / Updated</span><span id="modalCveDates" class="font-medium text-slate-800"></span></div>
+              <div class="sm:col-span-2"><span class="block text-slate-500 mb-0.5">Weaknesses (CWE)</span><span id="modalCwe" class="font-mono text-slate-800"></span></div>
+              <div class="sm:col-span-2"><span class="block text-slate-500 mb-0.5">CVE-reported Affected Product / Versions</span><span id="modalOfficialAffected" class="font-mono text-slate-800"></span></div>
+              <div><span class="block text-slate-500 mb-0.5">CVSS 3.1 Base Score</span><span id="modalCvss31" class="font-mono text-slate-800"></span></div>
+              <div><span class="block text-slate-500 mb-0.5">CVSS 4.0 Base Score</span><span id="modalCvss40" class="font-mono text-slate-800"></span></div>
+              <div class="sm:col-span-2 rounded-lg bg-white border border-blue-100 p-2.5"><span class="block text-slate-500 mb-0.5">Selected CVSS (highest published base score)</span><span id="modalCvssSelected" class="font-semibold text-slate-900"></span></div>
+            </div>
+            <p class="text-[10px] text-slate-500">Source: CVE Program CVE Record Format. The CVSS score shown in the advisory list uses the higher of the available CVSS 3.1 and 4.0 base scores.</p>
+          </section>
+
           <!-- Summary -->
           <div>
             <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Technical Summary</h4>
@@ -406,7 +1981,7 @@
 
         <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div id="modalReferenceLinks" class="flex flex-wrap items-center gap-4"></div>
-          <button onclick="closeAdvisoryModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          <button data-action="close-advisory" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
             Close
           </button>
         </div>
@@ -417,7 +1992,7 @@
   <!-- EAT & Draft Notes Modal -->
   <div id="eatModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
     <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-      <div onclick="closeEatModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+      <div data-action="close-eat" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
       <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
       <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl w-full border border-slate-200">
@@ -426,7 +2001,7 @@
             <h3 class="text-base sm:text-lg font-bold text-slate-900">EarlyAttestationTschüss (EAT) &amp; Draft Notes</h3>
             <p class="text-xs text-slate-500">Summary from <span class="font-mono">draft-intra-handshake-fail</span> across open-source implementations and IETF drafts.</p>
           </div>
-          <button onclick="closeEatModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
+          <button data-action="close-eat" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -511,7 +2086,7 @@
         </div>
 
         <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
-          <button onclick="closeEatModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          <button data-action="close-eat" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
             Close
           </button>
         </div>
@@ -522,7 +2097,7 @@
   <!-- GitHub Pages Deployment & JSON Editor Modal -->
   <div id="setupModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
     <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-      <div onclick="closeSetupModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+      <div data-action="close-setup" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
       <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
 
       <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl w-full border border-slate-200">
@@ -531,7 +2106,7 @@
             <h3 class="text-base sm:text-lg font-bold text-slate-900">Deploy to GitHub Pages &amp; Edit Advisory JSON</h3>
             <p class="text-xs text-slate-500">Live-edit, copy, or download the CVE/GHSA/EUVD JSON dataset for <code class="font-mono text-slate-700">&lt;username&gt;.github.io</code>.</p>
           </div>
-          <button onclick="closeSetupModal()" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
+          <button data-action="close-setup" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -557,13 +2132,13 @@
                 Live Advisory Dataset (JSON)
               </label>
               <div class="flex items-center gap-2">
-                <button onclick="copyJsonDataset()" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
+                <button data-action="copy-json" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
                   Copy JSON
                 </button>
-                <button onclick="downloadJsonDataset()" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
+                <button data-action="download-json" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
                   Download JSON
                 </button>
-                <button onclick="applyJsonDataset()" class="text-xs px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer">
+                <button data-action="apply-json" class="text-xs px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer">
                   Apply to Table
                 </button>
               </div>
@@ -579,10 +2154,10 @@
         </div>
 
         <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-          <button onclick="resetDefaultDataset()" class="text-xs text-slate-600 hover:text-slate-900 font-medium cursor-pointer">
+          <button data-action="reset-dataset" class="text-xs text-slate-600 hover:text-slate-900 font-medium cursor-pointer">
             Restore Draft Dataset
           </button>
-          <button onclick="closeSetupModal()" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          <button data-action="close-setup" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
             Done
           </button>
         </div>
@@ -715,7 +2290,7 @@
         id: "CVE-2026-92701",
         type: "CVE",
         published: "2026-09-18",
-        title: "Cocos AI Intra-handshake attested TLS implementation is vulnerable to session-misbinding attacks for Intel TDX verifier path",
+        title: "Cocos AI: Intra-handshake attested TLS implementation is vulnerable to session-misbinding attacks for Intel TDX verifier path",
         product: "Cocos AI (Intel TDX verifier path)",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -739,7 +2314,7 @@
         id: "CVE-2026-92702",
         type: "CVE",
         published: "2026-09-18",
-        title: "Cocos AI Intra-handshake attested TLS implementation can accept Evidence with nil, empty, or omitted reportData in the AMD SEV-SNP path",
+        title: "Cocos AI: Intra-handshake attested TLS implementation can accept Evidence with nil, empty, or omitted reportData in the AMD SEV-SNP path",
         product: "Cocos AI (AMD SEV-SNP path)",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1188,8 +2763,8 @@
         id: "CVE-2026-108265",
         type: "CVE",
         published: "2026-10-09",
-        title: "Privasys Enclave OS / Early Attestation Relay Vulnerability",
-        product: "Privasys",
+        title: "enclave-os-mini: RA-TLS challenge certificates were not bound to the TLS session",
+        product: "Privasys enclave-os-mini",
         cvss: 9.1,
         severityOverride: "Critical",
         vector: "CVSS 9.1 (EarlyAttestationTschüss)",
@@ -1209,7 +2784,7 @@
         type: "EUVD",
         published: "2026-10-09",
         title: "Privasys Early Attestation Relay Vulnerability (CVE-2026-108265)",
-        product: "Privasys",
+        product: "Privasys enclave-os-mini",
         cvss: 9.1,
         severityOverride: "Critical",
         vector: "ENISA EUVD (EarlyAttestationTschüss)",
@@ -1228,7 +2803,7 @@
         id: "CVE-2026-108266",
         type: "CVE",
         published: "2026-10-09",
-        title: "Privasys rustls Early Attestation Relay Vulnerability",
+        title: "Privasys rustls fork: RA-TLS challenge mode did not bind attestation evidence to the TLS session",
         product: "Privasys rustls",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1268,7 +2843,7 @@
         id: "CVE-2026-108267",
         type: "CVE",
         published: "2026-10-09",
-        title: "Privasys Go Early Attestation Relay Vulnerability",
+        title: "Privasys Go fork: RA-TLS challenge mode did not bind attestation evidence to the TLS session",
         product: "Privasys Go",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1308,7 +2883,7 @@
         id: "CVE-2026-108268",
         type: "CVE",
         published: "2026-10-09",
-        title: "Privasys Enclave OS Early Attestation Relay Vulnerability",
+        title: "enclave-os-virtual: RA-TLS challenge certificates were not bound to the TLS session",
         product: "Privasys Enclave OS",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1348,7 +2923,7 @@
         id: "CVE-2026-108269",
         type: "CVE",
         published: "2026-10-09",
-        title: "Privasys RA-TLS Clients Early Attestation Relay Vulnerability",
+        title: "ra-tls-clients: RA-TLS challenge verifier accepted quotes not bound to the TLS session",
         product: "Privasys RA-TLS Clients",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1388,8 +2963,8 @@
         id: "CVE-2026-108361",
         type: "CVE",
         published: "2026-10-12",
-        title: "Early Attestation Vulnerability (CVE-2026-108361)",
-        product: "Early Attestation Ecosystem",
+        title: "Privasys Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks",
+        product: "Privasys ra-tls-clients",
         cvss: 7.2,
         severityOverride: "High",
         vector: "CVSS 7.2 (draft-intra-handshake-fail)",
@@ -1409,7 +2984,7 @@
         type: "EUVD",
         published: "2026-10-12",
         title: "Early Attestation Vulnerability (EUVD-2026-97782)",
-        product: "Early Attestation Ecosystem",
+        product: "Privasys ra-tls-clients",
         cvss: 7.2,
         severityOverride: "High",
         vector: "ENISA EUVD (draft-intra-handshake-fail)",
@@ -1428,8 +3003,8 @@
         id: "CVE-2026-108362",
         type: "CVE",
         published: "2026-10-12",
-        title: "Privasys Early Attestation Relay Vulnerability (CVE-2026-108362)",
-        product: "Privasys",
+        title: "Privasys attested TLS accepted evidence from any unrevoked TEE platform (diversion attack)",
+        product: "Privasys ra-tls-clients",
         cvss: 9.1,
         severityOverride: "Critical",
         vector: "CVSS 9.1 (EarlyAttestationTschüss)",
@@ -1449,7 +3024,7 @@
         type: "EUVD",
         published: "2026-10-12",
         title: "Privasys Early Attestation Relay Vulnerability (EUVD-2026-97781)",
-        product: "Privasys",
+        product: "Privasys ra-tls-clients",
         cvss: 9.1,
         severityOverride: "Critical",
         vector: "ENISA EUVD (EarlyAttestationTschüss)",
@@ -1468,7 +3043,7 @@
         id: "CVE-2026-112377",
         type: "CVE",
         published: "2026-10-19",
-        title: "CCC Attestation SIG Early Attestation Relay Vulnerability",
+        title: "CCC Attestation SIG attested-tls-poc through commit 731ca82 Attestation Relay Attack",
         product: "CCC Attestation SIG (attested-tls-poc)",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1512,7 +3087,7 @@
         id: "CVE-2026-119344",
         type: "CVE",
         published: "2026-11-02",
-        title: "Cocos AI Early Attestation Relay Vulnerability (CVE-2026-119344)",
+        title: "Cocos Intra-handshake attested TLS implementation is vulnerable to Diversion Attacks",
         product: "Cocos AI",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1532,8 +3107,8 @@
         id: "CVE-2026-119345",
         type: "CVE",
         published: "2026-11-02",
-        title: "Early Attestation Vulnerability (CVE-2026-119345)",
-        product: "Early Attestation Ecosystem",
+        title: "Cocos AI Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks",
+        product: "Cocos AI",
         cvss: 7.2,
         severityOverride: "High",
         vector: "CVSS 7.2 (draft-intra-handshake-fail)",
@@ -1552,8 +3127,8 @@
         id: "CVE-2026-129092",
         type: "CVE",
         published: "2026-11-13",
-        title: "Early Attestation Vulnerability (CVE-2026-129092)",
-        product: "Early Attestation Ecosystem",
+        title: "CCC Attestation SIG attested-tls-poc through commit 731ca82 TOCTOU via Handshake-Only Attestation",
+        product: "CCC Attestation SIG (attested-tls-poc)",
         cvss: 7.0,
         severityOverride: "High",
         vector: "CVSS 7.0 (draft-intra-handshake-fail)",
@@ -1612,12 +3187,12 @@
         id: "CVE-2026-137018",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137018)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: JWT signatures were not verified in builds without the wasm feature",
+        product: "Privasys enclave-os-mini",
         cvss: 9.8,
         severityOverride: "Critical",
         vector: "CVSS 9.8 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.25.0; enclave-vaults < 0.33.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1632,12 +3207,12 @@
         id: "CVE-2026-137019",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137019)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: unvalidated FIDO2 user handle could overwrite reserved role keys and escalate to app admin",
+        product: "Privasys enclave-os-mini-wasm",
         cvss: 9.1,
         severityOverride: "Critical",
         vector: "CVSS 9.1 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.53.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1652,12 +3227,12 @@
         id: "CVE-2026-137020",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137020)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: the funded-sponsor control envelope was accepted without authentication",
+        product: "Privasys enclave-os-mini-wasm",
         cvss: 6.5,
         severityOverride: "Medium",
         vector: "CVSS 6.5 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.55.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1672,12 +3247,12 @@
         id: "CVE-2026-137021",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137021)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: vault wrap accepted a caller-supplied AES-GCM nonce, allowing nonce reuse",
+        product: "Privasys enclave-vaults",
         cvss: 8.2,
         severityOverride: "High",
         vector: "CVSS 8.2 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-vaults < 0.33.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1692,12 +3267,12 @@
         id: "CVE-2026-137022",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137022)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: the first FIDO2 user of a WASM app was granted the app admin role",
+        product: "Privasys enclave-os-mini-wasm",
         cvss: 7.4,
         severityOverride: "High",
         vector: "CVSS 7.4 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.55.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1712,12 +3287,12 @@
         id: "CVE-2026-137023",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137023)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: time-based security checks used host-supplied time",
+        product: "Privasys enclave-os-mini",
         cvss: 6.3,
         severityOverride: "Medium",
         vector: "CVSS 6.3 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.26.0; enclave-cluster < 0.8.0; enclave-os-mini-wasm < 0.56.2; enclave-vaults < 0.34.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1732,12 +3307,12 @@
         id: "CVE-2026-137024",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137024)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: the configure gate admitted any caller for an app loaded without an app id or owners team",
+        product: "Privasys enclave-os-mini-wasm",
         cvss: 7.5,
         severityOverride: "High",
         vector: "CVSS 7.5 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.54.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1752,12 +3327,12 @@
         id: "CVE-2026-137025",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137025)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: an unterminated HTTP header section could exhaust the enclave heap",
+        product: "Privasys enclave-os-mini",
         cvss: 7.5,
         severityOverride: "High",
         vector: "CVSS 7.5 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.26.0; enclave-os-mini-wasm < 0.55.0; enclave-cluster < 0.8.0; enclave-vaults < 0.34.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1772,12 +3347,12 @@
         id: "CVE-2026-137026",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137026)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: one app's outbound fetch could stall every app on the enclave",
+        product: "Privasys enclave-os-mini-wasm",
         cvss: 7.7,
         severityOverride: "High",
         vector: "CVSS 7.7 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.57.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1792,12 +3367,12 @@
         id: "CVE-2026-137027",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137027)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: wasmtime_mmap_remap wrote out of bounds and reported success without remapping",
+        product: "Privasys enclave-os-mini",
         cvss: 5.3,
         severityOverride: "Medium",
         vector: "CVSS 5.3 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.53.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1812,12 +3387,12 @@
         id: "CVE-2026-137028",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137028)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: sealed KV value AAD did not bind the key identity, letting a malicious host swap stored values",
+        product: "Privasys enclave-os-mini-wasm",
         cvss: 4.4,
         severityOverride: "Medium",
         vector: "CVSS 4.4 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.57.2; enclave-cluster < 0.8.0; enclave-vaults < 0.33.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1832,12 +3407,12 @@
         id: "CVE-2026-137029",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137029)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: FIDO2 clone detection was bypassed by an authenticator reporting a zero sign count",
+        product: "Privasys enclave-os-mini-wasm",
         cvss: 3.7,
         severityOverride: "Low",
         vector: "CVSS 3.7 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.53.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1852,12 +3427,12 @@
         id: "CVE-2026-137030",
         type: "CVE",
         published: "2026-11-30",
-        title: "Early Attestation Ecosystem Vulnerability (CVE-2026-137030)",
-        product: "Early Attestation Ecosystem",
+        title: "enclave-os-mini: JWT exp claim was optional, giving accepted tokens no upper bound on lifetime",
+        product: "Privasys enclave-os-mini",
         cvss: 4.2,
         severityOverride: "Medium",
         vector: "CVSS 4.2 (draft-intra-handshake-fail)",
-        affectedVersions: "Early attestation ecosystem",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.25.0; enclave-os-mini-wasm < 0.53.0; enclave-vaults < 0.33.0; enclave-cluster < 0.8.0",
         patchedVersion: "See advisory",
         finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
         research: "draft-intra-handshake-fail",
@@ -1872,7 +3447,7 @@
         id: "GHSA-322v-xwfj-63cm",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-322v-xwfj-63cm)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-322v-xwfj-63cm)",
         product: "Privasys enclave-os-mini",
         cvss: 9.8,
         severityOverride: "Critical",
@@ -1885,14 +3460,15 @@
         remediation: "Apply vendor advisory patch and migrate to post-handshake attestation.",
         timeline: ["19.09.2026 — Privasys published GHSA-322v-xwfj-63cm"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-322v-xwfj-63cm" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-322v-xwfj-63cm" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-322v-xwfj-63cm" }
         ]
       },
       {
         id: "GHSA-m9p9-3hxp-4j6j",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-m9p9-3hxp-4j6j)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-m9p9-3hxp-4j6j)",
         product: "Privasys enclave-os-mini",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -1905,14 +3481,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-m9p9-3hxp-4j6j"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-m9p9-3hxp-4j6j" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-m9p9-3hxp-4j6j" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-m9p9-3hxp-4j6j" }
         ]
       },
       {
         id: "GHSA-ppc4-fg56-x397",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-ppc4-fg56-x397)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-ppc4-fg56-x397)",
         product: "Privasys enclave-os-mini",
         cvss: 6.5,
         severityOverride: "Medium",
@@ -1925,14 +3502,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-ppc4-fg56-x397"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-ppc4-fg56-x397" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-ppc4-fg56-x397" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-ppc4-fg56-x397" }
         ]
       },
       {
         id: "GHSA-6j47-3cm6-9cg6",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-6j47-3cm6-9cg6)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-6j47-3cm6-9cg6)",
         product: "Privasys enclave-os-mini",
         cvss: 8.2,
         severityOverride: "High",
@@ -1945,14 +3523,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-6j47-3cm6-9cg6"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6j47-3cm6-9cg6" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6j47-3cm6-9cg6" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-6j47-3cm6-9cg6" }
         ]
       },
       {
         id: "GHSA-4755-rh6c-694j",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-4755-rh6c-694j)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-4755-rh6c-694j)",
         product: "Privasys enclave-os-mini",
         cvss: 7.4,
         severityOverride: "High",
@@ -1965,14 +3544,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-4755-rh6c-694j"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-4755-rh6c-694j" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-4755-rh6c-694j" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-4755-rh6c-694j" }
         ]
       },
       {
         id: "GHSA-6f8q-88mv-c8vr",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-6f8q-88mv-c8vr)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-6f8q-88mv-c8vr)",
         product: "Privasys enclave-os-mini",
         cvss: 6.3,
         severityOverride: "Medium",
@@ -1985,14 +3565,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-6f8q-88mv-c8vr"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6f8q-88mv-c8vr" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6f8q-88mv-c8vr" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-6f8q-88mv-c8vr" }
         ]
       },
       {
         id: "GHSA-qqq3-6c47-684v",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-qqq3-6c47-684v)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-qqq3-6c47-684v)",
         product: "Privasys enclave-os-mini",
         cvss: 7.5,
         severityOverride: "High",
@@ -2005,14 +3586,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-qqq3-6c47-684v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-qqq3-6c47-684v" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-qqq3-6c47-684v" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-qqq3-6c47-684v" }
         ]
       },
       {
         id: "GHSA-xxr6-w252-4ggx",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-xxr6-w252-4ggx)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-xxr6-w252-4ggx)",
         product: "Privasys enclave-os-mini",
         cvss: 7.5,
         severityOverride: "High",
@@ -2025,14 +3607,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-xxr6-w252-4ggx"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-xxr6-w252-4ggx" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-xxr6-w252-4ggx" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-xxr6-w252-4ggx" }
         ]
       },
       {
         id: "GHSA-fmrx-fjqw-37gp",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-fmrx-fjqw-37gp)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-fmrx-fjqw-37gp)",
         product: "Privasys enclave-os-mini",
         cvss: 7.7,
         severityOverride: "High",
@@ -2045,14 +3628,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-fmrx-fjqw-37gp"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fmrx-fjqw-37gp" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fmrx-fjqw-37gp" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-fmrx-fjqw-37gp" }
         ]
       },
       {
         id: "GHSA-f96w-jjf8-xpw3",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-f96w-jjf8-xpw3)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-f96w-jjf8-xpw3)",
         product: "Privasys enclave-os-mini",
         cvss: 5.3,
         severityOverride: "Medium",
@@ -2065,14 +3649,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-f96w-jjf8-xpw3"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-f96w-jjf8-xpw3" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-f96w-jjf8-xpw3" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-f96w-jjf8-xpw3" }
         ]
       },
       {
         id: "GHSA-fqrx-3wc2-4g49",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-fqrx-3wc2-4g49)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-fqrx-3wc2-4g49)",
         product: "Privasys enclave-os-mini",
         cvss: 4.4,
         severityOverride: "Medium",
@@ -2085,14 +3670,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-fqrx-3wc2-4g49"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fqrx-3wc2-4g49" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fqrx-3wc2-4g49" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-fqrx-3wc2-4g49" }
         ]
       },
       {
         id: "GHSA-mrgr-34cc-fcg8",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-mrgr-34cc-fcg8)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-mrgr-34cc-fcg8)",
         product: "Privasys enclave-os-mini",
         cvss: 3.7,
         severityOverride: "Low",
@@ -2105,14 +3691,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-mrgr-34cc-fcg8"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-mrgr-34cc-fcg8" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-mrgr-34cc-fcg8" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-mrgr-34cc-fcg8" }
         ]
       },
       {
         id: "GHSA-wqf9-jfmm-f68v",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini Security Advisory (GHSA-wqf9-jfmm-f68v)",
+        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-wqf9-jfmm-f68v)",
         product: "Privasys enclave-os-mini",
         cvss: 4.2,
         severityOverride: "Medium",
@@ -2125,14 +3712,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-wqf9-jfmm-f68v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-wqf9-jfmm-f68v" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-wqf9-jfmm-f68v" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-wqf9-jfmm-f68v" }
         ]
       },
       {
         id: "GHSA-q46g-34w4-vhmp",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services Security Advisory (GHSA-q46g-34w4-vhmp)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-q46g-34w4-vhmp)",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
         severityOverride: "High",
@@ -2145,14 +3733,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-q46g-34w4-vhmp"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-q46g-34w4-vhmp" }
         ]
       },
       {
         id: "GHSA-jj9v-7353-35cv",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services Security Advisory (GHSA-jj9v-7353-35cv)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-jj9v-7353-35cv)",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
         severityOverride: "High",
@@ -2165,14 +3754,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-jj9v-7353-35cv"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-jj9v-7353-35cv" }
         ]
       },
       {
         id: "GHSA-9rfg-55gm-hwvw",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services Security Advisory (GHSA-9rfg-55gm-hwvw)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-9rfg-55gm-hwvw)",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
         severityOverride: "High",
@@ -2185,14 +3775,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-9rfg-55gm-hwvw"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-9rfg-55gm-hwvw" }
         ]
       },
       {
         id: "GHSA-ccfw-q8vr-cww3",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services Security Advisory (GHSA-ccfw-q8vr-cww3)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-ccfw-q8vr-cww3)",
         product: "Veraison Services (veraison/services)",
         cvss: 5.5,
         severityOverride: "Medium",
@@ -2205,14 +3796,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-ccfw-q8vr-cww3"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-ccfw-q8vr-cww3" }
         ]
       },
       {
         id: "GHSA-ffg7-hfjp-rj7v",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services Security Advisory (GHSA-ffg7-hfjp-rj7v)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-ffg7-hfjp-rj7v)",
         product: "Veraison Services (veraison/services)",
         cvss: 6.5,
         severityOverride: "Medium",
@@ -2225,14 +3817,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-ffg7-hfjp-rj7v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ffg7-hfjp-rj7v" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ffg7-hfjp-rj7v" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-ffg7-hfjp-rj7v" }
         ]
       },
       {
         id: "GHSA-cxxj-pvvx-6xcv",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services Security Advisory (GHSA-cxxj-pvvx-6xcv)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-cxxj-pvvx-6xcv)",
         product: "Veraison Services (veraison/services)",
         cvss: 4.3,
         severityOverride: "Medium",
@@ -2245,14 +3838,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-cxxj-pvvx-6xcv"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-cxxj-pvvx-6xcv" }
         ]
       },
       {
         id: "GHSA-pv6g-4385-q8c8",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services Security Advisory (GHSA-pv6g-4385-q8c8)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-pv6g-4385-q8c8)",
         product: "Veraison Services (veraison/services)",
         cvss: 6.5,
         severityOverride: "Medium",
@@ -2265,14 +3859,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-pv6g-4385-q8c8"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-pv6g-4385-q8c8" }
         ]
       },
       {
         id: "GHSA-86rg-3pxr-6h8c",
         type: "GHSA",
         published: "2026-10-16",
-        title: "Veraison Services Security Advisory (GHSA-86rg-3pxr-6h8c)",
+        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-86rg-3pxr-6h8c)",
         product: "Veraison Services (veraison/services)",
         cvss: 3.7,
         severityOverride: "Low",
@@ -2285,14 +3880,15 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["16.10.2026 — Veraison published GHSA-86rg-3pxr-6h8c"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-86rg-3pxr-6h8c" }
         ]
       },
       {
         id: "GHSA-x3w3-7mvg-hxw5",
         type: "GHSA",
         published: "2026-10-19",
-        title: "Weight Custody Manifest Security Advisory (GHSA-x3w3-7mvg-hxw5)",
+        title: "Weight Custody Manifest (agentrust-io/weight-custody-manifest): official GitHub advisory title not yet retrieved (GHSA-x3w3-7mvg-hxw5)",
         product: "Weight Custody Manifest (agentrust-io/weight-custody-manifest)",
         cvss: 5.9,
         severityOverride: "Medium",
@@ -2305,14 +3901,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.10.2026 — WCM published GHSA-x3w3-7mvg-hxw5"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-x3w3-7mvg-hxw5" }
+          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-x3w3-7mvg-hxw5" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-x3w3-7mvg-hxw5" }
         ]
       },
       {
         id: "GHSA-jr5r-w684-fg5m",
         type: "GHSA",
         published: "2026-10-19",
-        title: "Weight Custody Manifest Security Advisory (GHSA-jr5r-w684-fg5m)",
+        title: "Weight Custody Manifest (agentrust-io/weight-custody-manifest): official GitHub advisory title not yet retrieved (GHSA-jr5r-w684-fg5m)",
         product: "Weight Custody Manifest (agentrust-io/weight-custody-manifest)",
         cvss: 5.9,
         severityOverride: "Medium",
@@ -2325,14 +3922,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.10.2026 — WCM published GHSA-jr5r-w684-fg5m"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-jr5r-w684-fg5m" }
+          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-jr5r-w684-fg5m" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-jr5r-w684-fg5m" }
         ]
       },
       {
         id: "GHSA-2w6f-8xrm-f9xw",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-2w6f-8xrm-f9xw)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-2w6f-8xrm-f9xw)",
         product: "Privasys enclave-os-virtual",
         cvss: 8.3,
         severityOverride: "High",
@@ -2345,14 +3943,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-2w6f-8xrm-f9xw"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-2w6f-8xrm-f9xw" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-2w6f-8xrm-f9xw" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-2w6f-8xrm-f9xw" }
         ]
       },
       {
         id: "GHSA-4456-rr46-r7v6",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-4456-rr46-r7v6)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-4456-rr46-r7v6)",
         product: "Privasys enclave-os-virtual",
         cvss: 8.2,
         severityOverride: "High",
@@ -2365,14 +3964,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-4456-rr46-r7v6"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4456-rr46-r7v6" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4456-rr46-r7v6" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-4456-rr46-r7v6" }
         ]
       },
       {
         id: "GHSA-4pqf-h3v4-fq3c",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-4pqf-h3v4-fq3c)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-4pqf-h3v4-fq3c)",
         product: "Privasys enclave-os-virtual",
         cvss: 2.3,
         severityOverride: "Low",
@@ -2385,14 +3985,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-4pqf-h3v4-fq3c"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4pqf-h3v4-fq3c" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4pqf-h3v4-fq3c" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-4pqf-h3v4-fq3c" }
         ]
       },
       {
         id: "GHSA-58mm-x75f-qv9h",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-58mm-x75f-qv9h)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-58mm-x75f-qv9h)",
         product: "Privasys enclave-os-virtual",
         cvss: 6.9,
         severityOverride: "Medium",
@@ -2405,14 +4006,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-58mm-x75f-qv9h"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-58mm-x75f-qv9h" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-58mm-x75f-qv9h" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-58mm-x75f-qv9h" }
         ]
       },
       {
         id: "GHSA-83wg-c3jj-cf77",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-83wg-c3jj-cf77)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-83wg-c3jj-cf77)",
         product: "Privasys enclave-os-virtual",
         cvss: 9.2,
         severityOverride: "Critical",
@@ -2425,14 +4027,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-83wg-c3jj-cf77"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-83wg-c3jj-cf77" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-83wg-c3jj-cf77" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-83wg-c3jj-cf77" }
         ]
       },
       {
         id: "GHSA-gh56-wjpj-xppq",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-gh56-wjpj-xppq)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-gh56-wjpj-xppq)",
         product: "Privasys enclave-os-virtual",
         cvss: 8.2,
         severityOverride: "High",
@@ -2445,14 +4048,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-gh56-wjpj-xppq"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-gh56-wjpj-xppq" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-gh56-wjpj-xppq" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-gh56-wjpj-xppq" }
         ]
       },
       {
         id: "GHSA-j83r-456j-5qj2",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-j83r-456j-5qj2)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-j83r-456j-5qj2)",
         product: "Privasys enclave-os-virtual",
         cvss: 6.9,
         severityOverride: "Medium",
@@ -2465,14 +4069,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-j83r-456j-5qj2"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-j83r-456j-5qj2" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-j83r-456j-5qj2" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-j83r-456j-5qj2" }
         ]
       },
       {
         id: "GHSA-qp28-6j56-j83v",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-qp28-6j56-j83v)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-qp28-6j56-j83v)",
         product: "Privasys enclave-os-virtual",
         cvss: 9.2,
         severityOverride: "Critical",
@@ -2485,14 +4090,15 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-qp28-6j56-j83v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-qp28-6j56-j83v" }
         ]
       },
       {
         id: "GHSA-qrvp-grrm-qpqv",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual Security Advisory (GHSA-qrvp-grrm-qpqv)",
+        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-qrvp-grrm-qpqv)",
         product: "Privasys enclave-os-virtual",
         cvss: 9.4,
         severityOverride: "Critical",
@@ -2505,13 +4111,34 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-qrvp-grrm-qpqv"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv" },
+          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-qrvp-grrm-qpqv" }
         ]
       }
     ];
 
+    // Official CVE Program record data. CVSS is selected as the maximum of the published 3.1 and 4.0 base scores.
+    const CVE_OFFICIAL_RECORDS = {"CVE-2026-33697":{"title":"CoCoS attested TLS is vulnerable to relay attacks via extracted ephemeral TLS keys","cna":"GitHub_M","published":"2026-03-26","updated":"2026-03-27","cwe":["CWE-322","CWE-346"],"v31":7.5,"sev31":"HIGH","vec31":"CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N","affected":"ultravioletrs / cocos: >= 0.4.0 and < 0.8.2"},"CVE-2026-92701":{"title":"Cocos AI: Intra-handshake attested TLS implementation is vulnerable to session-misbinding attacks for Intel TDX verifier path","cna":"GitHub_M","published":"2026-09-18","updated":"2026-10-13","cwe":["CWE-346","CWE-354"],"v31":9.1,"sev31":"CRITICAL","vec31":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N","affected":"ultravioletrs / cocos: affected through 0.8.2 (vendor release 0.9.0 referenced as fix)"},"CVE-2026-92702":{"title":"Cocos AI: Intra-handshake attested TLS implementation can accept Evidence with nil, empty, or omitted reportData in the AMD SEV-SNP path","cna":"GitHub_M","published":"2026-09-18","updated":"2026-10-13","cwe":["CWE-346"],"v31":9.1,"sev31":"CRITICAL","vec31":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N","affected":"ultravioletrs / cocos: affected through 0.8.2 (vendor release 0.9.0 referenced as fix)"},"CVE-2026-100833":{"title":"Contrast before 1.23.1 Image Substitution via Policy Generation","cna":"VulnCheck","published":"2026-09-27","updated":"2026-10-09","cwe":["CWE-20"],"v31":9.6,"sev31":"CRITICAL","vec31":"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N","v40":8.6,"sev40":"HIGH","vec40":"CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"edgelesssys / contrast: versions before 1.23.1"},"CVE-2026-100835":{"title":"Contrast before 1.16.0 Remote Attestation Relay Attack","cna":"VulnCheck","published":"2026-09-27","updated":"2026-09-30","cwe":[],"v31":7.4,"sev31":"HIGH","vec31":"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N","v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"edgelesssys / contrast: versions before 1.16.0"},"CVE-2026-108265":{"title":"enclave-os-mini: RA-TLS challenge certificates were not bound to the TLS session","cna":"GitHub_M","published":"2026-10-09","updated":"2026-10-13","cwe":["CWE-346"],"v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"Privasys / enclave-os-mini: versions before wasm-v0.40.0"},"CVE-2026-108266":{"title":"Privasys rustls fork: RA-TLS challenge mode did not bind attestation evidence to the TLS session","cna":"GitHub_M","published":"2026-10-09","updated":"2026-10-14","cwe":["CWE-346"],"v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"Privasys / rustls: versions before privasys-v0.8.1"},"CVE-2026-108267":{"title":"Privasys Go fork: RA-TLS challenge mode did not bind attestation evidence to the TLS session","cna":"GitHub_M","published":"2026-10-09","updated":"2026-10-13","cwe":["CWE-346"],"v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"Privasys / go: versions before privasys-v0.5.1-go1.26.5"},"CVE-2026-108268":{"title":"enclave-os-virtual: RA-TLS challenge certificates were not bound to the TLS session","cna":"GitHub_M","published":"2026-10-09","updated":"2026-10-13","cwe":["CWE-346"],"v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"Privasys / enclave-os-virtual: versions before tdx-v0.2.43 or tdx-gpu-v0.6.27"},"CVE-2026-108269":{"title":"ra-tls-clients: RA-TLS challenge verifier accepted quotes not bound to the TLS session","cna":"GitHub_M","published":"2026-10-09","updated":"2026-10-13","cwe":["CWE-346"],"v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"Privasys / ra-tls-clients: versions before 0.5.0"},"CVE-2026-108361":{"title":"Privasys Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks","cna":"GitHub_M","published":"2026-10-12","updated":"2026-10-15","cwe":["CWE-367"],"v40":7.2,"sev40":"HIGH","vec40":"CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"Privasys / ra-tls-clients: versions before 0.9.1"},"CVE-2026-108362":{"title":"Privasys attested TLS accepted evidence from any unrevoked TEE platform (diversion attack)","cna":"GitHub_M","published":"2026-10-12","updated":"2026-10-13","cwe":["CWE-346"],"v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"Privasys / ra-tls-clients: versions before 0.11.0"},"CVE-2026-112377":{"title":"CCC Attestation SIG attested-tls-poc through commit 731ca82 Attestation Relay Attack","cna":"VulnCheck","published":"2026-10-19","updated":"2026-10-20","cwe":["CWE-346"],"v31":7.4,"sev31":"HIGH","vec31":"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N","v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"CCC-Attestation / attested-tls-poc: through commit 731ca82ed533fc7a1092be980887ae2e34261da2"},"CVE-2026-119344":{"title":"Cocos Intra-handshake attested TLS implementation is vulnerable to Diversion Attacks","cna":"GitHub_M","published":"2026-11-05","updated":"2026-11-09","cwe":["CWE-346"],"v40":9.1,"sev40":"CRITICAL","vec40":"CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"ultravioletrs / cocos: versions <= 0.8.2"},"CVE-2026-119345":{"title":"Cocos AI Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks","cna":"GitHub_M","published":"2026-11-05","updated":"2026-11-05","cwe":["CWE-367"],"v40":7.2,"sev40":"HIGH","vec40":"CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"ultravioletrs / cocos: versions before 0.9.0"},"CVE-2026-129092":{"title":"CCC Attestation SIG attested-tls-poc through commit 731ca82 TOCTOU via Handshake-Only Attestation","cna":"VulnCheck","published":"2026-11-13","updated":"2026-11-18","cwe":["CWE-367"],"v31":5.7,"sev31":"MEDIUM","vec31":"CVSS:3.1/AV:L/AC:H/PR:H/UI:N/S:U/C:H/I:H/A:N","v40":7.0,"sev40":"HIGH","vec40":"CVSS:4.0/AV:L/AC:H/AT:P/PR:H/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N","affected":"CCC-Attestation / attested-tls-poc: through commit 731ca82ed533fc7a1092be980887ae2e34261da2"},"CVE-2026-137018":{"title":"enclave-os-mini: JWT signatures were not verified in builds without the wasm feature","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-03","cwe":["CWE-287","CWE-347"],"v31":9.8,"sev31":"CRITICAL","vec31":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"},"CVE-2026-137019":{"title":"enclave-os-mini: unvalidated FIDO2 user handle could overwrite reserved role keys and escalate to app admin","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-01","cwe":["CWE-20","CWE-269"],"v31":9.1,"sev31":"CRITICAL","vec31":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N"},"CVE-2026-137020":{"title":"enclave-os-mini: the funded-sponsor control envelope was accepted without authentication","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-01","cwe":["CWE-306"],"v31":6.5,"sev31":"MEDIUM","vec31":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:L"},"CVE-2026-137021":{"title":"enclave-os-mini: vault wrap accepted a caller-supplied AES-GCM nonce, allowing nonce reuse","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-01","cwe":["CWE-323"],"v31":8.2,"sev31":"HIGH","vec31":"CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:C/C:H/I:H/A:N"},"CVE-2026-137022":{"title":"enclave-os-mini: the first FIDO2 user of a WASM app was granted the app admin role","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-03","cwe":["CWE-269","CWE-1188"],"v31":7.4,"sev31":"HIGH","vec31":"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N"},"CVE-2026-137023":{"title":"enclave-os-mini: time-based security checks used host-supplied time","cna":"GitHub_M","published":"2026-11-30","updated":"2026-11-30","cwe":["CWE-672","CWE-807"],"v31":6.3,"sev31":"MEDIUM","vec31":"CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:N"},"CVE-2026-137024":{"title":"enclave-os-mini: the configure gate admitted any caller for an app loaded without an app id or owners team","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-01","cwe":["CWE-306","CWE-862"],"v31":7.5,"sev31":"HIGH","vec31":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N"},"CVE-2026-137025":{"title":"enclave-os-mini: an unterminated HTTP header section could exhaust the enclave heap","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-01","cwe":["CWE-400","CWE-770"],"v31":7.5,"sev31":"HIGH","vec31":"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"},"CVE-2026-137026":{"title":"enclave-os-mini: one app's outbound fetch could stall every app on the enclave","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-03","cwe":["CWE-400","CWE-1088"],"v31":7.7,"sev31":"HIGH","vec31":"CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:N/I:N/A:H"},"CVE-2026-137027":{"title":"enclave-os-mini: wasmtime_mmap_remap wrote out of bounds and reported success without remapping","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-01","cwe":["CWE-787"],"v31":5.3,"sev31":"MEDIUM","vec31":"CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:H"},"CVE-2026-137028":{"title":"enclave-os-mini: sealed KV value AAD did not bind the key identity, letting a malicious host swap stored values","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-03","cwe":["CWE-345","CWE-354"],"v31":4.4,"sev31":"MEDIUM","vec31":"CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N"},"CVE-2026-137029":{"title":"enclave-os-mini: FIDO2 clone detection was bypassed by an authenticator reporting a zero sign count","cna":"GitHub_M","published":"2026-11-30","updated":"2026-11-30","cwe":["CWE-287","CWE-654"],"v31":3.7,"sev31":"LOW","vec31":"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N"},"CVE-2026-137030":{"title":"enclave-os-mini: JWT exp claim was optional, giving accepted tokens no upper bound on lifetime","cna":"GitHub_M","published":"2026-11-30","updated":"2026-12-01","cwe":["CWE-613","CWE-672"],"v31":4.2,"sev31":"MEDIUM","vec31":"CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N"}};
+
+    function applyOfficialCveData(item) {
+      const official = CVE_OFFICIAL_RECORDS[getAdvisoryId(item)];
+      if (!official || getAdvisoryType(item) !== "CVE") return item;
+      const scoreCandidates = [
+        official.v31 != null ? { version: "3.1", score: official.v31, severity: official.sev31, vector: official.vec31 } : null,
+        official.v40 != null ? { version: "4.0", score: official.v40, severity: official.sev40, vector: official.vec40 } : null
+      ].filter(Boolean);
+      const selected = scoreCandidates.reduce((best, candidate) => !best || candidate.score > best.score ? candidate : best, null);
+      return {
+        ...item,
+        cvss: selected ? selected.score : item.cvss,
+        severityOverride: selected ? ({ CRITICAL: "Critical", HIGH: "High", MEDIUM: "Medium", LOW: "Low", NONE: "None" }[selected.severity] || item.severityOverride) : item.severityOverride,
+        vector: selected && selected.vector ? `${selected.version} · ${selected.vector}` : item.vector,
+        cveRecord: { ...official, selectedVersion: selected?.version || null, selectedScore: selected?.score ?? null, selectedSeverity: selected?.severity || null, selectedVector: selected?.vector || null }
+      };
+    }
+
     // Application State
-    let vulnerabilities = [...DEFAULT_VULNERABILITIES];
+    let vulnerabilities = DEFAULT_VULNERABILITIES.map(applyOfficialCveData);
     let state = {
       search: "",
       type: "ALL",
@@ -2671,8 +4298,8 @@
 
       const maxCount = Math.max(...buckets, 1);
 
-      grid.innerHTML = "";
-      labels.innerHTML = "";
+      grid.replaceChildren();
+      labels.replaceChildren();
 
       for (let idx = 0; idx < 10; idx++) {
         const count = buckets[idx];
@@ -2799,67 +4426,79 @@
       const tbody = document.getElementById("cveTableBody");
       const emptyState = document.getElementById("emptyState");
       const resultsCountText = document.getElementById("resultsCountText");
-
       const items = getFilteredVulnerabilities();
-      resultsCountText.textContent = `Showing ${items.length} of ${vulnerabilities.length} ${
-        vulnerabilities.length === 1 ? "advisory" : "advisories"
-      }`;
-
+      resultsCountText.textContent = `Showing ${items.length} of ${vulnerabilities.length} ${vulnerabilities.length === 1 ? "advisory" : "advisories"}`;
+      tbody.replaceChildren();
       if (items.length === 0) {
-        tbody.innerHTML = "";
         emptyState.classList.remove("hidden");
         return;
       }
-
       emptyState.classList.add("hidden");
+      const fragment = document.createDocumentFragment();
+      const makeCell = (className, value) => {
+        const cell = document.createElement("td");
+        cell.className = className;
+        cell.textContent = String(value ?? "");
+        return cell;
+      };
+      items.forEach((item) => {
+        const advId = getAdvisoryId(item);
+        const advType = getAdvisoryType(item);
+        const sev = getSeverityLabel(item);
+        const styles = getSeverityStyles(sev);
+        const row = document.createElement("tr");
+        row.className = "hover:bg-slate-50/90 transition-colors group";
+        row.appendChild(makeCell("py-4 pl-4 pr-3 sm:pl-6 whitespace-nowrap text-slate-600 font-mono text-xs", formatDate(item.published)));
 
-      tbody.innerHTML = items
-        .map((item) => {
-          const advId = getAdvisoryId(item);
-          const advType = getAdvisoryType(item);
-          const sev = getSeverityLabel(item);
-          const styles = getSeverityStyles(sev);
-          const scoreFormatted = Number(item.cvss).toFixed(1);
+        const idCell = document.createElement("td");
+        idCell.className = "py-4 px-3 whitespace-nowrap";
+        const idButton = document.createElement("button");
+        idButton.type = "button";
+        idButton.dataset.advisoryId = advId;
+        idButton.className = "inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200/90 hover:border-slate-400 hover:bg-white transition cursor-pointer";
+        const typeSpan = document.createElement("span");
+        typeSpan.className = "text-[10px] px-1 py-0.2 rounded bg-slate-200/80 text-slate-700";
+        typeSpan.textContent = advType;
+        const idSpan = document.createElement("span");
+        idSpan.textContent = advId;
+        idButton.append(typeSpan, idSpan);
+        idCell.appendChild(idButton);
+        row.appendChild(idCell);
 
-          return `
-            <tr class="hover:bg-slate-50/90 transition-colors group">
-              <td class="py-4 pl-4 pr-3 sm:pl-6 whitespace-nowrap text-slate-600 font-mono text-xs">
-                ${escapeHtml(formatDate(item.published))}
-              </td>
-              <td class="py-4 px-3 whitespace-nowrap">
-                <button
-                  type="button"
-                  data-advisory-id="${escapeHtml(advId)}"
-                  class="inline-flex items-center gap-1.5 font-mono text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-800 border border-slate-200/90 hover:border-slate-400 hover:bg-white transition cursor-pointer"
-                >
-                  <span class="text-[10px] px-1 py-0.2 rounded bg-slate-200/80 text-slate-700">${escapeHtml(advType)}</span>
-                  <span>${escapeHtml(advId)}</span>
-                </button>
-              </td>
-              <td class="py-4 px-3">
-                <button
-                  type="button"
-                  data-advisory-id="${escapeHtml(advId)}"
-                  class="text-left font-medium text-slate-900 group-hover:text-brand-red transition-colors leading-snug cursor-pointer"
-                >
-                  ${escapeHtml(item.title)}
-                </button>
-                ${item.research ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(item.research)}</div>` : ""}
-              </td>
-              <td class="py-4 px-3 text-slate-700 text-xs sm:text-sm">
-                ${escapeHtml(item.product)}
-              </td>
-              <td class="py-4 pl-3 pr-4 sm:pr-6 whitespace-nowrap text-right">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${styles.badge}">
-                  <span class="w-1.5 h-1.5 rounded-full ${styles.dot}"></span>
-                  <span>${sev}</span>
-                  <span class="font-mono opacity-90">${scoreFormatted}</span>
-                </span>
-              </td>
-            </tr>
-          `;
-        })
-        .join("");
+        const titleCell = document.createElement("td");
+        titleCell.className = "py-4 px-3";
+        const titleButton = document.createElement("button");
+        titleButton.type = "button";
+        titleButton.dataset.advisoryId = advId;
+        titleButton.className = "text-left font-medium text-slate-900 group-hover:text-brand-red transition-colors leading-snug cursor-pointer";
+        titleButton.textContent = item.title;
+        titleCell.appendChild(titleButton);
+        if (item.research) {
+          const research = document.createElement("div");
+          research.className = "text-[11px] text-slate-500 mt-0.5";
+          research.textContent = item.research;
+          titleCell.appendChild(research);
+        }
+        row.appendChild(titleCell);
+        row.appendChild(makeCell("py-4 px-3 text-slate-700 text-xs sm:text-sm", item.product));
+
+        const severityCell = document.createElement("td");
+        severityCell.className = "py-4 pl-3 pr-4 sm:pr-6 whitespace-nowrap text-right";
+        const badge = document.createElement("span");
+        badge.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold ${styles.badge}`;
+        const dot = document.createElement("span");
+        dot.className = `w-1.5 h-1.5 rounded-full ${styles.dot}`;
+        const severityText = document.createElement("span");
+        severityText.textContent = sev;
+        const scoreText = document.createElement("span");
+        scoreText.className = "font-mono opacity-90";
+        scoreText.textContent = Number(item.cvss).toFixed(1);
+        badge.append(dot, severityText, scoreText);
+        severityCell.appendChild(badge);
+        row.appendChild(severityCell);
+        fragment.appendChild(row);
+      });
+      tbody.appendChild(fragment);
     }
 
     /**
@@ -2907,10 +4546,11 @@
      * This blocks javascript:, data:, vbscript:, and other active URL schemes.
      */
     function safeExternalUrl(value) {
-      if (typeof value !== "string" || value.length > 2048) return null;
+      if (typeof value !== "string" || value.length > 2048 || !/^https:\/\//i.test(value)) return null;
       try {
         const url = new URL(value);
-        return url.protocol === "https:" ? url.href : null;
+        if (url.protocol !== "https:" || !url.hostname || url.username || url.password) return null;
+        return url.href;
       } catch (_) {
         return null;
       }
@@ -2940,6 +4580,27 @@
       document.getElementById("modalFinders").textContent = item.finders || "See draft-intra-handshake-fail";
       document.getElementById("modalVector").textContent = item.vector || "CVSS (draft-intra-handshake-fail)";
       document.getElementById("modalAffectedVersions").textContent = item.affectedVersions || "See advisory";
+
+      const officialRecordPanel = document.getElementById("modalOfficialRecord");
+      const officialRecord = item.cveRecord || CVE_OFFICIAL_RECORDS[idStr];
+      if (advType === "CVE" && officialRecord) {
+        officialRecordPanel.classList.remove("hidden");
+        document.getElementById("modalCveStatus").textContent = "PUBLISHED";
+        document.getElementById("modalOfficialTitle").textContent = officialRecord.title || item.title || "CVE Record";
+        document.getElementById("modalCna").textContent = officialRecord.cna || "Not specified";
+        document.getElementById("modalCveDates").textContent = `${officialRecord.published || "—"} / ${officialRecord.updated || "—"}`;
+        document.getElementById("modalCwe").textContent = Array.isArray(officialRecord.cwe) && officialRecord.cwe.length ? officialRecord.cwe.join(", ") : "Not specified in CVE Record";
+        document.getElementById("modalOfficialAffected").textContent = officialRecord.affected || "See the linked CVE JSON for the complete affected-product matrix";
+        document.getElementById("modalCvss31").textContent = officialRecord.v31 != null ? `${officialRecord.v31.toFixed(1)} (${officialRecord.sev31 || "severity not supplied"})` : "Not supplied";
+        document.getElementById("modalCvss40").textContent = officialRecord.v40 != null ? `${officialRecord.v40.toFixed(1)} (${officialRecord.sev40 || "severity not supplied"})` : "Not supplied";
+        const selectedVersion = officialRecord.selectedVersion || (officialRecord.v40 != null && (officialRecord.v31 == null || officialRecord.v40 > officialRecord.v31) ? "4.0" : officialRecord.v31 != null ? "3.1" : "Not supplied");
+        const selectedScore = officialRecord.selectedScore ?? (selectedVersion === "4.0" ? officialRecord.v40 : officialRecord.v31);
+        const selectedSeverity = officialRecord.selectedSeverity || (selectedVersion === "4.0" ? officialRecord.sev40 : officialRecord.sev31) || "";
+        const selectedVector = officialRecord.selectedVector || (selectedVersion === "4.0" ? officialRecord.vec40 : officialRecord.vec31) || "";
+        document.getElementById("modalCvssSelected").textContent = selectedScore != null ? `CVSS ${selectedVersion} · ${Number(selectedScore).toFixed(1)} · ${selectedSeverity}${selectedVector ? ` · ${selectedVector}` : ""}` : "No CVSS base score supplied by the CVE Record";
+      } else {
+        officialRecordPanel.classList.add("hidden");
+      }
       document.getElementById("modalPatchedVersion").textContent = item.patchedVersion || "See advisory";
       document.getElementById("modalDescription").textContent = item.description || "No technical description provided.";
       document.getElementById("modalRemediation").textContent = item.remediation || "Apply the latest security updates and migrate to post-handshake attestation.";
@@ -2948,11 +4609,16 @@
       const events = item.timeline && item.timeline.length > 0
         ? item.timeline
         : [`${formatDate(item.published)} — Public advisory published`];
-      timelineList.innerHTML = events.map((ev) => `<li>${escapeHtml(ev)}</li>`).join("");
+      timelineList.replaceChildren();
+      events.forEach((eventText) => {
+        const listItem = document.createElement("li");
+        listItem.textContent = eventText;
+        timelineList.appendChild(listItem);
+      });
 
       const linksContainer = document.getElementById("modalReferenceLinks");
       const links = Array.isArray(item.links) && item.links.length > 0
-        ? item.links
+        ? [...item.links]
         : (advType === "EUVD"
             ? [{ label: "ENISA EUVD", url: `https://euvd.enisa.europa.eu/enisa/${encodeURIComponent(idStr)}` }]
             : advType === "GHSA"
@@ -2962,6 +4628,11 @@
                 { label: "NVD", url: `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(idStr)}` }
               ]);
 
+      if (advType === "CVE") {
+        const numericId = idStr.split("-").pop();
+        const bucket = `${numericId.slice(0, numericId.length >= 6 ? 3 : 2)}xxx`;
+        links.push({ label: "Official CVE JSON", url: `https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/${bucket}/${encodeURIComponent(idStr)}.json` });
+      }
       linksContainer.replaceChildren();
       links.forEach((link) => {
         const safeUrl = link && safeExternalUrl(link.url);
@@ -3026,57 +4697,74 @@
       const editor = document.getElementById("jsonEditor");
       const err = document.getElementById("jsonErrorMsg");
       try {
-        if (editor.value.length > 2_000_000) {
-          throw new Error("Dataset exceeds the 2 MB import limit.");
-        }
+        if (editor.value.length > 2_000_000) throw new Error("Dataset exceeds the 2 MB import limit.");
         const parsed = JSON.parse(editor.value);
-        if (!Array.isArray(parsed)) {
-          throw new Error("JSON root must be an array of advisory objects.");
-        }
-        if (parsed.length > 500) {
-          throw new Error("Dataset cannot contain more than 500 advisories.");
-        }
+        if (!Array.isArray(parsed)) throw new Error("JSON root must be an array of advisory objects.");
+        if (parsed.length > 500) throw new Error("Dataset cannot contain more than 500 advisories.");
+
         const seenIds = new Set();
         const allowedTypes = new Set(["CVE", "GHSA", "EUVD"]);
         const allowedSeverities = new Set(["Critical", "High", "Medium", "Low", "None"]);
         const textFields = ["title", "product", "vector", "affectedVersions", "patchedVersion", "finders", "research", "description", "remediation"];
+        const allowedFields = new Set(["id", "cve", "type", "published", "title", "product", "cvss", "severityOverride", ...textFields.slice(2), "timeline", "links", "cveRecord"]);
+        const cveRecordTextFields = ["title", "cna", "published", "updated", "affected", "sev31", "vec31", "sev40", "vec40", "selectedVersion", "selectedSeverity", "selectedVector"];
+        const cveRecordFields = new Set([...cveRecordTextFields, "cwe", "v31", "v40", "selectedScore"]);
+        const validDate = (value) => {
+          if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+          const parsedDate = new Date(`${value}T00:00:00Z`);
+          return Number.isFinite(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === value;
+        };
+
         parsed.forEach((entry, idx) => {
-          if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
-            throw new Error(`Item #${idx + 1} must be an advisory object.`);
+          const itemNumber = idx + 1;
+          if (!entry || typeof entry !== "object" || Array.isArray(entry)) throw new Error(`Item #${itemNumber} must be an advisory object.`);
+          for (const key of Object.keys(entry)) {
+            if (!allowedFields.has(key)) throw new Error(`Item #${itemNumber} contains unsupported field '${key}'.`);
           }
           const idVal = entry.id || entry.cve;
           if (typeof idVal !== "string" || !/^(CVE-\d{4}-\d{4,}|GHSA-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}|EUVD-\d{4}-\d+)$/i.test(idVal)) {
-            throw new Error(`Item #${idx + 1} has an invalid advisory identifier.`);
+            throw new Error(`Item #${itemNumber} has an invalid advisory identifier.`);
           }
           const normalizedId = idVal.toUpperCase();
           if (seenIds.has(normalizedId)) throw new Error(`Duplicate advisory identifier: ${idVal}.`);
           seenIds.add(normalizedId);
+          const inferredType = normalizedId.startsWith("CVE-") ? "CVE" : normalizedId.startsWith("GHSA-") ? "GHSA" : "EUVD";
+          if (entry.type !== undefined && (typeof entry.type !== "string" || !allowedTypes.has(entry.type.toUpperCase()) || entry.type.toUpperCase() !== inferredType)) {
+            throw new Error(`Item #${itemNumber} advisory type does not match its identifier.`);
+          }
           if (typeof entry.title !== "string" || !entry.title.trim() || entry.title.length > 500 || typeof entry.product !== "string" || !entry.product.trim() || entry.product.length > 500) {
-            throw new Error(`Item #${idx + 1} needs a title and product (1–500 characters each).`);
+            throw new Error(`Item #${itemNumber} needs a title and product (1–500 characters each).`);
           }
           if (typeof entry.cvss !== "number" || !Number.isFinite(entry.cvss) || entry.cvss < 0 || entry.cvss > 10) {
-            throw new Error(`Item #${idx + 1} CVSS score must be a number from 0 to 10.`);
+            throw new Error(`Item #${itemNumber} CVSS score must be a number from 0 to 10.`);
           }
-          if (entry.type !== undefined && (typeof entry.type !== "string" || !allowedTypes.has(entry.type.toUpperCase()))) {
-            throw new Error(`Item #${idx + 1} has an unsupported advisory type.`);
-          }
-          if (entry.severityOverride !== undefined && !allowedSeverities.has(entry.severityOverride)) {
-            throw new Error(`Item #${idx + 1} has an invalid severity override.`);
-          }
-          if (entry.published !== undefined && (typeof entry.published !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(entry.published) || Number.isNaN(Date.parse(entry.published)))) {
-            throw new Error(`Item #${idx + 1} has an invalid publication date; use YYYY-MM-DD.`);
-          }
+          if (!validDate(entry.published)) throw new Error(`Item #${itemNumber} has an invalid publication date; use a real YYYY-MM-DD date.`);
+          if (entry.severityOverride !== undefined && !allowedSeverities.has(entry.severityOverride)) throw new Error(`Item #${itemNumber} has an invalid severity override.`);
           for (const field of textFields) {
             if (entry[field] !== undefined && (typeof entry[field] !== "string" || entry[field].length > 10000)) {
-              throw new Error(`Item #${idx + 1} field '${field}' must be text no longer than 10,000 characters.`);
+              throw new Error(`Item #${itemNumber} field '${field}' must be text no longer than 10,000 characters.`);
             }
           }
           if (entry.timeline !== undefined && (!Array.isArray(entry.timeline) || entry.timeline.length > 100 || entry.timeline.some((event) => typeof event !== "string" || event.length > 1000))) {
-            throw new Error(`Item #${idx + 1} timeline must be an array of up to 100 text events.`);
+            throw new Error(`Item #${itemNumber} timeline must be an array of up to 100 text events.`);
           }
-          if (entry.links !== undefined && (!Array.isArray(entry.links) || entry.links.length > 50 || entry.links.some((link) => !link || typeof link.label !== "string" || link.label.length > 200 || !safeExternalUrl(link.url)))) {
-            throw new Error(`Item #${idx + 1} links must contain labels and HTTPS URLs only (maximum 50).`);
+          if (entry.links !== undefined && (!Array.isArray(entry.links) || entry.links.length > 50 || entry.links.some((link) => !link || typeof link !== "object" || Array.isArray(link) || Object.keys(link).some((key) => !["label", "url"].includes(key)) || typeof link.label !== "string" || !link.label.trim() || link.label.length > 200 || !safeExternalUrl(link.url)))) {
+            throw new Error(`Item #${itemNumber} links must contain labels and absolute HTTPS URLs only (maximum 50).`);
           }
+          if (entry.cveRecord !== undefined) {
+            const record = entry.cveRecord;
+            if (inferredType !== "CVE" || !record || typeof record !== "object" || Array.isArray(record)) throw new Error(`Item #${itemNumber} has invalid CVE record metadata.`);
+            for (const key of Object.keys(record)) if (!cveRecordFields.has(key)) throw new Error(`Item #${itemNumber} CVE metadata contains unsupported field '${key}'.`);
+            for (const field of cveRecordTextFields) if (record[field] !== undefined && (typeof record[field] !== "string" || record[field].length > 10000)) throw new Error(`Item #${itemNumber} CVE metadata field '${field}' must be text.`);
+            for (const field of ["v31", "v40", "selectedScore"]) if (record[field] !== undefined && record[field] !== null && (typeof record[field] !== "number" || !Number.isFinite(record[field]) || record[field] < 0 || record[field] > 10)) throw new Error(`Item #${itemNumber} CVE metadata field '${field}' must be a score from 0 to 10.`);
+            if (record.cwe !== undefined && (!Array.isArray(record.cwe) || record.cwe.length > 50 || record.cwe.some((cwe) => typeof cwe !== "string" || !/^CWE-\d{1,6}$/.test(cwe)))) throw new Error(`Item #${itemNumber} CVE metadata has invalid CWE values.`);
+            if (record.published !== undefined && !validDate(record.published)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid publication date.`);
+            if (record.updated !== undefined && !validDate(record.updated)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid update date.`);
+            if (record.selectedVersion !== undefined && record.selectedVersion !== null && !["3.1", "4.0"].includes(record.selectedVersion)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid selected CVSS version.`);
+            if (record.selectedSeverity !== undefined && record.selectedSeverity !== null && !["CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE"].includes(record.selectedSeverity)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid selected severity.`);
+          }
+          entry.id = normalizedId;
+          entry.type = inferredType;
         });
         vulnerabilities = parsed;
         err.classList.add("hidden");
@@ -3133,15 +4821,6 @@
       }, 2800);
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
     // Event Listeners
     document.addEventListener("DOMContentLoaded", () => {
       const searchInput = document.getElementById("searchInput");
@@ -3152,6 +4831,28 @@
         const trigger = event.target.closest("[data-advisory-id]");
         if (trigger && tableBody.contains(trigger)) {
           openAdvisoryModal(trigger.getAttribute("data-advisory-id"));
+        }
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const actionElement = event.target.closest("[data-action]");
+        if (!actionElement) return;
+        switch (actionElement.dataset.action) {
+          case "nav-toast": switchNavToast(actionElement.dataset.actionValue || ""); break;
+          case "open-eat": openEatModal(); break;
+          case "open-setup": openSetupModal(); break;
+          case "clear-score": clearScoreBucket(); break;
+          case "clear-search": clearSearch(); break;
+          case "reset-filters": resetAllFilters(); break;
+          case "close-advisory": closeAdvisoryModal(); break;
+          case "close-eat": closeEatModal(); break;
+          case "close-setup": closeSetupModal(); break;
+          case "apply-json": applyJsonDataset(); break;
+          case "copy-json": copyJsonDataset(); break;
+          case "download-json": downloadJsonDataset(); break;
+          case "reset-dataset": resetDefaultDataset(); break;
+          default: break;
         }
       });
 
