@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jSVjC4QbCRiJPYzFyZ/ApSIAQ5J2GrazQ7Y8ZvNQlkA='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Vt8Y5MP+C4LN/u94TxclP19PNPfdiZAOzKkhQgWZMts='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -3180,6 +3180,31 @@
         remediation: "Upgrade and apply session/handshake binding mitigations.",
         timeline: ["06.12.2026 — Published GHSA-cfr4-mrfp-44px"],
         links: [
+          { label: "GitHub Advisory", url: "https://github.com/advisories/GHSA-cfr4-mrfp-44px" }
+        ]
+      },
+
+      {
+        id: "CVE-2026-145829",
+        type: "CVE",
+        published: "2026-12-06",
+        title: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake.",
+        product: "Edgeless Systems Contrast",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "AVD (EarlyAttestationTschüss)",
+        affectedVersions: "Contrast <= 1.28.1",
+        patchedVersion: "See GitHub Advisory",
+        finders: "Muhammad Usama Sardar and Songbo Bu",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake. Attackers who extract an enclave's TLS private key via side-channel or TEE flaws can reuse evidence to impersonate the attested workload to relying parties. The CVE was rejected by the CNA on 9 December 2026; AVD-2026-145829 and GHSA-cfr4-mrfp-44px retain the record.",
+        remediation: "Upgrade and apply session/handshake binding mitigations; see the linked AVD and GitHub Advisory.",
+        timeline: [
+          "06.12.2026 — GHSA-cfr4-mrfp-44px and CVE-2026-145829 published",
+          "09.12.2026 — CVE-2026-145829 rejected in the CVE database; AVD-2026-145829 still carries it"
+        ],
+        links: [
+          { label: "Aliyun AVD", url: "https://avd.aliyun.com/vuln/AVD-2026-145829" },
           { label: "GitHub Advisory", url: "https://github.com/advisories/GHSA-cfr4-mrfp-44px" }
         ]
       },
