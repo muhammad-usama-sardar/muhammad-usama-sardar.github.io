@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HX23wqPFaGyjqOGof9tt1ARXwP3Uy57EhxE8Se0TB2k='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jSVjC4QbCRiJPYzFyZ/ApSIAQ5J2GrazQ7Y8ZvNQlkA='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -3447,7 +3447,7 @@
         id: "GHSA-322v-xwfj-63cm",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-322v-xwfj-63cm)",
+        title: "enclave-os-mini: JWT signatures were not verified in builds without the wasm feature",
         product: "Privasys enclave-os-mini",
         cvss: 9.8,
         severityOverride: "Critical",
@@ -3460,15 +3460,14 @@
         remediation: "Apply vendor advisory patch and migrate to post-handshake attestation.",
         timeline: ["19.09.2026 — Privasys published GHSA-322v-xwfj-63cm"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-322v-xwfj-63cm" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-322v-xwfj-63cm" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-322v-xwfj-63cm" }
         ]
       },
       {
         id: "GHSA-m9p9-3hxp-4j6j",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-m9p9-3hxp-4j6j)",
+        title: "enclave-os-mini: unvalidated FIDO2 user handle could overwrite reserved role keys and escalate to app admin",
         product: "Privasys enclave-os-mini",
         cvss: 9.1,
         severityOverride: "Critical",
@@ -3481,15 +3480,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-m9p9-3hxp-4j6j"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-m9p9-3hxp-4j6j" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-m9p9-3hxp-4j6j" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-m9p9-3hxp-4j6j" }
         ]
       },
       {
         id: "GHSA-ppc4-fg56-x397",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-ppc4-fg56-x397)",
+        title: "enclave-os-mini: the funded-sponsor control envelope was accepted without authentication",
         product: "Privasys enclave-os-mini",
         cvss: 6.5,
         severityOverride: "Medium",
@@ -3502,15 +3500,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-ppc4-fg56-x397"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-ppc4-fg56-x397" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-ppc4-fg56-x397" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-ppc4-fg56-x397" }
         ]
       },
       {
         id: "GHSA-6j47-3cm6-9cg6",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-6j47-3cm6-9cg6)",
+        title: "enclave-os-mini: vault wrap accepted a caller-supplied AES-GCM nonce, allowing nonce reuse",
         product: "Privasys enclave-os-mini",
         cvss: 8.2,
         severityOverride: "High",
@@ -3523,15 +3520,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-6j47-3cm6-9cg6"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6j47-3cm6-9cg6" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-6j47-3cm6-9cg6" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6j47-3cm6-9cg6" }
         ]
       },
       {
         id: "GHSA-4755-rh6c-694j",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-4755-rh6c-694j)",
+        title: "enclave-os-mini: the first FIDO2 user of a WASM app was granted the app admin role",
         product: "Privasys enclave-os-mini",
         cvss: 7.4,
         severityOverride: "High",
@@ -3544,15 +3540,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-4755-rh6c-694j"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-4755-rh6c-694j" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-4755-rh6c-694j" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-4755-rh6c-694j" }
         ]
       },
       {
         id: "GHSA-6f8q-88mv-c8vr",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-6f8q-88mv-c8vr)",
+        title: "enclave-os-mini: time-based security checks used host-supplied time",
         product: "Privasys enclave-os-mini",
         cvss: 6.3,
         severityOverride: "Medium",
@@ -3565,15 +3560,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-6f8q-88mv-c8vr"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6f8q-88mv-c8vr" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-6f8q-88mv-c8vr" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-6f8q-88mv-c8vr" }
         ]
       },
       {
         id: "GHSA-qqq3-6c47-684v",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-qqq3-6c47-684v)",
+        title: "enclave-os-mini: the configure gate admitted any caller for an app loaded without an app id or owners team",
         product: "Privasys enclave-os-mini",
         cvss: 7.5,
         severityOverride: "High",
@@ -3586,15 +3580,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-qqq3-6c47-684v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-qqq3-6c47-684v" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-qqq3-6c47-684v" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-qqq3-6c47-684v" }
         ]
       },
       {
         id: "GHSA-xxr6-w252-4ggx",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-xxr6-w252-4ggx)",
+        title: "enclave-os-mini: an unterminated HTTP header section could exhaust the enclave heap",
         product: "Privasys enclave-os-mini",
         cvss: 7.5,
         severityOverride: "High",
@@ -3607,15 +3600,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-xxr6-w252-4ggx"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-xxr6-w252-4ggx" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-xxr6-w252-4ggx" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-xxr6-w252-4ggx" }
         ]
       },
       {
         id: "GHSA-fmrx-fjqw-37gp",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-fmrx-fjqw-37gp)",
+        title: "enclave-os-mini: one app's outbound fetch could stall every app on the enclave",
         product: "Privasys enclave-os-mini",
         cvss: 7.7,
         severityOverride: "High",
@@ -3628,15 +3620,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-fmrx-fjqw-37gp"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fmrx-fjqw-37gp" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-fmrx-fjqw-37gp" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fmrx-fjqw-37gp" }
         ]
       },
       {
         id: "GHSA-f96w-jjf8-xpw3",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-f96w-jjf8-xpw3)",
+        title: "enclave-os-mini: wasmtime_mmap_remap wrote out of bounds and reported success without remapping",
         product: "Privasys enclave-os-mini",
         cvss: 5.3,
         severityOverride: "Medium",
@@ -3649,15 +3640,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-f96w-jjf8-xpw3"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-f96w-jjf8-xpw3" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-f96w-jjf8-xpw3" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-f96w-jjf8-xpw3" }
         ]
       },
       {
         id: "GHSA-fqrx-3wc2-4g49",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-fqrx-3wc2-4g49)",
+        title: "enclave-os-mini: sealed KV value AAD did not bind the key identity, letting a malicious host swap stored values",
         product: "Privasys enclave-os-mini",
         cvss: 4.4,
         severityOverride: "Medium",
@@ -3670,15 +3660,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-fqrx-3wc2-4g49"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fqrx-3wc2-4g49" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-fqrx-3wc2-4g49" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-fqrx-3wc2-4g49" }
         ]
       },
       {
         id: "GHSA-mrgr-34cc-fcg8",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-mrgr-34cc-fcg8)",
+        title: "enclave-os-mini: FIDO2 clone detection was bypassed by an authenticator reporting a zero sign count",
         product: "Privasys enclave-os-mini",
         cvss: 3.7,
         severityOverride: "Low",
@@ -3691,15 +3680,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-mrgr-34cc-fcg8"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-mrgr-34cc-fcg8" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-mrgr-34cc-fcg8" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-mrgr-34cc-fcg8" }
         ]
       },
       {
         id: "GHSA-wqf9-jfmm-f68v",
         type: "GHSA",
         published: "2026-09-19",
-        title: "Privasys enclave-os-mini: official GitHub advisory title not yet retrieved (GHSA-wqf9-jfmm-f68v)",
+        title: "enclave-os-mini: JWT exp claim was optional, giving accepted tokens no upper bound on lifetime",
         product: "Privasys enclave-os-mini",
         cvss: 4.2,
         severityOverride: "Medium",
@@ -3712,15 +3700,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.09.2026 — Privasys published GHSA-wqf9-jfmm-f68v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-wqf9-jfmm-f68v" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-wqf9-jfmm-f68v" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-mini/security/advisories/GHSA-wqf9-jfmm-f68v" }
         ]
       },
       {
         id: "GHSA-q46g-34w4-vhmp",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-q46g-34w4-vhmp)",
+        title: "tpm-enacttrust: malformed input causes DOS",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
         severityOverride: "High",
@@ -3733,15 +3720,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-q46g-34w4-vhmp"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-q46g-34w4-vhmp" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" }
         ]
       },
       {
         id: "GHSA-jj9v-7353-35cv",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-jj9v-7353-35cv)",
+        title: "RIOT scheme trust anchor can be bypassed",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
         severityOverride: "High",
@@ -3754,15 +3740,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-jj9v-7353-35cv"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-jj9v-7353-35cv" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" }
         ]
       },
       {
         id: "GHSA-9rfg-55gm-hwvw",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-9rfg-55gm-hwvw)",
+        title: "Unbounded evidence size might cause memory-exhaustion DoS",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
         severityOverride: "High",
@@ -3775,15 +3760,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-9rfg-55gm-hwvw"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-9rfg-55gm-hwvw" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" }
         ]
       },
       {
         id: "GHSA-ccfw-q8vr-cww3",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-ccfw-q8vr-cww3)",
+        title: "KV Store might log senstive values ",
         product: "Veraison Services (veraison/services)",
         cvss: 5.5,
         severityOverride: "Medium",
@@ -3796,15 +3780,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-ccfw-q8vr-cww3"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-ccfw-q8vr-cww3" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" }
         ]
       },
       {
         id: "GHSA-ffg7-hfjp-rj7v",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-ffg7-hfjp-rj7v)",
+        title: "Veraison might store invalid policies",
         product: "Veraison Services (veraison/services)",
         cvss: 6.5,
         severityOverride: "Medium",
@@ -3817,15 +3800,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-ffg7-hfjp-rj7v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ffg7-hfjp-rj7v" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-ffg7-hfjp-rj7v" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ffg7-hfjp-rj7v" }
         ]
       },
       {
         id: "GHSA-cxxj-pvvx-6xcv",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-cxxj-pvvx-6xcv)",
+        title: "Management API returned internal errors",
         product: "Veraison Services (veraison/services)",
         cvss: 4.3,
         severityOverride: "Medium",
@@ -3838,15 +3820,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-cxxj-pvvx-6xcv"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-cxxj-pvvx-6xcv" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" }
         ]
       },
       {
         id: "GHSA-pv6g-4385-q8c8",
         type: "GHSA",
         published: "2026-10-01",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-pv6g-4385-q8c8)",
+        title: "CoRIM certificate validation in provisioning API included system CA certificates",
         product: "Veraison Services (veraison/services)",
         cvss: 6.5,
         severityOverride: "Medium",
@@ -3859,15 +3840,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-pv6g-4385-q8c8"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-pv6g-4385-q8c8" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" }
         ]
       },
       {
         id: "GHSA-86rg-3pxr-6h8c",
         type: "GHSA",
         published: "2026-10-16",
-        title: "Veraison Services (veraison/services): official GitHub advisory title not yet retrieved (GHSA-86rg-3pxr-6h8c)",
+        title: "Parsec signed evidence nonce was not compared against session nonce",
         product: "Veraison Services (veraison/services)",
         cvss: 3.7,
         severityOverride: "Low",
@@ -3880,15 +3860,14 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["16.10.2026 — Veraison published GHSA-86rg-3pxr-6h8c"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-86rg-3pxr-6h8c" }
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-86rg-3pxr-6h8c" }
         ]
       },
       {
         id: "GHSA-x3w3-7mvg-hxw5",
         type: "GHSA",
         published: "2026-10-19",
-        title: "Weight Custody Manifest (agentrust-io/weight-custody-manifest): official GitHub advisory title not yet retrieved (GHSA-x3w3-7mvg-hxw5)",
+        title: "WCM key release was not sealed to the attested transport key by default (relay)",
         product: "Weight Custody Manifest (agentrust-io/weight-custody-manifest)",
         cvss: 5.9,
         severityOverride: "Medium",
@@ -3901,15 +3880,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.10.2026 — WCM published GHSA-x3w3-7mvg-hxw5"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-x3w3-7mvg-hxw5" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-x3w3-7mvg-hxw5" }
+          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-x3w3-7mvg-hxw5" }
         ]
       },
       {
         id: "GHSA-jr5r-w684-fg5m",
         type: "GHSA",
         published: "2026-10-19",
-        title: "Weight Custody Manifest (agentrust-io/weight-custody-manifest): official GitHub advisory title not yet retrieved (GHSA-jr5r-w684-fg5m)",
+        title: "WCM key release accepts attestation evidence from any machine (diversion)",
         product: "Weight Custody Manifest (agentrust-io/weight-custody-manifest)",
         cvss: 5.9,
         severityOverride: "Medium",
@@ -3922,15 +3900,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["19.10.2026 — WCM published GHSA-jr5r-w684-fg5m"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-jr5r-w684-fg5m" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-jr5r-w684-fg5m" }
+          { label: "GitHub Advisory", url: "https://github.com/agentrust-io/weight-custody-manifest/security/advisories/GHSA-jr5r-w684-fg5m" }
         ]
       },
       {
         id: "GHSA-2w6f-8xrm-f9xw",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-2w6f-8xrm-f9xw)",
+        title: "enclave-os-virtual: model load/unload was unauthenticated by default, and its token was shared across every container",
         product: "Privasys enclave-os-virtual",
         cvss: 8.3,
         severityOverride: "High",
@@ -3943,15 +3920,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-2w6f-8xrm-f9xw"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-2w6f-8xrm-f9xw" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-2w6f-8xrm-f9xw" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-2w6f-8xrm-f9xw" }
         ]
       },
       {
         id: "GHSA-4456-rr46-r7v6",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-4456-rr46-r7v6)",
+        title: "enclave-os-virtual: the fleet-wide enclave bearer was injected into every container's environment",
         product: "Privasys enclave-os-virtual",
         cvss: 8.2,
         severityOverride: "High",
@@ -3964,15 +3940,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-4456-rr46-r7v6"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4456-rr46-r7v6" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-4456-rr46-r7v6" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4456-rr46-r7v6" }
         ]
       },
       {
         id: "GHSA-4pqf-h3v4-fq3c",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-4pqf-h3v4-fq3c)",
+        title: "enclave-os-virtual: JWT and attribute-voucher expiry checks could be skipped, removing any bound on credential lifetime",
         product: "Privasys enclave-os-virtual",
         cvss: 2.3,
         severityOverride: "Low",
@@ -3985,15 +3960,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-4pqf-h3v4-fq3c"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4pqf-h3v4-fq3c" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-4pqf-h3v4-fq3c" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-4pqf-h3v4-fq3c" }
         ]
       },
       {
         id: "GHSA-58mm-x75f-qv9h",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-58mm-x75f-qv9h)",
+        title: "enclave-os-virtual: an unknown JWT key id made every token verification wait on an identity-provider fetch",
         product: "Privasys enclave-os-virtual",
         cvss: 6.9,
         severityOverride: "Medium",
@@ -4006,15 +3980,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-58mm-x75f-qv9h"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-58mm-x75f-qv9h" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-58mm-x75f-qv9h" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-58mm-x75f-qv9h" }
         ]
       },
       {
         id: "GHSA-83wg-c3jj-cf77",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-83wg-c3jj-cf77)",
+        title: "enclave-os-virtual: request paths used as metric labels let any client grow the manager's memory",
         product: "Privasys enclave-os-virtual",
         cvss: 9.2,
         severityOverride: "Critical",
@@ -4027,15 +4000,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-83wg-c3jj-cf77"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-83wg-c3jj-cf77" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-83wg-c3jj-cf77" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-83wg-c3jj-cf77" }
         ]
       },
       {
         id: "GHSA-gh56-wjpj-xppq",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-gh56-wjpj-xppq)",
+        title: "enclave-os-virtual: the configure gate admitted any caller for a container loaded without an app id or owners team",
         product: "Privasys enclave-os-virtual",
         cvss: 8.2,
         severityOverride: "High",
@@ -4048,15 +4020,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-gh56-wjpj-xppq"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-gh56-wjpj-xppq" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-gh56-wjpj-xppq" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-gh56-wjpj-xppq" }
         ]
       },
       {
         id: "GHSA-j83r-456j-5qj2",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-j83r-456j-5qj2)",
+        title: "enclave-os-virtual: unauthenticated session-relay bootstrap had no cap and a sweep on every insert",
         product: "Privasys enclave-os-virtual",
         cvss: 6.9,
         severityOverride: "Medium",
@@ -4069,15 +4040,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-j83r-456j-5qj2"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-j83r-456j-5qj2" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-j83r-456j-5qj2" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-j83r-456j-5qj2" }
         ]
       },
       {
         id: "GHSA-qp28-6j56-j83v",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-qp28-6j56-j83v)",
+        title: "enclave-os-virtual: a CBOR length of 2^63 or more in a sealed stream frame terminated the manager",
         product: "Privasys enclave-os-virtual",
         cvss: 9.2,
         severityOverride: "Critical",
@@ -4090,15 +4060,14 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-qp28-6j56-j83v"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-qp28-6j56-j83v" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qp28-6j56-j83v" }
         ]
       },
       {
         id: "GHSA-qrvp-grrm-qpqv",
         type: "GHSA",
         published: "2026-10-20",
-        title: "Privasys enclave-os-virtual: official GitHub advisory title not yet retrieved (GHSA-qrvp-grrm-qpqv)",
+        title: "enclave-os-virtual: container image labels could grant the image arbitrary host devices and a writable host bind mount",
         product: "Privasys enclave-os-virtual",
         cvss: 9.4,
         severityOverride: "Critical",
@@ -4111,8 +4080,7 @@
         remediation: "Apply vendor advisory patch.",
         timeline: ["20.10.2026 — Privasys published GHSA-qrvp-grrm-qpqv"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv" },
-          { label: "GitHub Advisory API (JSON)", url: "https://api.github.com/advisories/GHSA-qrvp-grrm-qpqv" }
+          { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv" }
         ]
       }
     ];
