@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WOUtaaRkdO2J7HKZHEvJ8W1IbOT4BKvwMUSxbBD5Rb4='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7Uy9xS3EXoryhSOadjFqe2kjaHAwIaO8MYYgaR8XGdQ='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -1878,6 +1878,15 @@
             Showing 0 vulnerabilities
           </div>
         </div>
+
+        <div class="flex flex-wrap items-center gap-2" id="rootCausePills">
+          <span class="text-xs font-medium text-slate-500 mr-1">Root cause:</span>
+          <button data-rootcause="ALL" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white">All <span class="ml-1 opacity-80" id="rc-count-ALL">0</span></button>
+          <button data-rootcause="Relay" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Relay <span class="ml-1 opacity-75" id="rc-count-Relay">0</span></button>
+          <button data-rootcause="Diversion" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Diversion <span class="ml-1 opacity-75" id="rc-count-Diversion">0</span></button>
+          <button data-rootcause="Misbinding" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Misbinding <span class="ml-1 opacity-75" id="rc-count-Misbinding">0</span></button>
+          <button data-rootcause="Other" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">Other <span class="ml-1 opacity-75" id="rc-count-Other">0</span></button>
+        </div>
       </div>
     </section>
 
@@ -2247,7 +2256,8 @@
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-33697" },
           { label: "ResearchGate", url: "https://www.researchgate.net/publication/408219182_Intra-handshakefail_CVE-2026-33697_High-severity_CVE_in_Attested_TLS" },
-          { label: "Artifact Repo", url: "https://github.com/muhammad-usama-sardar/intra-handshake.fail" }
+          { label: "Artifact Repo", url: "https://github.com/muhammad-usama-sardar/intra-handshake.fail" },
+          { label: "ProVerif model", url: "https://github.com/muhammad-usama-sardar/intra-handshake.fail" }
         ]
       },
       {
@@ -4569,6 +4579,7 @@
       search: "",
       type: "ALL",
       severity: "ALL",
+      rootCause: "ALL",
       scoreBucket: null,
       sortBy: "date-desc"
     };
@@ -4583,6 +4594,19 @@
       if (id.startsWith("GHSA-")) return "GHSA";
       if (id.startsWith("EUVD-")) return "EUVD";
       return "CVE";
+    }
+
+    /**
+     * Failure-mode bucket for the table filter. Derived from the advisory
+     * title/description wording; anything not wording a failure mode stays
+     * "Other" rather than being guessed into one of the three.
+     */
+    function getRootCause(item) {
+      const text = `${item.title || ""} ${item.description || ""}`.toLowerCase();
+      if (text.includes("misbinding") || text.includes("mis-binding")) return "Misbinding";
+      if (text.includes("diversion")) return "Diversion";
+      if (text.includes("relay")) return "Relay";
+      return "Other";
     }
 
     /**
@@ -4666,6 +4690,10 @@
         }
 
         if (state.severity !== "ALL" && sev !== state.severity) {
+          return false;
+        }
+
+        if (state.rootCause !== "ALL" && getRootCause(item) !== state.rootCause) {
           return false;
         }
 
@@ -4804,12 +4832,15 @@
     function renderFilterPills() {
       const typeCounts = { ALL: vulnerabilities.length, CVE: 0, GHSA: 0, EUVD: 0 };
       const sevCounts = { ALL: vulnerabilities.length, Critical: 0, High: 0, Medium: 0, Low: 0 };
+      const rootCounts = { ALL: vulnerabilities.length, Relay: 0, Diversion: 0, Misbinding: 0, Other: 0 };
 
       vulnerabilities.forEach((v) => {
         const t = getAdvisoryType(v);
         if (typeCounts[t] !== undefined) typeCounts[t]++;
         const sev = getSeverityLabel(v);
         if (sevCounts[sev] !== undefined) sevCounts[sev]++;
+        const rc = getRootCause(v);
+        if (rootCounts[rc] !== undefined) rootCounts[rc]++;
       });
 
       Object.keys(typeCounts).forEach((key) => {
@@ -4841,6 +4872,22 @@
         } else {
           btn.className =
             "severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+
+      Object.keys(rootCounts).forEach((key) => {
+        const el = document.getElementById(`rc-count-${key}`);
+        if (el) el.textContent = `(${rootCounts[key]})`;
+      });
+
+      document.querySelectorAll(".rootcause-pill").forEach((btn) => {
+        const rc = btn.getAttribute("data-rootcause");
+        if (rc === state.rootCause) {
+          btn.className =
+            "rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white shadow-2xs";
+        } else {
+          btn.className =
+            "rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
         }
       });
     }
@@ -4958,6 +5005,7 @@
         search: "",
         type: "ALL",
         severity: "ALL",
+        rootCause: "ALL",
         scoreBucket: null,
         sortBy: "date-desc"
       };
@@ -5311,6 +5359,13 @@
       document.querySelectorAll(".severity-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.severity = btn.getAttribute("data-severity");
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".rootcause-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.rootCause = btn.getAttribute("data-rootcause");
           renderAll();
         });
       });
