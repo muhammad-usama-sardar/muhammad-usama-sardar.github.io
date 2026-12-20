@@ -1637,6 +1637,7 @@
 
         <!-- Primary Navigation -->
         <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
+          <!--
           <a href="#overview" data-action="nav-toast" data-action-value="Home" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
             Home
           </a>
@@ -1646,6 +1647,7 @@
           <a href="#publications" data-action="nav-toast" data-action-value="Publications" class="text-slate-600 hover:text-slate-900 py-5 border-b-2 border-transparent transition-colors">
             Publications
           </a>
+          -->
           <a href="#vulnerabilities" class="text-slate-900 font-semibold py-5 border-b-2 border-brand-red">
             Vulnerabilities
           </a>
@@ -1659,6 +1661,7 @@
           >
             <span>EAT &amp; Draft Notes</span>
           </button>
+          <!--
           <button
             data-action="open-setup"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 hover:border-slate-400 transition-colors cursor-pointer"
@@ -1668,6 +1671,7 @@
             </svg>
             <span>GitHub Pages Setup / JSON</span>
           </button>
+          -->
         </div>
       </div>
     </div>
@@ -1684,7 +1688,12 @@
             Vulnerabilities in Early Attestation Ecosystem (Preview)
           </h1>
           <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-            Security advisories, CVEs, GitHub Security Advisories (GHSAs), and EU Vulnerability Database (EUVD) entries documented in <span class="font-mono text-xs sm:text-sm text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">draft-intra-handshake-fail</span> across early (intra-handshake) attestation and confidential computing research. Any corrections and feature requests are welcome at
+            Security advisories, CVEs, GitHub Security Advisories (GHSAs), and EU Vulnerability Database (EUVD) entries documented in             
+            <a href="https://www.ietf.org/archive/id/draft-intra-handshake-fail-71.html"
+            target="_blank"
+            class="text-blue-800 font-semibold border-b-2 border-brand-red">
+            draft-intra-handshake-fail
+            </a> across early (intra-handshake) attestation and confidential computing research. Any corrections and feature requests are welcome at
             <a href="https://github.com/muhammad-usama-sardar/muhammad-usama-sardar.github.io"
             target="_blank"
             class="text-blue-800 font-semibold border-b-2 border-brand-red">
@@ -1693,13 +1702,41 @@
           </p>
           <div class="mb-8"></div>
           <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-            For each of the discovered vulnerability, we proposed mitigations or patches to the affected vendors. Most vendors applied those patches. We do not assert patch status in production in this page. The page only asserts the vulnerabilities in the protocol specifications or implementation. Future versions may add patch information.
+            For each of our discovered vulnerabilities, we responsibly disclosed those and proposed mitigations or patches to the affected vendors. Most vendors applied those patches. We do not assert patch status in production in this page. The page only asserts the vulnerabilities in the protocol specifications or implementation. Future versions may add patch information.
             </a>
           </p>
           <div class="mb-8"></div>
           <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
-            This is only offered as a convenient aid for developers to easily find the published vulnernabilities on early attestation ecosystem in one place and apply mitigations in their own products. Please check the relevant papers for technical details.
+            This is only offered as a convenient aid for developers to easily find the published vulnerabilities on early attestation ecosystem in one place and apply mitigations in their own products. Please check the relevant papers for technical details.
             </a>
+          </p>
+          <div class="mb-8"></div>
+          <p class="text-slate-600 text-sm sm:text-base max-w-3xl leading-relaxed">
+            Formal analysis in ProVerif across
+            <a href="https://www.researchgate.net/publication/408219182_Intra-handshakefail_CVE-2026-33697_High-severity_CVE_in_Attested_TLS"
+            target="_blank"
+            class="text-blue-800 font-semibold border-b-2 border-brand-red">
+            Intra-handshake.fail
+            </a>
+            ,
+            <a href="https://dl.acm.org/doi/10.1145/3779208.3785387"
+            target="_blank"
+            class="text-blue-800 font-semibold border-b-2 border-brand-red">
+            ID-Crisis
+            </a>
+            ,
+            <a href="https://www.researchgate.net/publication/414529199_EarlyAttestationBleed_Three_Critical-severity_Vulnerabilities_of_CVSS_90_in_Confidential_Computing"
+            target="_blank"
+            class="text-blue-800 font-semibold border-b-2 border-brand-red">
+            EarlyAttestationBleed
+            </a>
+            , and
+            <a href="https://www.researchgate.net/publication/417343302_EarlyAttestationTschuss_EAT"
+            target="_blank"
+            class="text-blue-800 font-semibold border-b-2 border-brand-red">
+            EarlyAttestationTschüss (EAT)
+            </a>
+            shows that early (intra-handshake) attestation adds complexity while failing to achieve application-traffic binding (G3) without additional assumptions, enabling relay, diversion, and misbinding attacks. Separation via post-handshake attestation (such as <span class="font-mono">draft-fossati-seat-expat</span>) is recommended.
           </p>
         </div>
       </div>
