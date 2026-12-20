@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u0cECexvfk8izIx+0u39fa+tl/uZBdId4vHX/mEA2gs='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xxd/t0n0avT7vpP412O90yMjkcWpXJxuoyAKwrdznl8='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -2553,6 +2553,28 @@
           { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-rxcv-p3px-m3c3" }
         ]
       },
+
+      {
+        id: "CVE-2026-109359",
+        type: "CVE",
+        published: "2026-10-12",
+        title: "Existing Mesh CA key can cross manifest boundaries during Contrast peer recovery",
+        product: "Edgeless Systems Contrast",
+        cvss: 7.7,
+        severityOverride: "High",
+        vector: "GHSA-Edgeless-Systems3 (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast peer recovery",
+        patchedVersion: "Vendor advisory patch",
+        finders: "Sebastian Jylanki",
+        research: "draft-intra-handshake-fail",
+        description: "Mesh CA key handling during Contrast peer recovery could cross manifest boundaries.",
+        remediation: "Apply vendor patch and rotate affected keys if exposed.",
+        timeline: ["24.09.2026 — Edgeless Systems published GHSA-rxcv-p3px-m3c3"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-109359" },
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-rxcv-p3px-m3c3" }
+        ]
+      },
       {
         id: "GHSA-376m-h37w-4rvq",
         type: "GHSA",
@@ -2570,6 +2592,28 @@
         remediation: "Restrict containerd configuration permissions and apply the vendor fix.",
         timeline: ["24.09.2026 — Edgeless Systems published GHSA-376m-h37w-4rvq"],
         links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-376m-h37w-4rvq" }
+        ]
+      },
+
+      {
+        id: "CVE-2026-109358",
+        type: "CVE",
+        published: "2026-10-12",
+        title: "Node installer leaves the host containerd configuration world-writable (0666), allowing local privilege escalation",
+        product: "Edgeless Systems Contrast",
+        cvss: 7.8,
+        severityOverride: "High",
+        vector: "GHSA-Edgeless-Systems4 (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast node installer",
+        patchedVersion: "Vendor advisory patch",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "World-writable (0666) host containerd configuration permissions left by node installer allow local privilege escalation.",
+        remediation: "Restrict containerd configuration permissions and apply the vendor fix.",
+        timeline: ["24.09.2026 — Edgeless Systems published GHSA-376m-h37w-4rvq"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-109358" },
           { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-376m-h37w-4rvq" }
         ]
       },
@@ -3747,6 +3791,28 @@
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" }
         ]
       },
+
+      {
+        id: "CVE-2026-151949",
+        type: "CVE",
+        published: "2026-12-15",
+        title: "tpm-enacttrust: malformed input causes DOS",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-q46g-34w4-vhmp"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-151949" },
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" }
+        ]
+      },
       {
         id: "GHSA-jj9v-7353-35cv",
         type: "GHSA",
@@ -3764,6 +3830,28 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-jj9v-7353-35cv"],
         links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" }
+        ]
+      },
+
+      {
+        id: "CVE-2026-152000",
+        type: "CVE",
+        published: "2026-12-15",
+        title: "RIOT scheme trust anchor can be bypassed",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-jj9v-7353-35cv"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152000" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" }
         ]
       },
@@ -3787,6 +3875,28 @@
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" }
         ]
       },
+
+      {
+        id: "CVE-2026-152001",
+        type: "CVE",
+        published: "2026-12-15",
+        title: "Unbounded evidence size might cause memory-exhaustion DoS",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "CVSS 7.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "High-severity GitHub Security Advisory (CVSS 7.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-9rfg-55gm-hwvw"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152001" },
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" }
+        ]
+      },
       {
         id: "GHSA-ccfw-q8vr-cww3",
         type: "GHSA",
@@ -3804,6 +3914,28 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-ccfw-q8vr-cww3"],
         links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" }
+        ]
+      },
+
+      {
+        id: "CVE-2026-152002",
+        type: "CVE",
+        published: "2026-12-15",
+        title: "KV Store might log senstive values ",
+        product: "Veraison Services (veraison/services)",
+        cvss: 5.5,
+        severityOverride: "Medium",
+        vector: "CVSS 5.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 5.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-ccfw-q8vr-cww3"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152002" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" }
         ]
       },
@@ -3847,6 +3979,28 @@
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" }
         ]
       },
+
+      {
+        id: "CVE-2026-152003",
+        type: "CVE",
+        published: "2026-12-15",
+        title: "Management API returned internal errors",
+        product: "Veraison Services (veraison/services)",
+        cvss: 4.3,
+        severityOverride: "Medium",
+        vector: "CVSS 4.3 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 4.3) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-cxxj-pvvx-6xcv"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152003" },
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" }
+        ]
+      },
       {
         id: "GHSA-pv6g-4385-q8c8",
         type: "GHSA",
@@ -3864,6 +4018,28 @@
         remediation: "Apply Veraison Services fix.",
         timeline: ["10.2026 — Published GHSA-pv6g-4385-q8c8"],
         links: [
+          { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" }
+        ]
+      },
+
+      {
+        id: "CVE-2026-152004",
+        type: "CVE",
+        published: "2026-12-15",
+        title: "CoRIM certificate validation in provisioning API included system CA certificates",
+        product: "Veraison Services (veraison/services)",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "CVSS 6.5 (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Medium-severity GitHub Security Advisory (CVSS 6.5) in Veraison Services.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["10.2026 — Published GHSA-pv6g-4385-q8c8"],
+        links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152004" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" }
         ]
       },
