@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WP5dXHe8frvQVFSe64ck2+qcLY8kbOqpgwOxPsD2wNY='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WOUtaaRkdO2J7HKZHEvJ8W1IbOT4BKvwMUSxbBD5Rb4='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -3316,6 +3316,27 @@
         ]
       },
       {
+        id: "EUVD-2026-139559",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: JWT signatures were not verified in builds without the wasm feature",
+        product: "Privasys enclave-os-mini",
+        cvss: 9.8,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.25.0; enclave-vaults < 0.33.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137018.",
+        remediation: "Review advisory details and migrate to post-handshake attestation.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139559"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139559" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137018" }
+        ]
+      },
+      {
         id: "CVE-2026-137019",
         type: "CVE",
         published: "2026-11-30",
@@ -3332,6 +3353,27 @@
         remediation: "Review advisory details and migrate to post-handshake attestation.",
         timeline: ["30.11.2026 — CVE-2026-137019 published"],
         links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137019" }
+        ]
+      },
+      {
+        id: "EUVD-2026-139561",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: unvalidated FIDO2 user handle could overwrite reserved role keys and escalate to app admin",
+        product: "Privasys enclave-os-mini-wasm",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.53.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137019.",
+        remediation: "Review advisory details and migrate to post-handshake attestation.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139561"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139561" },
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137019" }
         ]
       },
@@ -3376,6 +3418,27 @@
         ]
       },
       {
+        id: "EUVD-2026-139563",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: vault wrap accepted a caller-supplied AES-GCM nonce, allowing nonce reuse",
+        product: "Privasys enclave-vaults",
+        cvss: 8.2,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-vaults < 0.33.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137021.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139563"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139563" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137021" }
+        ]
+      },
+      {
         id: "CVE-2026-137022",
         type: "CVE",
         published: "2026-11-30",
@@ -3392,6 +3455,27 @@
         remediation: "Review advisory details and apply recommended mitigations.",
         timeline: ["30.11.2026 — CVE-2026-137022 published"],
         links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137022" }
+        ]
+      },
+      {
+        id: "EUVD-2026-139564",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: the first FIDO2 user of a WASM app was granted the app admin role",
+        product: "Privasys enclave-os-mini-wasm",
+        cvss: 7.4,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.55.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137022.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139564"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139564" },
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137022" }
         ]
       },
@@ -3416,6 +3500,27 @@
         ]
       },
       {
+        id: "EUVD-2026-139566",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: time-based security checks used host-supplied time",
+        product: "Privasys enclave-os-mini",
+        cvss: 6.3,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.26.0; enclave-cluster < 0.8.0; enclave-os-mini-wasm < 0.56.2; enclave-vaults < 0.34.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137023.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139566"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139566" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137023" }
+        ]
+      },
+      {
         id: "CVE-2026-137024",
         type: "CVE",
         published: "2026-11-30",
@@ -3436,6 +3541,27 @@
         ]
       },
       {
+        id: "EUVD-2026-139567",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: the configure gate admitted any caller for an app loaded without an app id or owners team",
+        product: "Privasys enclave-os-mini-wasm",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.54.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137024.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139567"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139567" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137024" }
+        ]
+      },
+      {
         id: "CVE-2026-137025",
         type: "CVE",
         published: "2026-11-30",
@@ -3452,6 +3578,27 @@
         remediation: "Review advisory details and apply recommended mitigations.",
         timeline: ["30.11.2026 — CVE-2026-137025 published"],
         links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137025" }
+        ]
+      },
+      {
+        id: "EUVD-2026-139611",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: an unterminated HTTP header section could exhaust the enclave heap",
+        product: "Privasys enclave-os-mini",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.26.0; enclave-os-mini-wasm < 0.55.0; enclave-cluster < 0.8.0; enclave-vaults < 0.34.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137025.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139611"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139611" },
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137025" }
         ]
       },
@@ -3516,6 +3663,27 @@
         ]
       },
       {
+        id: "EUVD-2026-139616",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: sealed KV value AAD did not bind the key identity, letting a malicious host swap stored values",
+        product: "Privasys enclave-os-mini-wasm",
+        cvss: 4.4,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.57.2; enclave-cluster < 0.8.0; enclave-vaults < 0.33.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137028.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139616"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139616" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137028" }
+        ]
+      },
+      {
         id: "CVE-2026-137029",
         type: "CVE",
         published: "2026-11-30",
@@ -3536,6 +3704,27 @@
         ]
       },
       {
+        id: "EUVD-2026-139617",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: FIDO2 clone detection was bypassed by an authenticator reporting a zero sign count",
+        product: "Privasys enclave-os-mini-wasm",
+        cvss: 3.7,
+        severityOverride: "Low",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.53.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137029.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139617"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139617" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137029" }
+        ]
+      },
+      {
         id: "CVE-2026-137030",
         type: "CVE",
         published: "2026-11-30",
@@ -3552,6 +3741,27 @@
         remediation: "Review advisory details and apply recommended mitigations.",
         timeline: ["30.11.2026 — CVE-2026-137030 published"],
         links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137030" }
+        ]
+      },
+      {
+        id: "EUVD-2026-139620",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: JWT exp claim was optional, giving accepted tokens no upper bound on lifetime",
+        product: "Privasys enclave-os-mini",
+        cvss: 4.2,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.25.0; enclave-os-mini-wasm < 0.53.0; enclave-vaults < 0.33.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-137030.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139620"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139620" },
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137030" }
         ]
       },
