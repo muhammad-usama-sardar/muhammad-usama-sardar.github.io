@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WOUtaaRkdO2J7HKZHEvJ8W1IbOT4BKvwMUSxbBD5Rb4='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kQ3+NNExXPy6VW0HyhkzFie4XbJwW3zpcD7MCrrXmzM='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -1878,6 +1878,25 @@
             Showing 0 vulnerabilities
           </div>
         </div>
+
+        <div class="flex flex-wrap items-center gap-2" id="rootCausePills">
+          <span class="text-xs font-medium text-slate-500 mr-1">Root cause:</span>
+          <button type="button" data-rootcause="ALL" aria-pressed="true" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white">
+            All <span class="ml-1 opacity-80" id="rc-count-ALL">0</span>
+          </button>
+          <button type="button" data-rootcause="Relay" aria-pressed="false" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Relay <span class="ml-1 opacity-75" id="rc-count-Relay">0</span>
+          </button>
+          <button type="button" data-rootcause="Diversion" aria-pressed="false" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Diversion <span class="ml-1 opacity-75" id="rc-count-Diversion">0</span>
+          </button>
+          <button type="button" data-rootcause="Misbinding" aria-pressed="false" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Misbinding <span class="ml-1 opacity-75" id="rc-count-Misbinding">0</span>
+          </button>
+          <button type="button" data-rootcause="Other" aria-pressed="false" class="rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Other <span class="ml-1 opacity-75" id="rc-count-Other">0</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1907,7 +1926,7 @@
         </svg>
         <h3 class="text-sm font-semibold text-slate-900">No matching vulnerabilities found</h3>
         <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-          Try clearing your search terms, severity filter, or CVSS score selection.
+          Try clearing your search terms, or your type, severity, root-cause, or CVSS score filters.
         </p>
         <button data-action="reset-filters" class="mt-4 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
           Reset all filters
@@ -2247,7 +2266,8 @@
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-33697" },
           { label: "ResearchGate", url: "https://www.researchgate.net/publication/408219182_Intra-handshakefail_CVE-2026-33697_High-severity_CVE_in_Attested_TLS" },
-          { label: "Artifact Repo", url: "https://github.com/muhammad-usama-sardar/intra-handshake.fail" }
+          { label: "Artifact Repo", url: "https://github.com/muhammad-usama-sardar/intra-handshake.fail" },
+          { label: "ProVerif model", url: "https://github.com/muhammad-usama-sardar/intra-handshake.fail/blob/main/aggregate/tls13-multiagent.pv" }
         ]
       },
       {
@@ -4569,6 +4589,7 @@
       search: "",
       type: "ALL",
       severity: "ALL",
+      rootCause: "ALL",
       scoreBucket: null,
       sortBy: "date-desc"
     };
@@ -4583,6 +4604,51 @@
       if (id.startsWith("GHSA-")) return "GHSA";
       if (id.startsWith("EUVD-")) return "EUVD";
       return "CVE";
+    }
+
+    /**
+     * Failure-mode buckets are assigned explicitly. A keyword search over the
+     * copy is unreliable here: some descriptions mention several attacks, and
+     * unrelated "session relay" code also uses the word "relay".
+     *
+     * - Relay: advisory names relay attacks (including RA-TLS challenge quotes
+     *   relayed onto another connection).
+     * - Diversion: evidence from any unrevoked TEE platform/machine is accepted.
+     * - Misbinding: the source calls it session-misbinding, or the paper's
+     *   ContrastMisbinding finding (evidence bound to the key, not the handshake).
+     * - Rows with no explicit label (TOCTOU, freshness, DoS, etc.) stay Other.
+     */
+    const ROOT_CAUSE_GROUPS = Object.freeze({
+      Relay: [
+        "CVE-2026-33697", "EUVD-2026-16488", "GHSA-vfgg-mvxx-mgg7",
+        "GHSA-hjgc-jc5v-fw7h", "GHSA-jw33-f4wc-8736", "CVE-2026-100835", "EUVD-2026-87851",
+        "GHSA-j6qv-435v-r492", "CVE-2026-108266", "EUVD-2026-95997",
+        "GHSA-7jfw-53rm-phh2", "CVE-2026-108267", "EUVD-2026-96017",
+        "GHSA-p5fp-g94g-g9m9", "CVE-2026-108268", "EUVD-2026-96018",
+        "GHSA-49qm-4pj3-w2c6", "CVE-2026-108265", "EUVD-2026-95996",
+        "GHSA-5qrc-v874-mxvx", "CVE-2026-108269", "EUVD-2026-96019",
+        "CVE-2026-112377", "EUVD-2026-104535", "GHSA-x3w3-7mvg-hxw5"
+      ],
+      Diversion: [
+        "GHSA-v5m8-5wxc-vjgp", "CVE-2026-119344",
+        "GHSA-pj2x-5wqv-fh57", "CVE-2026-108362", "EUVD-2026-97781",
+        "GHSA-jr5r-w684-fg5m"
+      ],
+      Misbinding: [
+        "GHSA-4px3-wj2x-xx47", "CVE-2026-92701", "EUVD-2026-83194",
+        "GHSA-cfr4-mrfp-44px", "AVD-2026-145829"
+      ]
+    });
+    const ROOT_CAUSE_BY_ID = new Map(
+      Object.entries(ROOT_CAUSE_GROUPS).flatMap(([rootCause, ids]) =>
+        ids.map((id) => [id, rootCause])
+      )
+    );
+
+    function getRootCause(item) {
+      const explicit = item && item.rootCause;
+      if (["Relay", "Diversion", "Misbinding", "Other"].includes(explicit)) return explicit;
+      return ROOT_CAUSE_BY_ID.get(getAdvisoryId(item)) || "Other";
     }
 
     /**
@@ -4666,6 +4732,10 @@
         }
 
         if (state.severity !== "ALL" && sev !== state.severity) {
+          return false;
+        }
+
+        if (state.rootCause !== "ALL" && getRootCause(item) !== state.rootCause) {
           return false;
         }
 
@@ -4804,12 +4874,15 @@
     function renderFilterPills() {
       const typeCounts = { ALL: vulnerabilities.length, CVE: 0, GHSA: 0, EUVD: 0 };
       const sevCounts = { ALL: vulnerabilities.length, Critical: 0, High: 0, Medium: 0, Low: 0 };
+      const rootCounts = { ALL: vulnerabilities.length, Relay: 0, Diversion: 0, Misbinding: 0, Other: 0 };
 
       vulnerabilities.forEach((v) => {
         const t = getAdvisoryType(v);
         if (typeCounts[t] !== undefined) typeCounts[t]++;
         const sev = getSeverityLabel(v);
         if (sevCounts[sev] !== undefined) sevCounts[sev]++;
+        const rc = getRootCause(v);
+        if (rootCounts[rc] !== undefined) rootCounts[rc]++;
       });
 
       Object.keys(typeCounts).forEach((key) => {
@@ -4841,6 +4914,24 @@
         } else {
           btn.className =
             "severity-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+
+      Object.keys(rootCounts).forEach((key) => {
+        const el = document.getElementById(`rc-count-${key}`);
+        if (el) el.textContent = `(${rootCounts[key]})`;
+      });
+
+      document.querySelectorAll(".rootcause-pill").forEach((btn) => {
+        const rc = btn.getAttribute("data-rootcause");
+        const active = rc === state.rootCause;
+        btn.setAttribute("aria-pressed", String(active));
+        if (active) {
+          btn.className =
+            "rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white shadow-2xs";
+        } else {
+          btn.className =
+            "rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
         }
       });
     }
@@ -4958,6 +5049,7 @@
         search: "",
         type: "ALL",
         severity: "ALL",
+        rootCause: "ALL",
         scoreBucket: null,
         sortBy: "date-desc"
       };
@@ -5311,6 +5403,13 @@
       document.querySelectorAll(".severity-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.severity = btn.getAttribute("data-severity");
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".rootcause-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.rootCause = btn.getAttribute("data-rootcause");
           renderAll();
         });
       });
