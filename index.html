@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0HD72IylIicO77KAKkC8WFZ9B/qnxf7vDVpI4D9OKWE='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CNKKeseRRXDkvajs33dQwArK0UCTDXhfnuyMG6e6Kok='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -4649,6 +4649,12 @@
         ids.map((id) => [id, rootCause])
       )
     );
+    const ROOT_CAUSE_HINTS = Object.freeze({
+      Relay: "No binding to the connection / weak binder — attestation evidence can be relayed.",
+      Diversion: "No binding to hardware / machine identity — another unrevoked platform's evidence is accepted.",
+      Misbinding: "Evidence is not bound to the intended session or handshake.",
+      Other: "No explicit relay, diversion, or misbinding label in the cited source."
+    });
 
     function getRootCause(item) {
       const explicit = item && item.rootCause;
@@ -4931,6 +4937,7 @@
         const rc = btn.getAttribute("data-rootcause");
         const active = rc === state.rootCause;
         btn.setAttribute("aria-pressed", String(active));
+        btn.title = ROOT_CAUSE_HINTS[rc] || "";
         if (active) {
           btn.className =
             "rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white shadow-2xs";
@@ -5000,6 +5007,15 @@
           research.className = "text-[11px] text-slate-500 mt-0.5";
           research.textContent = item.research;
           titleCell.appendChild(research);
+        }
+        const rootCause = getRootCause(item);
+        if (rootCause !== "Other") {
+          const rootCauseBadge = document.createElement("span");
+          rootCauseBadge.className = "mt-1 inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 text-slate-600 border border-slate-200";
+          rootCauseBadge.dataset.rootCauseBadge = rootCause;
+          rootCauseBadge.textContent = `Root cause: ${rootCause}`;
+          rootCauseBadge.title = ROOT_CAUSE_HINTS[rootCause] || "";
+          titleCell.appendChild(rootCauseBadge);
         }
         row.appendChild(titleCell);
         row.appendChild(makeCell("py-4 px-3 text-slate-700 text-xs sm:text-sm", item.product));
