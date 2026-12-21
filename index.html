@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKDTM39L1PykOfNz2nt80FyXKfLRflMBuwXmYBxtHp8='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B0VICaBwThltU63jjkSjF7sp4yqOt7ND2Hv8TNMiCf8='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -1886,6 +1886,24 @@
             Other <span class="ml-1 opacity-75" id="rc-count-Other">…</span>
           </button>
         </div>
+        <div class="flex flex-wrap items-center gap-2" id="paperPills">
+          <span class="text-xs font-medium text-slate-500 mr-1">Paper:</span>
+          <button type="button" data-paper="ALL" aria-pressed="true" class="paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white">
+            All <span class="ml-1 opacity-80" id="paper-count-ALL">…</span>
+          </button>
+          <button type="button" data-paper="EarlyAttestationBleed" aria-pressed="false" class="paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            EarlyAttestationBleed <span class="ml-1 opacity-75" id="paper-count-EarlyAttestationBleed">…</span>
+          </button>
+          <button type="button" data-paper="EarlyAttestationTschüss" aria-pressed="false" class="paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            EarlyAttestationTschüss <span class="ml-1 opacity-75" id="paper-count-EarlyAttestationTschüss">…</span>
+          </button>
+          <button type="button" data-paper="Intra-handshake.fail" aria-pressed="false" class="paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Intra-handshake.fail <span class="ml-1 opacity-75" id="paper-count-Intra-handshake.fail">…</span>
+          </button>
+          <button type="button" data-paper="Other" aria-pressed="false" class="paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Other <span class="ml-1 opacity-75" id="paper-count-Other">…</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1915,7 +1933,7 @@
         </svg>
         <h3 class="text-sm font-semibold text-slate-900">No matching vulnerabilities found</h3>
         <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-          Try clearing your search terms, or your type, severity, root-cause, or CVSS score filters.
+          Try clearing your search terms, or your type, severity, root-cause, paper, or CVSS score filters.
         </p>
         <button data-action="reset-filters" class="mt-4 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
           Reset all filters
@@ -2386,7 +2404,7 @@
         affectedVersions: "Contrast < 1.16.0",
         patchedVersion: "1.16.0+",
         finders: "Muhammad Usama Sardar",
-        research: "Intra-handshake.fail & draft-intra-handshake-fail",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
         description: "Remote attestation relay vulnerability in Edgeless Systems Contrast prior to 1.16.0.",
         remediation: "Upgrade Contrast to 1.16.0 or later and verify session binding.",
         timeline: ["29.07.2026 — Edgeless Systems published GHSA-hjgc-jc5v-fw7h"],
@@ -4526,6 +4544,7 @@
       type: "ALL",
       severity: "ALL",
       rootCause: "ALL",
+      paper: "ALL",
       scoreBucket: null,
       sortBy: "date-desc"
     };
@@ -4596,6 +4615,45 @@
       const explicit = item && item.rootCause;
       if (["Relay", "Diversion", "Misbinding", "Other"].includes(explicit)) return explicit;
       return ROOT_CAUSE_BY_ID.get(getAdvisoryId(item)) || "Other";
+    }
+
+    /**
+     * Paper buckets for issue #13.  The research field already names the
+     * originating paper(s); use that rather than a second copy of the data.
+     * GHSA-hjgc-jc5v-fw7h is the one correction called out in the issue: it
+     * belongs to EarlyAttestationTschüss, not Intra-handshake.fail.  Its
+     * research label is corrected above and the explicit override keeps the
+     * classification stable if that label is ever edited again.
+     * Records without one of the three named papers (including ID-Crisis and
+     * draft-only rows) fall into Other.
+     */
+    const PAPER_ORDER = Object.freeze([
+      "EarlyAttestationBleed",
+      "EarlyAttestationTschüss",
+      "Intra-handshake.fail",
+      "Other"
+    ]);
+    const PAPER_OVERRIDES = Object.freeze({
+      "GHSA-hjgc-jc5v-fw7h": "EarlyAttestationTschüss"
+    });
+    const PAPER_HINTS = Object.freeze({
+      ALL: "All papers",
+      EarlyAttestationBleed: "Research paper: EarlyAttestationBleed",
+      "EarlyAttestationTschüss": "Research paper: EarlyAttestationTschüss (EAT)",
+      "Intra-handshake.fail": "Research paper: Intra-handshake.fail",
+      Other: "No one of the three named papers (includes ID-Crisis and draft-only records)."
+    });
+
+    function getPaper(item) {
+      const direct = item && item.paper;
+      if (PAPER_ORDER.includes(direct)) return direct;
+      const override = PAPER_OVERRIDES[getAdvisoryId(item)];
+      if (override) return override;
+      const research = String((item && item.research) || "").toLowerCase();
+      if (research.includes("earlyattestationbleed")) return "EarlyAttestationBleed";
+      if (research.includes("earlyattestationtschüss")) return "EarlyAttestationTschüss";
+      if (research.includes("intra-handshake.fail")) return "Intra-handshake.fail";
+      return "Other";
     }
 
     /**
@@ -4686,6 +4744,10 @@
           return false;
         }
 
+        if (state.paper !== "ALL" && getPaper(item) !== state.paper) {
+          return false;
+        }
+
         if (!ignoreScoreBucket && state.scoreBucket !== null) {
           const bucket = getScoreIntervalIndex(item.cvss);
           if (bucket !== state.scoreBucket) return false;
@@ -4693,7 +4755,7 @@
 
         if (query) {
           const idStr = getAdvisoryId(item);
-          const haystack = `${idStr} ${advType} ${item.title || ""} ${item.product || ""} ${item.finders || ""} ${item.research || ""} ${item.description || ""}`.toLowerCase();
+          const haystack = `${idStr} ${advType} ${item.title || ""} ${item.product || ""} ${item.finders || ""} ${item.research || ""} ${getPaper(item)} ${item.description || ""}`.toLowerCase();
           if (!haystack.includes(query)) return false;
         }
 
@@ -4822,6 +4884,7 @@
       const typeCounts = { ALL: vulnerabilities.length, CVE: 0, GHSA: 0, EUVD: 0 };
       const sevCounts = { ALL: vulnerabilities.length, Critical: 0, High: 0, Medium: 0, Low: 0 };
       const rootCounts = { ALL: vulnerabilities.length, Relay: 0, Diversion: 0, Misbinding: 0, Other: 0 };
+      const paperCounts = { ALL: vulnerabilities.length, EarlyAttestationBleed: 0, "EarlyAttestationTschüss": 0, "Intra-handshake.fail": 0, Other: 0 };
 
       vulnerabilities.forEach((v) => {
         const t = getAdvisoryType(v);
@@ -4830,6 +4893,8 @@
         if (sevCounts[sev] !== undefined) sevCounts[sev]++;
         const rc = getRootCause(v);
         if (rootCounts[rc] !== undefined) rootCounts[rc]++;
+        const paper = getPaper(v);
+        if (paperCounts[paper] !== undefined) paperCounts[paper]++;
       });
 
       Object.keys(typeCounts).forEach((key) => {
@@ -4880,6 +4945,25 @@
         } else {
           btn.className =
             "rootcause-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+
+      Object.keys(paperCounts).forEach((key) => {
+        const el = document.getElementById(`paper-count-${key}`);
+        if (el) el.textContent = `(${paperCounts[key]})`;
+      });
+
+      document.querySelectorAll(".paper-pill").forEach((btn) => {
+        const paper = btn.getAttribute("data-paper");
+        const active = paper === state.paper;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.title = PAPER_HINTS[paper] || "";
+        if (active) {
+          btn.className =
+            "paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white shadow-2xs";
+        } else {
+          btn.className =
+            "paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
         }
       });
     }
@@ -5007,6 +5091,7 @@
         type: "ALL",
         severity: "ALL",
         rootCause: "ALL",
+        paper: "ALL",
         scoreBucket: null,
         sortBy: "date-desc"
       };
@@ -5228,6 +5313,13 @@
       document.querySelectorAll(".rootcause-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.rootCause = btn.getAttribute("data-rootcause");
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".paper-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.paper = btn.getAttribute("data-paper");
           renderAll();
         });
       });
