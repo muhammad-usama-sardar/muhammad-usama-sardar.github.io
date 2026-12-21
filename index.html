@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CNKKeseRRXDkvajs33dQwArK0UCTDXhfnuyMG6e6Kok='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PKDTM39L1PykOfNz2nt80FyXKfLRflMBuwXmYBxtHp8='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -1653,7 +1653,7 @@
           </a>
         </nav>
 
-        <!-- GitHub Pages Setup / Add CVE Action Button -->
+        <!-- EAT & Draft Notes Button -->
         <div class="flex items-center gap-2">
           <button
             data-action="open-eat"
@@ -1661,17 +1661,6 @@
           >
             <span>EAT &amp; Draft Notes</span>
           </button>
-          <!--
-          <button
-            data-action="open-setup"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-slate-50 text-slate-800 hover:bg-slate-100 hover:border-slate-400 transition-colors cursor-pointer"
-          >
-            <svg class="w-4 h-4 text-slate-600" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
-            </svg>
-            <span>GitHub Pages Setup / JSON</span>
-          </button>
-          -->
         </div>
       </div>
     </div>
@@ -1964,9 +1953,6 @@
         <a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">CVE.org</a>
         <a href="https://nvd.nist.gov/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">NVD Database</a>
         <a href="https://www.first.org/cvss/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition">FIRST CVSS</a>
-        <button data-action="open-setup" class="text-slate-700 font-medium hover:text-brand-red transition cursor-pointer">
-          Host on GitHub Pages
-        </button>
       </div>
     </div>
   </footer>
@@ -2173,77 +2159,6 @@
         <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-end">
           <button data-action="close-eat" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
             Close
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- GitHub Pages Deployment & JSON Editor Modal -->
-  <div id="setupModal" class="hidden fixed inset-0 z-50 overflow-y-auto" role="dialog" aria-modal="true">
-    <div class="flex items-end sm:items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
-      <div data-action="close-setup" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
-      <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
-
-      <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl w-full border border-slate-200">
-        <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-slate-900">Deploy to GitHub Pages &amp; Edit Advisory JSON</h3>
-            <p class="text-xs text-slate-500">Live-edit, copy, or download the CVE/GHSA/EUVD JSON dataset for <code class="font-mono text-slate-700">&lt;username&gt;.github.io</code>.</p>
-          </div>
-          <button data-action="close-setup" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        <div class="px-6 py-5 space-y-5 max-h-[75vh] overflow-y-auto text-sm">
-          <!-- Step-by-step GitHub Pages instructions -->
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs text-slate-700">
-            <div class="font-semibold text-slate-900 text-sm">How to publish this page on GitHub Pages in 60 seconds:</div>
-            <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
-              <li>Create a public repository on GitHub named <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">&lt;your-org-or-username&gt;.github.io</code> (or any repository with <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">/projects/vulnerabilities/</code> folder).</li>
-              <li>Save this single HTML file as <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">index.html</code> (or <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">projects/vulnerabilities/index.html</code>).</li>
-              <li>Open <strong>Repository Settings &rarr; Pages</strong>, set Source to <strong>Deploy from a branch</strong> (<code class="font-mono">main</code> / <code class="font-mono">/root</code>), and click <strong>Save</strong>.</li>
-              <li>Download or copy <code class="font-mono">advisories.json</code> below or replace <code class="font-mono">DEFAULT_VULNERABILITIES</code> in <code class="font-mono">index.html</code>.</li>
-            </ol>
-          </div>
-
-          <!-- Interactive JSON Editor -->
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-              <label for="jsonEditor" class="text-xs font-semibold uppercase tracking-wider text-slate-600">
-                Live Advisory Dataset (JSON)
-              </label>
-              <div class="flex items-center gap-2">
-                <button data-action="copy-json" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
-                  Copy JSON
-                </button>
-                <button data-action="download-json" class="text-xs px-2.5 py-1 rounded border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-medium cursor-pointer">
-                  Download JSON
-                </button>
-                <button data-action="apply-json" class="text-xs px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-medium cursor-pointer">
-                  Apply to Table
-                </button>
-              </div>
-            </div>
-            <textarea
-              id="jsonEditor"
-              rows="11"
-              spellcheck="false"
-              class="w-full font-mono text-xs bg-slate-900 text-slate-100 p-3.5 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-red"
-            ></textarea>
-            <p id="jsonErrorMsg" class="hidden text-xs text-rose-600 mt-1.5 font-medium"></p>
-          </div>
-        </div>
-
-        <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
-          <button data-action="reset-dataset" class="text-xs text-slate-600 hover:text-slate-900 font-medium cursor-pointer">
-            Restore Draft Dataset
-          </button>
-          <button data-action="close-setup" class="px-4 py-2 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
-            Done
           </button>
         </div>
       </div>
@@ -5238,139 +5153,6 @@
       document.getElementById("eatModal").classList.add("hidden");
     }
 
-    /**
-     * GitHub Pages Setup & Live JSON Editor Modal
-     */
-    function openSetupModal() {
-      const editor = document.getElementById("jsonEditor");
-      const err = document.getElementById("jsonErrorMsg");
-      err.classList.add("hidden");
-      editor.value = JSON.stringify(vulnerabilities, null, 2);
-      document.getElementById("setupModal").classList.remove("hidden");
-    }
-
-    function closeSetupModal() {
-      document.getElementById("setupModal").classList.add("hidden");
-    }
-
-    function applyJsonDataset() {
-      const editor = document.getElementById("jsonEditor");
-      const err = document.getElementById("jsonErrorMsg");
-      try {
-        if (editor.value.length > 2_000_000) throw new Error("Dataset exceeds the 2 MB import limit.");
-        const parsed = JSON.parse(editor.value);
-        if (!Array.isArray(parsed)) throw new Error("JSON root must be an array of advisory objects.");
-        if (parsed.length > 500) throw new Error("Dataset cannot contain more than 500 advisories.");
-
-        const seenIds = new Set();
-        const allowedTypes = new Set(["CVE", "GHSA", "EUVD"]);
-        const allowedSeverities = new Set(["Critical", "High", "Medium", "Low", "None"]);
-        const textFields = ["title", "product", "vector", "affectedVersions", "patchedVersion", "finders", "research", "description", "remediation"];
-        const allowedFields = new Set(["id", "cve", "type", "published", "title", "product", "cvss", "severityOverride", ...textFields.slice(2), "timeline", "links", "cveRecord"]);
-        const cveRecordTextFields = ["title", "cna", "published", "updated", "affected", "sev31", "vec31", "sev40", "vec40", "selectedVersion", "selectedSeverity", "selectedVector"];
-        const cveRecordFields = new Set([...cveRecordTextFields, "cwe", "v31", "v40", "selectedScore"]);
-        const validDate = (value) => {
-          if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-          const parsedDate = new Date(`${value}T00:00:00Z`);
-          return Number.isFinite(parsedDate.getTime()) && parsedDate.toISOString().slice(0, 10) === value;
-        };
-
-        parsed.forEach((entry, idx) => {
-          const itemNumber = idx + 1;
-          if (!entry || typeof entry !== "object" || Array.isArray(entry)) throw new Error(`Item #${itemNumber} must be an advisory object.`);
-          for (const key of Object.keys(entry)) {
-            if (!allowedFields.has(key)) throw new Error(`Item #${itemNumber} contains unsupported field '${key}'.`);
-          }
-          const idVal = entry.id || entry.cve;
-          if (typeof idVal !== "string" || !/^(CVE-\d{4}-\d{4,}|AVD-\d{4}-\d{4,}|GHSA-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}-[23456789cfghjmpqrvwx]{4}|EUVD-\d{4}-\d+)$/i.test(idVal)) {
-            throw new Error(`Item #${itemNumber} has an invalid advisory identifier.`);
-          }
-          const normalizedId = idVal.toUpperCase();
-          if (seenIds.has(normalizedId)) throw new Error(`Duplicate advisory identifier: ${idVal}.`);
-          seenIds.add(normalizedId);
-          const inferredType = (normalizedId.startsWith("CVE-") || normalizedId.startsWith("AVD-")) ? "CVE" : normalizedId.startsWith("GHSA-") ? "GHSA" : "EUVD";
-          if (entry.type !== undefined && (typeof entry.type !== "string" || !allowedTypes.has(entry.type.toUpperCase()) || entry.type.toUpperCase() !== inferredType)) {
-            throw new Error(`Item #${itemNumber} advisory type does not match its identifier.`);
-          }
-          if (typeof entry.title !== "string" || !entry.title.trim() || entry.title.length > 500 || typeof entry.product !== "string" || !entry.product.trim() || entry.product.length > 500) {
-            throw new Error(`Item #${itemNumber} needs a title and product (1–500 characters each).`);
-          }
-          if (typeof entry.cvss !== "number" || !Number.isFinite(entry.cvss) || entry.cvss < 0 || entry.cvss > 10) {
-            throw new Error(`Item #${itemNumber} CVSS score must be a number from 0 to 10.`);
-          }
-          if (!validDate(entry.published)) throw new Error(`Item #${itemNumber} has an invalid publication date; use a real YYYY-MM-DD date.`);
-          if (entry.severityOverride !== undefined && !allowedSeverities.has(entry.severityOverride)) throw new Error(`Item #${itemNumber} has an invalid severity override.`);
-          for (const field of textFields) {
-            if (entry[field] !== undefined && (typeof entry[field] !== "string" || entry[field].length > 10000)) {
-              throw new Error(`Item #${itemNumber} field '${field}' must be text no longer than 10,000 characters.`);
-            }
-          }
-          if (entry.timeline !== undefined && (!Array.isArray(entry.timeline) || entry.timeline.length > 100 || entry.timeline.some((event) => typeof event !== "string" || event.length > 1000))) {
-            throw new Error(`Item #${itemNumber} timeline must be an array of up to 100 text events.`);
-          }
-          if (entry.links !== undefined && (!Array.isArray(entry.links) || entry.links.length > 50 || entry.links.some((link) => !link || typeof link !== "object" || Array.isArray(link) || Object.keys(link).some((key) => !["label", "url"].includes(key)) || typeof link.label !== "string" || !link.label.trim() || link.label.length > 200 || !safeExternalUrl(link.url)))) {
-            throw new Error(`Item #${itemNumber} links must contain labels and absolute HTTPS URLs only (maximum 50).`);
-          }
-          if (entry.cveRecord !== undefined) {
-            const record = entry.cveRecord;
-            if (inferredType !== "CVE" || !record || typeof record !== "object" || Array.isArray(record)) throw new Error(`Item #${itemNumber} has invalid CVE record metadata.`);
-            for (const key of Object.keys(record)) if (!cveRecordFields.has(key)) throw new Error(`Item #${itemNumber} CVE metadata contains unsupported field '${key}'.`);
-            for (const field of cveRecordTextFields) if (record[field] !== undefined && (typeof record[field] !== "string" || record[field].length > 10000)) throw new Error(`Item #${itemNumber} CVE metadata field '${field}' must be text.`);
-            for (const field of ["v31", "v40", "selectedScore"]) if (record[field] !== undefined && record[field] !== null && (typeof record[field] !== "number" || !Number.isFinite(record[field]) || record[field] < 0 || record[field] > 10)) throw new Error(`Item #${itemNumber} CVE metadata field '${field}' must be a score from 0 to 10.`);
-            if (record.cwe !== undefined && (!Array.isArray(record.cwe) || record.cwe.length > 50 || record.cwe.some((cwe) => typeof cwe !== "string" || !/^CWE-\d{1,6}$/.test(cwe)))) throw new Error(`Item #${itemNumber} CVE metadata has invalid CWE values.`);
-            if (record.published !== undefined && !validDate(record.published)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid publication date.`);
-            if (record.updated !== undefined && !validDate(record.updated)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid update date.`);
-            if (record.selectedVersion !== undefined && record.selectedVersion !== null && !["3.1", "4.0"].includes(record.selectedVersion)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid selected CVSS version.`);
-            if (record.selectedSeverity !== undefined && record.selectedSeverity !== null && !["CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE"].includes(record.selectedSeverity)) throw new Error(`Item #${itemNumber} CVE metadata has an invalid selected severity.`);
-          }
-          entry.id = normalizedId;
-          entry.type = inferredType;
-        });
-        vulnerabilities = parsed;
-        err.classList.add("hidden");
-        renderAll();
-        showToast(`Loaded ${vulnerabilities.length} advisories into table`);
-      } catch (e) {
-        err.textContent = `Invalid JSON: ${e.message}`;
-        err.classList.remove("hidden");
-      }
-    }
-
-    function resetDefaultDataset() {
-      vulnerabilities = DEFAULT_VULNERABILITIES.map(applyOfficialCveData);
-      document.getElementById("jsonEditor").value = JSON.stringify(vulnerabilities, null, 2);
-      document.getElementById("jsonErrorMsg").classList.add("hidden");
-      renderAll();
-      showToast("Restored draft-intra-handshake-fail dataset");
-    }
-
-    async function copyJsonDataset() {
-      const editor = document.getElementById("jsonEditor");
-      try {
-        await navigator.clipboard.writeText(editor.value);
-        showToast("Advisory JSON copied to clipboard");
-      } catch (_) {
-        editor.focus();
-        editor.select();
-        showToast("Copy blocked by the browser — text selected, press Ctrl/Cmd+C");
-      }
-    }
-
-    function downloadJsonDataset() {
-      const editor = document.getElementById("jsonEditor");
-      const content = editor.value || JSON.stringify(vulnerabilities, null, 2);
-      const blob = new Blob([content], { type: "application/json;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "advisories.json";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast("Downloaded advisories.json");
-    }
-
     function switchNavToast(sectionName) {
       showToast(`Navigation demo: "${sectionName}" link (currently viewing Vulnerabilities)`);
     }
@@ -5405,17 +5187,11 @@
         switch (actionElement.dataset.action) {
           case "nav-toast": switchNavToast(actionElement.dataset.actionValue || ""); break;
           case "open-eat": openEatModal(); break;
-          case "open-setup": openSetupModal(); break;
           case "clear-score": clearScoreBucket(); break;
           case "clear-search": clearSearch(); break;
           case "reset-filters": resetAllFilters(); break;
           case "close-advisory": closeAdvisoryModal(); break;
           case "close-eat": closeEatModal(); break;
-          case "close-setup": closeSetupModal(); break;
-          case "apply-json": applyJsonDataset(); break;
-          case "copy-json": copyJsonDataset(); break;
-          case "download-json": downloadJsonDataset(); break;
-          case "reset-dataset": resetDefaultDataset(); break;
           default: break;
         }
       });
@@ -5460,7 +5236,6 @@
         if (e.key === "Escape") {
           closeAdvisoryModal();
           closeEatModal();
-          closeSetupModal();
         }
       });
 
