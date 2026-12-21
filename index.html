@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kQ3+NNExXPy6VW0HyhkzFie4XbJwW3zpcD7MCrrXmzM='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0HD72IylIicO77KAKkC8WFZ9B/qnxf7vDVpI4D9OKWE='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -4611,9 +4611,12 @@
      * copy is unreliable here: some descriptions mention several attacks, and
      * unrelated "session relay" code also uses the word "relay".
      *
-     * - Relay: advisory names relay attacks (including RA-TLS challenge quotes
-     *   relayed onto another connection).
-     * - Diversion: evidence from any unrevoked TEE platform/machine is accepted.
+     * - Relay: no binding to the connection/weak binder (including RA-TLS
+     *   challenge quotes relayed onto another connection).
+     * - Diversion: no binding to hardware/machine identity; evidence from
+     *   another unrevoked platform is accepted. The authors' RIPE 93 and
+     *   IETF 127 slides classify CVE-2026-100835 here ("No binding to
+     *   hardware"), although its advisory headline still says Relay Attack.
      * - Misbinding: the source calls it session-misbinding, or the paper's
      *   ContrastMisbinding finding (evidence bound to the key, not the handshake).
      * - Rows with no explicit label (TOCTOU, freshness, DoS, etc.) stay Other.
@@ -4621,7 +4624,6 @@
     const ROOT_CAUSE_GROUPS = Object.freeze({
       Relay: [
         "CVE-2026-33697", "EUVD-2026-16488", "GHSA-vfgg-mvxx-mgg7",
-        "GHSA-hjgc-jc5v-fw7h", "GHSA-jw33-f4wc-8736", "CVE-2026-100835", "EUVD-2026-87851",
         "GHSA-j6qv-435v-r492", "CVE-2026-108266", "EUVD-2026-95997",
         "GHSA-7jfw-53rm-phh2", "CVE-2026-108267", "EUVD-2026-96017",
         "GHSA-p5fp-g94g-g9m9", "CVE-2026-108268", "EUVD-2026-96018",
@@ -4630,6 +4632,9 @@
         "CVE-2026-112377", "EUVD-2026-104535", "GHSA-x3w3-7mvg-hxw5"
       ],
       Diversion: [
+        // RIPE 93 (2026-10-27) and IETF 127 UFMRG (2026-11-20) slides:
+        // CVE-2026-100835 = "Diversion attacks: No binding to hardware".
+        "GHSA-hjgc-jc5v-fw7h", "GHSA-jw33-f4wc-8736", "CVE-2026-100835", "EUVD-2026-87851",
         "GHSA-v5m8-5wxc-vjgp", "CVE-2026-119344",
         "GHSA-pj2x-5wqv-fh57", "CVE-2026-108362", "EUVD-2026-97781",
         "GHSA-jr5r-w684-fg5m"
