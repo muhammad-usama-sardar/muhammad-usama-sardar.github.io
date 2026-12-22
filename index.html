@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-B0VICaBwThltU63jjkSjF7sp4yqOt7ND2Hv8TNMiCf8='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FTRmUliVgoVRhZt+r1mNzoQ1QVdkobK1OHPrIB8P3Qk='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
@@ -2595,6 +2595,27 @@
         ]
       },
       {
+        id: "EUVD-2026-97661",
+        type: "EUVD",
+        published: "2026-10-12",
+        title: "Existing Mesh CA key can cross manifest boundaries during Contrast peer recovery",
+        product: "Edgeless Systems Contrast",
+        cvss: 8.7,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast peer recovery",
+        patchedVersion: "Vendor advisory patch",
+        finders: "Sebastian Jylanki",
+        research: "draft-intra-handshake-fail",
+        description: "Contrast 1.8.0 before 1.24.1 contains an improper verification vulnerability in Coordinator peer recovery that fails to confirm the serving peer uses the same manifest generation. Attackers with write access to manifest history can replay a superseded history head so withdrawn workloads obtain trusted mesh certificates, or with the secret seed disclose the Mesh CA key.",
+        remediation: "Apply vendor patch and rotate affected keys if exposed.",
+        timeline: ["12.10.2026 — ENISA published EUVD-2026-97661"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-97661" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-109359" }
+        ]
+      },
+      {
         id: "GHSA-376m-h37w-4rvq",
         type: "GHSA",
         published: "2026-09-24",
@@ -2634,6 +2655,27 @@
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-109358" },
           { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-376m-h37w-4rvq" }
+        ]
+      },
+      {
+        id: "EUVD-2026-97660",
+        type: "EUVD",
+        published: "2026-10-12",
+        title: "Node installer leaves the host containerd configuration world-writable (0666), allowing local privilege escalation",
+        product: "Edgeless Systems Contrast",
+        cvss: 8.5,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Contrast node installer",
+        patchedVersion: "Vendor advisory patch",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Edgeless Systems Contrast 1.8.0 before 1.24.1 contains an incorrect permissions vulnerability where the node installer writes the containerd config world-writable (0666). Local unprivileged users on the node can modify the containerd config, for example overwriting the runc location, to escalate privileges.",
+        remediation: "Restrict containerd configuration permissions and apply the vendor fix.",
+        timeline: ["12.10.2026 — ENISA published EUVD-2026-97660"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-97660" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-109358" }
         ]
       },
       {
@@ -3167,6 +3209,27 @@
         ]
       },
       {
+        id: "EUVD-2026-117558",
+        type: "EUVD",
+        published: "2026-11-05",
+        title: "Cocos Intra-handshake attested TLS implementation is vulnerable to Diversion Attacks",
+        product: "Cocos AI",
+        cvss: 9.1,
+        severityOverride: "Critical",
+        vector: "ENISA EUVD (EarlyAttestationTschüss)",
+        affectedVersions: "Cocos AI early attestation",
+        patchedVersion: "v0.9.0+ (post-handshake attestation)",
+        finders: "Muhammad Usama Sardar",
+        research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
+        description: "Cocos AI is a confidential computing system for AI. In version 0.8.2 and earlier, Cocos AI accepts trusted execution environment attestation Evidence when firmware patch levels and software measurements match, without binding the Evidence to an allowed platform owner or unique machine identity and without enforcing revocation. A remote attacker who controls or compromises another platform trusted by the same verifier can substitute valid Evidence from that platform and cause authorization of the wrong platform. This vulnerability is addressed in 0.9.0. However, this vulnerability can't be patched in source code alone, since the vulnerability arises from the confidential computing threat model itself.",
+        remediation: "Upgrade to Cocos AI v0.9.0+ using post-handshake attestation.",
+        timeline: ["05.11.2026 — ENISA published EUVD-2026-117558"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-117558" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-119344" }
+        ]
+      },
+      {
         id: "CVE-2026-119345",
         type: "CVE",
         published: "2026-11-02",
@@ -3187,6 +3250,27 @@
         ]
       },
       {
+        id: "EUVD-2026-117556",
+        type: "EUVD",
+        published: "2026-11-05",
+        title: "Cocos AI Intra-handshake attested TLS implementation is vulnerable to TOCTOU Attacks",
+        product: "Cocos AI",
+        cvss: 7.2,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation implementations",
+        patchedVersion: "See advisory / post-handshake attestation",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Cocos AI is a confidential computing system for AI. Prior to 0.9.0, Cocos AI performs attestation only once when an attested TLS connection is established. An attacker who can modify the attester's workload code, memory-backed state, configuration, or attached devices after that check can keep the existing connection open while the peer continues trusting stale initial Evidence. This gap is especially significant for long-lived connections because the verifier has no mechanism to detect the changed state. This issue is fixed in version 0.9.0.",
+        remediation: "Review implementation and transition to post-handshake attestation.",
+        timeline: ["05.11.2026 — ENISA published EUVD-2026-117556"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-117556" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-119345" }
+        ]
+      },
+      {
         id: "CVE-2026-129092",
         type: "CVE",
         published: "2026-11-13",
@@ -3203,6 +3287,27 @@
         remediation: "Review implementation and transition to post-handshake attestation.",
         timeline: ["13.11.2026 — CVE-2026-129092 published"],
         links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-129092" }
+        ]
+      },
+      {
+        id: "EUVD-2026-125432",
+        type: "EUVD",
+        published: "2026-11-13",
+        title: "CCC Attestation SIG attested-tls-poc through commit 731ca82 TOCTOU via Handshake-Only Attestation",
+        product: "CCC Attestation SIG (attested-tls-poc)",
+        cvss: 7,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Early attestation implementations",
+        patchedVersion: "See advisory / post-handshake attestation",
+        finders: "Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "CCC Attestation SIG attested-tls-poc through commit 731ca82 contains a time-of-check time-of-use vulnerability because Evidence is appraised only once during the TLS handshake, without post-handshake re-attestation. Attackers with local access to the attesting endpoint can alter workload code, data, configuration, or attached devices like GPUs while peers keep trusting the original Evidence.",
+        remediation: "Review implementation and transition to post-handshake attestation.",
+        timeline: ["13.11.2026 — ENISA published EUVD-2026-125432"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-125432" },
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-129092" }
         ]
       },
@@ -3368,6 +3473,27 @@
         remediation: "Review advisory details and apply recommended mitigations.",
         timeline: ["30.11.2026 — CVE-2026-137020 published"],
         links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137020" }
+        ]
+      },
+      {
+        id: "EUVD-2026-139562",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: the funded-sponsor control envelope was accepted without authentication",
+        product: "Privasys enclave-os-mini-wasm",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.55.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini-wasm version 0.55.0 and enclave-cluster version 0.8.0, Enclave OS Mini processed the wasm_funded_rps control envelope through POST /data without applying the documented manager role gate. An unauthenticated remote caller could install an attacker-selected funded-sponsor set, causing the enclave to refuse sponsored-price calls whose relying party was not in that set until the enclave restarted. The issue affects the wasm flavor only when sponsored pricing is used and does not expose application data or functions. This issue is fixed in enclave-os-mini-wasm version 0.55.0 and enclave-cluster version 0.8.0.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139562"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139562" },
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137020" }
         ]
       },
@@ -3597,6 +3723,27 @@
         ]
       },
       {
+        id: "EUVD-2026-139612",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: one app's outbound fetch could stall every app on the enclave",
+        product: "Privasys enclave-os-mini-wasm",
+        cvss: 7.7,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini-wasm < 0.57.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini-wasm version 0.57.0 and enclave-cluster version 0.8.0, Enclave OS Mini executed a WASM application's synchronous https.fetch call to completion on the enclave's single event loop while the host serviced enclave RPC on one thread. A malicious co-tenant application, or an application fetching an attacker-selected URL, could connect to a server that returned data slowly enough to keep the fetch active and block every other application on the enclave. This issue is fixed in enclave-os-mini-wasm version 0.57.0 and enclave-cluster version 0.8.0.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139612"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139612" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137026" }
+        ]
+      },
+      {
         id: "CVE-2026-137027",
         type: "CVE",
         published: "2026-11-30",
@@ -3613,6 +3760,27 @@
         remediation: "Review advisory details and apply recommended mitigations.",
         timeline: ["30.11.2026 — CVE-2026-137027 published"],
         links: [
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137027" }
+        ]
+      },
+      {
+        id: "EUVD-2026-139614",
+        type: "EUVD",
+        published: "2026-11-30",
+        title: "enclave-os-mini: wasmtime_mmap_remap wrote out of bounds and reported success without remapping",
+        product: "Privasys enclave-os-mini",
+        cvss: 5.3,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Affected releases: enclave-os-mini < 0.53.0; enclave-cluster < 0.8.0",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "Enclave OS Mini is a Rust-based runtime for confidential applications inside Intel SGX enclaves. Prior to enclave-os-mini-wasm version 0.53.0 and enclave-cluster version 0.8.0, Enclave OS Mini's wasmtime_mmap_remap implementation ignored old_size, returned success without reallocating, and zeroed the page-aligned new_size at the original address. When wasmtime requested growth beyond the allocation created by wasmtime_mmap_new, the zero-fill wrote out of bounds into adjacent enclave memory while the runtime believed the larger region existed. The affected code is limited to the WASM flavor, and deterministic guest reachability and the adjacent target were not established. This issue is fixed in enclave-os-mini-wasm version 0.53.0 and enclave-cluster version 0.8.0.",
+        remediation: "Review advisory details and apply recommended mitigations.",
+        timeline: ["30.11.2026 — ENISA published EUVD-2026-139614"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-139614" },
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-137027" }
         ]
       },
