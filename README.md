@@ -2,7 +2,8 @@
 
 ## Quick links
 
-* [Internet Draft](https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail)
+* [Vulnerability database with search](https://muhammad-usama-sardar.github.io/)
+* [Internet Draft](https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail): submit PRs [here](https://github.com/muhammad-usama-sardar/intra-handshake-fail)
 * [Slides and recordings](https://datatracker.ietf.org/doc/html/draft-intra-handshake-fail#name-recordings)
 
 ## Research Papers
