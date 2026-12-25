@@ -4,9 +4,30 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FTRmUliVgoVRhZt+r1mNzoQ1QVdkobK1OHPrIB8P3Qk='; script-src-attr 'none'; style-src 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-rJNLfQ3O3v9C6l7RqGxjEJP5Vd9h9EPtTmNKWu45bV4=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-02a3JCj5P8D9U+XnMqyMR15WcwpGv37cP1/DWhS6Ke8=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
-  <style id="tailwind-static">
+  <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"] body{background:#0f172a!important;color:#e2e8f0!important}
+html[data-theme="dark"] .bg-white{background:#1e293b!important}
+html[data-theme="dark"] .bg-slate-50{background:#162032!important}
+html[data-theme="dark"] .bg-slate-100{background:#1e293b!important}
+html[data-theme="dark"] .bg-slate-200{background:#334155!important}
+html[data-theme="dark"] .text-slate-900,html[data-theme="dark"] .text-slate-800{color:#f1f5f9!important}
+html[data-theme="dark"] .text-slate-700,html[data-theme="dark"] .text-slate-600{color:#cbd5e1!important}
+html[data-theme="dark"] .text-slate-500,html[data-theme="dark"] .text-slate-400{color:#94a3b8!important}
+html[data-theme="dark"] .border-slate-200,html[data-theme="dark"] .border-slate-300{border-color:#334155!important}
+html[data-theme="dark"] .text-blue-800{color:#93c5fd!important}
+html[data-theme="dark"] .bg-blue-50{background:#172554!important}
+html[data-theme="dark"] .bg-amber-50{background:#451a03!important}
+html[data-theme="dark"] .text-amber-800{color:#fcd34d!important}
+html[data-theme="dark"] .text-emerald-700{color:#6ee7b7!important}
+html[data-theme="dark"] .text-rose-700{color:#fda4af!important}
+#brightness-toggle{position:fixed;top:1rem;right:1rem;z-index:50;width:2.75rem;height:2.75rem;border-radius:9999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer;font-size:1.25rem;line-height:1}
+html[data-theme="dark"] #brightness-toggle{background:#1e293b;color:#fde68a;border-color:#475569}
+#brightness-toggle:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+@media print{#brightness-toggle{display:none}}
+</style><style id="tailwind-static">
 /*! tailwindcss v4.1.10 | MIT License | https://tailwindcss.com */
 @layer properties;
 @layer theme, base, components, utilities;
@@ -1612,7 +1633,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-white text-slate-800">
+<body class="min-h-screen flex flex-col bg-white text-slate-800"><button id="brightness-toggle" type="button" aria-label="Switch brightness" aria-pressed="false">☾</button>
 
   <!-- Top Swiss-Style Minimal Research Navigation Bar -->
   <header class="border-b border-slate-200 bg-white sticky top-0 z-30">
@@ -4678,6 +4699,88 @@
         links: [
           { label: "GitHub Advisory", url: "https://github.com/Privasys/enclave-os-virtual/security/advisories/GHSA-qrvp-grrm-qpqv" }
         ]
+      },
+      {
+        id: "GHSA-w4p9-c7h8-jvgr",
+        type: "GHSA",
+        published: "2026-10-08",
+        title: "Non-deterministic registry configuration selection between domain and wildcard (CVE-2026-116197)",
+        product: "Edgeless Systems Contrast",
+        cvss: 2.6,
+        severityOverride: "Low",
+        vector: "CVSS:3.1/AV:A/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
+        affectedVersions: "Contrast >= 1.21.0, <= 1.24.1",
+        patchedVersion: "1.25.0",
+        finders: "manus-pi (GitHub)",
+        research: "Contrast security advisories",
+        description: "imagepuller could prefer a wildcard registry configuration over a concrete domain match, potentially leaking wildcard registry credentials or applying the wrong CA/mirror configuration.",
+        remediation: "Upgrade to Contrast 1.25.0 or later; workaround: replace the wildcard entry with concrete entries.",
+        timeline: ["08.10.2026 — Edgeless Systems published GHSA-w4p9-c7h8-jvgr"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-w4p9-c7h8-jvgr" }
+        ]
+      },
+      {
+        id: "GHSA-9hr2-pqx6-wgh3",
+        type: "GHSA",
+        published: "2026-11-06",
+        title: "Guest kernel use-after-free in IPv4 TCP connection setup (CVE-2026-98432)",
+        product: "Edgeless Systems Contrast",
+        cvss: 8.1,
+        severityOverride: "High",
+        vector: "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+        affectedVersions: "Contrast <= 1.26.0",
+        patchedVersion: "1.26.1",
+        finders: "Not stated in advisory",
+        research: "Contrast security advisories",
+        description: "The guest kernel frees TCP IP options while another CPU may still use them for a retransmitted SYN, causing a use-after-free that can corrupt guest-kernel memory.",
+        remediation: "Upgrade to Contrast 1.26.1 or later and update runtime/reference values for the changed launch measurements. No configuration workaround.",
+        timeline: ["06.11.2026 — Edgeless Systems published GHSA-9hr2-pqx6-wgh3"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-9hr2-pqx6-wgh3" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-98432" }
+        ]
+      },
+      {
+        id: "GHSA-7p6m-2ccv-jv97",
+        type: "GHSA",
+        published: "2026-11-20",
+        title: "Guest mounts and activates partitions the host appends to the root disk (CVE-2026-145606)",
+        product: "Edgeless Systems Contrast",
+        cvss: 7.9,
+        severityOverride: "High",
+        vector: "CVSS:3.1/AV:L/AC:L/PR:H/UI:N/S:C/C:H/I:H/A:N",
+        affectedVersions: "Contrast <= 1.26.1",
+        patchedVersion: "1.26.2",
+        finders: "sespiros (GitHub)",
+        research: "Contrast security advisories",
+        description: "systemd-gpt-auto-generator in the guest could mount or activate plaintext partitions appended by the host; a swap partition could expose guest memory, including workload secrets.",
+        remediation: "Upgrade to Contrast 1.26.2 or later and update runtime/reference values for the changed launch measurements. No configuration workaround.",
+        timeline: ["20.11.2026 — Edgeless Systems published GHSA-7p6m-2ccv-jv97"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-7p6m-2ccv-jv97" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-145606" }
+        ]
+      },
+      {
+        id: "GHSA-p3wv-c8h7-vmwp",
+        type: "GHSA",
+        published: "2026-12-22",
+        title: "Multiple issues in genpolicy rules affecting workload integrity",
+        product: "Edgeless Systems Contrast",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+        affectedVersions: "Contrast <= 1.28.0",
+        patchedVersion: "1.28.2",
+        finders: "Not stated in advisory",
+        research: "Contrast security advisories",
+        description: "Umbrella advisory for three Kata genpolicy issues: host could write to a container /dev/shm, write static content to cgroups-like filenames in arbitrary guest directories, or reuse another container rootfs.",
+        remediation: "Upgrade to Contrast 1.28.2 or later (Kata 4.5.0 fixes backported).",
+        timeline: ["22.12.2026 — Edgeless Systems published GHSA-p3wv-c8h7-vmwp"],
+        links: [
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-p3wv-c8h7-vmwp" }
+        ]
       }
     ];
 
@@ -5502,6 +5605,6 @@
       renderAll();
     });
   </script>
-</body>
+<script>(function(){var b=document.getElementById('brightness-toggle');function sync(){var d=document.documentElement.dataset.theme==='dark';b.textContent=d?'☀':'☾';b.setAttribute('aria-pressed',String(d));b.setAttribute('aria-label',d?'Switch to light':'Switch to dark');}b.addEventListener('click',function(){var d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('brightness-theme',d);}catch(e){}sync();});sync();})();</script></body>
 </html>
 
