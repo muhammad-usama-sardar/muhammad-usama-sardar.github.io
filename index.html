@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-rJNLfQ3O3v9C6l7RqGxjEJP5Vd9h9EPtTmNKWu45bV4=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-0n2Qm1sGGSNLcjOxRyukgnmzn8a1ttIinbhIP2ew3/w=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-94pvdTH5rJLjJ6t4KXxq0jN7mZbpnodwWjWiE3f7HFg=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-0n2Qm1sGGSNLcjOxRyukgnmzn8a1ttIinbhIP2ew3/w=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
 html[data-theme="dark"]{color-scheme:dark}
@@ -4227,7 +4227,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "CVE-2026-151949",
         type: "CVE",
-        published: "2026-12-15",
+        published: "2026-12-26",
         title: "tpm-enacttrust: malformed input causes DOS",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
@@ -4243,6 +4243,27 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-151949" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-q46g-34w4-vhmp" }
+        ]
+      },
+      {
+        id: "EUVD-2026-167289",
+        type: "EUVD",
+        published: "2026-12-26",
+        title: "tpm-enacttrust: malformed input causes DOS",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-151949.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["26.12.2026 — ENISA published EUVD-2026-167289"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-167289" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-151949" }
         ]
       },
       {
@@ -4269,7 +4290,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "CVE-2026-152000",
         type: "CVE",
-        published: "2026-12-15",
+        published: "2026-12-26",
         title: "RIOT scheme trust anchor can be bypassed",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
@@ -4285,6 +4306,27 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152000" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-jj9v-7353-35cv" }
+        ]
+      },
+      {
+        id: "EUVD-2026-167336",
+        type: "EUVD",
+        published: "2026-12-26",
+        title: "RIOT scheme trust anchor can be bypassed",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar; independently by XOR",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-152000.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["26.12.2026 — ENISA published EUVD-2026-167336"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-167336" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152000" }
         ]
       },
       {
@@ -4353,7 +4395,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "CVE-2026-152002",
         type: "CVE",
-        published: "2026-12-15",
+        published: "2026-12-26",
         title: "KV Store might log senstive values ",
         product: "Veraison Services (veraison/services)",
         cvss: 5.5,
@@ -4369,6 +4411,27 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152002" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-ccfw-q8vr-cww3" }
+        ]
+      },
+      {
+        id: "EUVD-2026-167388",
+        type: "EUVD",
+        published: "2026-12-26",
+        title: "KV Store might log senstive values ",
+        product: "Veraison Services (veraison/services)",
+        cvss: 5.5,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-152002.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["26.12.2026 — ENISA published EUVD-2026-167388"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-167388" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152002" }
         ]
       },
       {
@@ -4415,7 +4478,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "CVE-2026-152003",
         type: "CVE",
-        published: "2026-12-15",
+        published: "2026-12-26",
         title: "Management API returned internal errors",
         product: "Veraison Services (veraison/services)",
         cvss: 4.3,
@@ -4431,6 +4494,27 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152003" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-cxxj-pvvx-6xcv" }
+        ]
+      },
+      {
+        id: "EUVD-2026-167390",
+        type: "EUVD",
+        published: "2026-12-26",
+        title: "Management API returned internal errors",
+        product: "Veraison Services (veraison/services)",
+        cvss: 4.3,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Songbo Bu, Chengxin Huang, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-152003.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["26.12.2026 — ENISA published EUVD-2026-167390"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-167390" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152003" }
         ]
       },
       {
@@ -4457,7 +4541,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "CVE-2026-152004",
         type: "CVE",
-        published: "2026-12-15",
+        published: "2026-12-26",
         title: "CoRIM certificate validation in provisioning API included system CA certificates",
         product: "Veraison Services (veraison/services)",
         cvss: 6.5,
@@ -4473,6 +4557,27 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152004" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-pv6g-4385-q8c8" }
+        ]
+      },
+      {
+        id: "EUVD-2026-167392",
+        type: "EUVD",
+        published: "2026-12-26",
+        title: "CoRIM certificate validation in provisioning API included system CA certificates",
+        product: "Veraison Services (veraison/services)",
+        cvss: 6.5,
+        severityOverride: "Medium",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-152004.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["26.12.2026 — ENISA published EUVD-2026-167392"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-167392" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152004" }
         ]
       },
       {
