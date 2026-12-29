@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-94pvdTH5rJLjJ6t4KXxq0jN7mZbpnodwWjWiE3f7HFg=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-0n2Qm1sGGSNLcjOxRyukgnmzn8a1ttIinbhIP2ew3/w=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-QyO/K1m1nLBRApeEUPBQipCNRaWAphLUduThkebbJzs=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-0n2Qm1sGGSNLcjOxRyukgnmzn8a1ttIinbhIP2ew3/w=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
 html[data-theme="dark"]{color-scheme:dark}
@@ -1761,7 +1761,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
             class="text-blue-800 font-semibold border-b-2 border-brand-red">
             EarlyAttestationTschüss (EAT)
             </a>
-            shows that early (intra-handshake) attestation adds complexity while failing to achieve application-traffic binding (G3) without additional assumptions, enabling relay, diversion, and misbinding attacks. Separation via post-handshake attestation (such as <span class="font-mono">draft-fossati-seat-expat</span>) is recommended.
+            shows that early (intra-handshake) attestation adds complexity while failing to achieve application-traffic binding (G3) without additional assumptions, enabling relay, diversion, and misbinding attacks. Binding via post-handshake attestation (such as <span class="font-mono">draft-ietf-seat-expat</span>) is recommended.
           </p>
         </div>
       </div>
@@ -2137,7 +2137,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
             <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-600">Key Takeaway</h4>
             <p class="leading-relaxed">
-              Formal analysis in ProVerif across <em>Intra-handshake.fail</em>, <em>ID-Crisis</em>, <em>EarlyAttestationBleed</em>, and <em>EarlyAttestationTschüss (EAT)</em> shows that early (intra-handshake) attestation adds complexity while failing to achieve application-traffic binding (G3) without additional assumptions, enabling relay, diversion, and misbinding attacks. Separation via post-handshake attestation (such as <span class="font-mono">draft-fossati-seat-expat</span>) is recommended.
+              Formal analysis in ProVerif across <em>Intra-handshake.fail</em>, <em>ID-Crisis</em>, <em>EarlyAttestationBleed</em>, and <em>EarlyAttestationTschüss (EAT)</em> shows that early (intra-handshake) attestation adds complexity while failing to achieve application-traffic binding (G3) without additional assumptions, enabling relay, diversion, and misbinding attacks. Binding via post-handshake attestation (such as <span class="font-mono">draft-ietf-seat-expat</span>) is recommended.
             </p>
           </div>
 
@@ -2247,7 +2247,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         finders: "Muhammad Usama Sardar, Viacheslav Dubeyko, and Jean-Marie Jacquet",
         research: "Intra-handshake.fail (ESORICS 2026) & draft-intra-handshake-fail",
         description: "Formal analysis and disclosure demonstrating relay attacks against intra-handshake attestation where ephemeral TLS keys or unauthenticated binding allow relaying attestation evidence across connections.",
-        remediation: "Move away from intra-handshake attestation to post-handshake attestation (such as draft-fossati-seat-expat) and ensure strong session/channel binding.",
+        remediation: "Move away from intra-handshake attestation to post-handshake attestation (such as draft-ietf-seat-expat) and ensure strong session/channel binding.",
         timeline: [
           "07.10.2025 — Initial responsible disclosure to vendor",
           "23.03.2026 — Cocos AI published GHSA-vfgg-mvxx-mgg7",
