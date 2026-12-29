@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-LBdDpD3lauzlLP0t55y29j9sZoFAHUQor5pXwru9Vj8=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-0n2Qm1sGGSNLcjOxRyukgnmzn8a1ttIinbhIP2ew3/w=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-OVBP2Z9+uRhXqRnRQodf/yd4u8S0XDb0PZeL7v4dG+M=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-0n2Qm1sGGSNLcjOxRyukgnmzn8a1ttIinbhIP2ew3/w=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
 html[data-theme="dark"]{color-scheme:dark}
@@ -3421,7 +3421,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         severityOverride: "Critical",
         vector: "AVD (EarlyAttestationTschüss)",
         affectedVersions: "Contrast <= 1.28.1",
-        patchedVersion: "See GitHub Advisory",
+        patchedVersion: "Unpatched",
         finders: "Muhammad Usama Sardar and Songbo Bu",
         research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
         description: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake. Attackers who extract an enclave's TLS private key via side-channel or TEE flaws can reuse evidence to impersonate the attested workload to relying parties.",
