@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-QyO/K1m1nLBRApeEUPBQipCNRaWAphLUduThkebbJzs=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-0n2Qm1sGGSNLcjOxRyukgnmzn8a1ttIinbhIP2ew3/w=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-OVBP2Z9+uRhXqRnRQodf/yd4u8S0XDb0PZeL7v4dG+M=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-/UM4bRU7/4cmFyqnvy35jFBOYPFl0TLBHb/WPXf8+7Y=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
 html[data-theme="dark"]{color-scheme:dark}
@@ -13,6 +13,10 @@ html[data-theme="dark"] .bg-white{background:#1e293b!important}
 html[data-theme="dark"] .bg-slate-50{background:#162032!important}
 html[data-theme="dark"] .bg-slate-100{background:#1e293b!important}
 html[data-theme="dark"] .bg-slate-200{background:#334155!important}
+html[data-theme="dark"] .bg-slate-50\/60,html[data-theme="dark"] .bg-slate-50\/70,html[data-theme="dark"] .bg-slate-50\/90{background:#162032!important}
+html[data-theme="dark"] .bg-slate-200\/80{background:#334155!important}
+html[data-theme="dark"] .bg-blue-50\/50{background:#172554!important}
+html[data-theme="dark"] .border-slate-200\/80{border-color:#334155!important}
 html[data-theme="dark"] .text-slate-900,html[data-theme="dark"] .text-slate-800{color:#f1f5f9!important}
 html[data-theme="dark"] .text-slate-700,html[data-theme="dark"] .text-slate-600{color:#cbd5e1!important}
 html[data-theme="dark"] .text-slate-500,html[data-theme="dark"] .text-slate-400{color:#94a3b8!important}
@@ -1940,6 +1944,30 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
             Other <span class="ml-1 opacity-75" id="paper-count-Other">…</span>
           </button>
         </div>
+        <div class="flex flex-wrap items-center gap-2" id="vendorPills">
+          <span class="text-xs font-medium text-slate-500 mr-1">Vendor:</span>
+          <button type="button" data-vendor="ALL" aria-pressed="true" class="vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white">
+            All <span class="ml-1 opacity-80" id="vendor-count-ALL">…</span>
+          </button>
+          <button type="button" data-vendor="Privasys" aria-pressed="false" class="vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Privasys <span class="ml-1 opacity-75" id="vendor-count-Privasys">…</span>
+          </button>
+          <button type="button" data-vendor="Edgeless Systems" aria-pressed="false" class="vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Edgeless Systems <span class="ml-1 opacity-75" id="vendor-count-Edgeless-Systems">…</span>
+          </button>
+          <button type="button" data-vendor="Veraison" aria-pressed="false" class="vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Veraison <span class="ml-1 opacity-75" id="vendor-count-Veraison">…</span>
+          </button>
+          <button type="button" data-vendor="Ultraviolet" aria-pressed="false" class="vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Ultraviolet (Cocos AI) <span class="ml-1 opacity-75" id="vendor-count-Ultraviolet">…</span>
+          </button>
+          <button type="button" data-vendor="CCC Attestation SIG" aria-pressed="false" class="vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            CCC Attestation SIG <span class="ml-1 opacity-75" id="vendor-count-CCC-Attestation-SIG">…</span>
+          </button>
+          <button type="button" data-vendor="Other" aria-pressed="false" class="vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
+            Other <span class="ml-1 opacity-75" id="vendor-count-Other">…</span>
+          </button>
+        </div>
       </div>
     </section>
 
@@ -1969,7 +1997,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         </svg>
         <h3 class="text-sm font-semibold text-slate-900">No matching vulnerabilities found</h3>
         <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">
-          Try clearing your search terms, or your type, severity, root-cause, paper, or CVSS score filters.
+          Try clearing your search terms, or your type, severity, root-cause, paper, vendor, or CVSS score filters.
         </p>
         <button data-action="reset-filters" class="mt-4 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
           Reset all filters
@@ -3397,7 +3425,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         severityOverride: "Critical",
         vector: "AVD (EarlyAttestationTschüss)",
         affectedVersions: "Contrast <= 1.28.1",
-        patchedVersion: "See GitHub Advisory",
+        patchedVersion: "Unpatched",
         finders: "Muhammad Usama Sardar and Songbo Bu",
         research: "EarlyAttestationTschüss (EAT) & draft-intra-handshake-fail",
         description: "Edgeless Systems Contrast through 1.28.1 contains an attestation binding weakness in attested TLS that binds evidence to the TLS public key but not the handshake. Attackers who extract an enclave's TLS private key via side-channel or TEE flaws can reuse evidence to impersonate the attested workload to relying parties.",
@@ -4936,6 +4964,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       severity: "ALL",
       rootCause: "ALL",
       paper: "ALL",
+      vendor: "ALL",
       scoreBucket: null,
       sortBy: "date-desc"
     };
@@ -5048,6 +5077,30 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
     }
 
     /**
+     * Vendor buckets, derived from the product field so no record needs a
+     * second copy of the data.  Cocos AI is developed by Ultraviolet.
+     */
+    const VENDOR_HINTS = Object.freeze({
+      ALL: "All vendors and projects",
+      Privasys: "Privasys (enclave-os, ra-tls, rustls and Go libraries)",
+      "Edgeless Systems": "Edgeless Systems Contrast",
+      Veraison: "Veraison Services",
+      Ultraviolet: "Ultraviolet Cocos AI",
+      "CCC Attestation SIG": "CCC Attestation SIG (attested-tls-poc)",
+      Other: "Any other vendor or project"
+    });
+
+    function getVendor(item) {
+      const product = String((item && item.product) || "").toLowerCase();
+      if (product.includes("privasys")) return "Privasys";
+      if (product.includes("edgeless")) return "Edgeless Systems";
+      if (product.includes("veraison")) return "Veraison";
+      if (product.includes("cocos") || product.includes("ultraviolet")) return "Ultraviolet";
+      if (product.includes("ccc attestation")) return "CCC Attestation SIG";
+      return "Other";
+    }
+
+    /**
      * Map numeric CVSS score (0.0 - 10.0) into one of the 10 interval buckets:
      * 0: [0.0, 1.0), 1: [1.0, 2.0), ..., 8: [8.0, 9.0), 9: [9.0, 10.0]
      */
@@ -5136,6 +5189,10 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         }
 
         if (state.paper !== "ALL" && getPaper(item) !== state.paper) {
+          return false;
+        }
+
+        if (state.vendor !== "ALL" && getVendor(item) !== state.vendor) {
           return false;
         }
 
@@ -5276,6 +5333,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       const sevCounts = { ALL: vulnerabilities.length, Critical: 0, High: 0, Medium: 0, Low: 0 };
       const rootCounts = { ALL: vulnerabilities.length, Relay: 0, Diversion: 0, Misbinding: 0, Other: 0 };
       const paperCounts = { ALL: vulnerabilities.length, EarlyAttestationBleed: 0, "EarlyAttestationTschüss": 0, "Intra-handshake.fail": 0, Other: 0 };
+      const vendorCounts = { ALL: vulnerabilities.length, Privasys: 0, "Edgeless Systems": 0, Veraison: 0, Ultraviolet: 0, "CCC Attestation SIG": 0, Other: 0 };
 
       vulnerabilities.forEach((v) => {
         const t = getAdvisoryType(v);
@@ -5286,6 +5344,8 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         if (rootCounts[rc] !== undefined) rootCounts[rc]++;
         const paper = getPaper(v);
         if (paperCounts[paper] !== undefined) paperCounts[paper]++;
+        const vendor = getVendor(v);
+        if (vendorCounts[vendor] !== undefined) vendorCounts[vendor]++;
       });
 
       Object.keys(typeCounts).forEach((key) => {
@@ -5355,6 +5415,25 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         } else {
           btn.className =
             "paper-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
+        }
+      });
+
+      Object.keys(vendorCounts).forEach((key) => {
+        const el = document.getElementById(`vendor-count-${key.replace(/ /g, "-")}`);
+        if (el) el.textContent = `(${vendorCounts[key]})`;
+      });
+
+      document.querySelectorAll(".vendor-pill").forEach((btn) => {
+        const vendor = btn.getAttribute("data-vendor");
+        const active = vendor === state.vendor;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.title = VENDOR_HINTS[vendor] || "";
+        if (active) {
+          btn.className =
+            "vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-900 text-white shadow-2xs";
+        } else {
+          btn.className =
+            "vendor-pill px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200";
         }
       });
     }
@@ -5483,6 +5562,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         severity: "ALL",
         rootCause: "ALL",
         paper: "ALL",
+        vendor: "ALL",
         scoreBucket: null,
         sortBy: "date-desc"
       };
@@ -5711,6 +5791,13 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       document.querySelectorAll(".paper-pill").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.paper = btn.getAttribute("data-paper");
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".vendor-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.vendor = btn.getAttribute("data-vendor");
           renderAll();
         });
       });
