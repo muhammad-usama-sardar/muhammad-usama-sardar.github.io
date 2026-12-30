@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-OVBP2Z9+uRhXqRnRQodf/yd4u8S0XDb0PZeL7v4dG+M=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-/UM4bRU7/4cmFyqnvy35jFBOYPFl0TLBHb/WPXf8+7Y=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-BVuZLRXRxibPkmxArNc2/QiyndLeUp90pWwPi6QIvMI=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-/UM4bRU7/4cmFyqnvy35jFBOYPFl0TLBHb/WPXf8+7Y=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
 html[data-theme="dark"]{color-scheme:dark}
@@ -1816,6 +1816,47 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         <span class="text-slate-700 font-medium" id="scoreFilterText"></span>
         <button data-action="clear-score" class="text-brand-red hover:underline font-medium cursor-pointer">
           Clear score filter
+        </button>
+      </div>
+    </section>
+
+    <!-- Vulnerabilities by Vendor Interactive Visualization -->
+    <section class="mb-8 bg-slate-50/70 border border-slate-200 rounded-xl p-5 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div>
+          <h2 class="text-sm font-semibold text-slate-900 uppercase tracking-wider">
+            Vulnerabilities by Vendor
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">
+            Sorted from highest to lowest advisory count. Click any vendor bar to filter the table, or click again to clear.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-rose-600"></span> Critical
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-orange-500"></span> High
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-amber-400"></span> Medium
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-xs bg-emerald-500"></span> Low
+          </span>
+        </div>
+      </div>
+
+      <!-- Horizontal Stacked Bar Chart -->
+      <div id="vendorChart" class="space-y-2.5">
+        <!-- Bars rendered dynamically by JS -->
+      </div>
+
+      <!-- Active Vendor Indicator -->
+      <div id="vendorFilterBanner" class="hidden mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+        <span class="text-slate-700 font-medium" id="vendorFilterText"></span>
+        <button data-action="clear-vendor" class="text-brand-red hover:underline font-medium cursor-pointer">
+          Clear vendor filter
         </button>
       </div>
     </section>
@@ -5325,6 +5366,123 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       }
     }
 
+
+    const VENDOR_ORDER = Object.freeze([
+      "Privasys",
+      "Edgeless Systems",
+      "Veraison",
+      "Ultraviolet",
+      "CCC Attestation SIG",
+      "Other"
+    ]);
+
+    function toggleVendorFilter(vendor) {
+      state.vendor = state.vendor === vendor ? "ALL" : vendor;
+      renderAll();
+    }
+
+    function clearVendorFilter() {
+      state.vendor = "ALL";
+      renderAll();
+    }
+
+    /**
+     * Render interactive horizontal stacked bar chart sorted by total
+     * vulnerabilities per vendor (highest to lowest).
+     */
+    function renderVendorChart() {
+      const container = document.getElementById("vendorChart");
+      const banner = document.getElementById("vendorFilterBanner");
+      const bannerText = document.getElementById("vendorFilterText");
+      if (!container) return;
+
+      // Cross-filter using all active filters except vendor itself
+      const currentVendor = state.vendor;
+      state.vendor = "ALL";
+      const dataset = getFilteredVulnerabilities();
+      state.vendor = currentVendor;
+
+      const statsByVendor = VENDOR_ORDER.map((vendor) => {
+        const counts = { Critical: 0, High: 0, Medium: 0, Low: 0, total: 0 };
+        dataset.forEach((item) => {
+          if (getVendor(item) !== vendor) return;
+          const sev = getSeverityLabel(item);
+          if (counts[sev] !== undefined) counts[sev]++;
+          counts.total++;
+        });
+        return { vendor, ...counts };
+      });
+
+      // Sort descending by total count, then alphabetically on ties
+      statsByVendor.sort((a, b) => b.total - a.total || a.vendor.localeCompare(b.vendor));
+
+      const maxTotal = Math.max(...statsByVendor.map((s) => s.total), 1);
+      container.replaceChildren();
+
+      statsByVendor.forEach((row) => {
+        const isSelected = state.vendor === row.vendor;
+        const isDimmed = state.vendor !== "ALL" && !isSelected;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => toggleVendorFilter(row.vendor);
+        btn.title = `${row.vendor}: ${row.total} (${row.Critical} Critical, ${row.High} High, ${row.Medium} Medium, ${row.Low} Low)`;
+        btn.className = "w-full flex items-center gap-3 group focus:outline-none cursor-pointer transition-opacity";
+        btn.style.opacity = isDimmed ? "0.35" : "1";
+
+        const label = document.createElement("span");
+        label.textContent = row.vendor === "Ultraviolet" ? "Ultraviolet (Cocos AI)" : row.vendor;
+        label.className = `w-36 text-left text-xs transition-colors ${
+          isSelected
+            ? "font-bold text-slate-900"
+            : "font-medium text-slate-700 group-hover:text-brand-red"
+        }`;
+        label.style.flexShrink = "0";
+        label.style.overflow = "hidden";
+        label.style.textOverflow = "ellipsis";
+        label.style.whiteSpace = "nowrap";
+
+        const track = document.createElement("div");
+        track.className = `flex-grow h-5 bg-slate-200/80 rounded-sm overflow-hidden flex ${
+          isSelected ? "ring-2 ring-slate-900" : ""
+        }`;
+
+        const segments = [
+          { key: "Critical", cls: "bg-rose-600" },
+          { key: "High", cls: "bg-orange-500" },
+          { key: "Medium", cls: "bg-amber-400" },
+          { key: "Low", cls: "bg-emerald-500" }
+        ];
+
+        segments.forEach(({ key, cls }) => {
+          const val = row[key];
+          if (val <= 0) return;
+          const seg = document.createElement("div");
+          seg.style.width = `${(val / maxTotal) * 100}%`;
+          seg.className = `${cls} h-full transition-all duration-200`;
+          track.appendChild(seg);
+        });
+
+        const count = document.createElement("span");
+        count.textContent = row.total;
+        count.className = `text-right font-mono text-xs ${
+          row.total > 0 ? "text-slate-700 font-semibold" : "text-slate-400"
+        }`;
+        count.style.width = "2rem";
+        count.style.flexShrink = "0";
+
+        btn.append(label, track, count);
+        container.appendChild(btn);
+      });
+
+      if (state.vendor !== "ALL") {
+        banner.classList.remove("hidden");
+        bannerText.textContent = `Filtered by vendor: ${state.vendor}`;
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
     /**
      * Update type and severity pill counters and active styling
      */
@@ -5535,6 +5693,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
     function renderAll() {
       renderFilterPills();
       renderCvssChart();
+      renderVendorChart();
       renderTable();
     }
 
@@ -5744,6 +5903,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
           case "nav-toast": switchNavToast(actionElement.dataset.actionValue || ""); break;
           case "open-eat": openEatModal(); break;
           case "clear-score": clearScoreBucket(); break;
+          case "clear-vendor": clearVendorFilter(); break;
           case "clear-search": clearSearch(); break;
           case "reset-filters": resetAllFilters(); break;
           case "close-advisory": closeAdvisoryModal(); break;
