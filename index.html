@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-BVuZLRXRxibPkmxArNc2/QiyndLeUp90pWwPi6QIvMI=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-/UM4bRU7/4cmFyqnvy35jFBOYPFl0TLBHb/WPXf8+7Y=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-2X+6ohVBjfOJmEgYA3tjnuVv/QIZ/66jSobssTr0dCc=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-/UM4bRU7/4cmFyqnvy35jFBOYPFl0TLBHb/WPXf8+7Y=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
 html[data-theme="dark"]{color-scheme:dark}
@@ -4422,7 +4422,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "CVE-2026-152001",
         type: "CVE",
-        published: "2026-12-15",
+        published: "2026-12-28",
         title: "Unbounded evidence size might cause memory-exhaustion DoS",
         product: "Veraison Services (veraison/services)",
         cvss: 7.5,
@@ -4438,6 +4438,27 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152001" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" }
+        ]
+      },
+      {
+        id: "EUVD-2026-168896",
+        type: "EUVD",
+        published: "2026-12-28",
+        title: "Unbounded evidence size might cause memory-exhaustion DoS",
+        product: "Veraison Services (veraison/services)",
+        cvss: 7.5,
+        severityOverride: "High",
+        vector: "ENISA EUVD (draft-intra-handshake-fail)",
+        affectedVersions: "Veraison Services",
+        patchedVersion: "See advisory",
+        finders: "Chengxin Huang, Songbo Bu, and Muhammad Usama Sardar",
+        research: "draft-intra-handshake-fail",
+        description: "ENISA EUVD entry corresponding to CVE-2026-152001.",
+        remediation: "Apply Veraison Services fix.",
+        timeline: ["28.12.2026 — ENISA published EUVD-2026-168896"],
+        links: [
+          { label: "ENISA EUVD", url: "https://euvd.enisa.europa.eu/enisa/EUVD-2026-168896" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152001" }
         ]
       },
       {
