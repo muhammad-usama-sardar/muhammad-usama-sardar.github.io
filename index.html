@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-2X+6ohVBjfOJmEgYA3tjnuVv/QIZ/66jSobssTr0dCc=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-/UM4bRU7/4cmFyqnvy35jFBOYPFl0TLBHb/WPXf8+7Y=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-aGbeqnKAwoYEj7ix1+PLkJyBwCVbVc4MY6UJwjAoSFI=' 'sha256-HUf1AFk9HGeE4Kaoy4hbYiLMZ6yx1vip4toGoEP3k8Q=' 'sha256-03HMVjJ/bDFNV/5/JB12veYJcRS7jxBShoyJoA5lWqs='; script-src-attr 'none'; style-src 'sha256-/UM4bRU7/4cmFyqnvy35jFBOYPFl0TLBHb/WPXf8+7Y=' 'sha256-WZKm9zcGd3V0yzaPR9qgxbVjWL7HIZVrfq+xDSfIM0Y=' 'sha256-qbaOte04AIsDtyen/LYadm+JJpztQLhA5GgyNuynTUc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'none'; worker-src 'none'" />
   <title>Vulnerabilities | Security Research &amp; Advisories</title>
   <script>(function(){try{var t=localStorage.getItem('brightness-theme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme='light';}})();</script><style>
 html[data-theme="dark"]{color-scheme:dark}
@@ -1914,7 +1914,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
             All IDs <span class="ml-1 opacity-80" id="type-count-ALL">…</span>
           </button>
           <button data-type="CVE" class="type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
-            CVE <span class="ml-1 opacity-75" id="type-count-CVE">…</span>
+            CVE (incl. aliases) <span class="ml-1 opacity-75" id="type-count-CVE">…</span>
           </button>
           <button data-type="GHSA" class="type-pill px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer bg-slate-100 text-slate-700 hover:bg-slate-200">
             GHSA <span class="ml-1 opacity-75" id="type-count-GHSA">…</span>
@@ -4434,7 +4434,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         research: "draft-intra-handshake-fail",
         description: "High-severity GitHub Security Advisory (CVSS 7.5) in Veraison Services.",
         remediation: "Apply Veraison Services fix.",
-        timeline: ["10.2026 — Published GHSA-9rfg-55gm-hwvw"],
+        timeline: ["10.2026 — Published GHSA-9rfg-55gm-hwvw", "28.12.2026 — Published CVE-2026-152001"],
         links: [
           { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-152001" },
           { label: "GitHub Advisory", url: "https://github.com/veraison/services/security/advisories/GHSA-9rfg-55gm-hwvw" }
@@ -4913,6 +4913,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "GHSA-w4p9-c7h8-jvgr",
         type: "GHSA",
+        aliases: ["CVE-2026-116197"],
         published: "2026-10-08",
         title: "Non-deterministic registry configuration selection between domain and wildcard (CVE-2026-116197)",
         product: "Edgeless Systems Contrast",
@@ -4927,12 +4928,14 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         remediation: "Upgrade to Contrast 1.25.0 or later; workaround: replace the wildcard entry with concrete entries.",
         timeline: ["08.10.2026 — Edgeless Systems published GHSA-w4p9-c7h8-jvgr"],
         links: [
-          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-w4p9-c7h8-jvgr" }
+          { label: "GitHub Advisory", url: "https://github.com/edgelesssys/contrast/security/advisories/GHSA-w4p9-c7h8-jvgr" },
+          { label: "CVE.org", url: "https://www.cve.org/CVERecord?id=CVE-2026-116197" }
         ]
       },
       {
         id: "GHSA-9hr2-pqx6-wgh3",
         type: "GHSA",
+        aliases: ["CVE-2026-98432"],
         published: "2026-11-06",
         title: "Guest kernel use-after-free in IPv4 TCP connection setup (CVE-2026-98432)",
         product: "Edgeless Systems Contrast",
@@ -4954,6 +4957,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       {
         id: "GHSA-7p6m-2ccv-jv97",
         type: "GHSA",
+        aliases: ["CVE-2026-145606"],
         published: "2026-11-20",
         title: "Guest mounts and activates partitions the host appends to the root disk (CVE-2026-145606)",
         product: "Edgeless Systems Contrast",
@@ -5041,6 +5045,14 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       if (id.startsWith("GHSA-")) return "GHSA";
       if (id.startsWith("EUVD-")) return "EUVD";
       return "CVE";
+    }
+
+    // Alias-only rows remain one advisory record. Prefer a dedicated CVE
+    // row when present, and keep the original advisory type and CVSS score.
+    function matchesAdvisoryType(item, type) {
+      if (type === "ALL" || getAdvisoryType(item) === type) return true;
+      return type === "CVE" && (item.aliases || []).some((id) =>
+        id.startsWith("CVE-") && !vulnerabilities.some((other) => getAdvisoryId(other) === id));
     }
 
     /**
@@ -5238,7 +5250,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
         const advType = getAdvisoryType(item);
         const sev = getSeverityLabel(item);
 
-        if (state.type !== "ALL" && advType !== state.type) {
+        if (!matchesAdvisoryType(item, state.type)) {
           return false;
         }
 
@@ -5265,7 +5277,7 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
 
         if (query) {
           const idStr = getAdvisoryId(item);
-          const haystack = `${idStr} ${advType} ${item.title || ""} ${item.product || ""} ${item.finders || ""} ${item.research || ""} ${getPaper(item)} ${item.description || ""}`.toLowerCase();
+          const haystack = `${idStr} ${advType} ${(item.aliases || []).join(" ")} ${item.title || ""} ${item.product || ""} ${item.finders || ""} ${item.research || ""} ${getPaper(item)} ${item.description || ""}`.toLowerCase();
           if (!haystack.includes(query)) return false;
         }
 
@@ -5515,8 +5527,9 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       const vendorCounts = { ALL: vulnerabilities.length, Privasys: 0, "Edgeless Systems": 0, Veraison: 0, Ultraviolet: 0, "CCC Attestation SIG": 0, Other: 0 };
 
       vulnerabilities.forEach((v) => {
-        const t = getAdvisoryType(v);
-        if (typeCounts[t] !== undefined) typeCounts[t]++;
+        for (const t of ["CVE", "GHSA", "EUVD"]) {
+          if (matchesAdvisoryType(v, t)) typeCounts[t]++;
+        }
         const sev = getSeverityLabel(v);
         if (sevCounts[sev] !== undefined) sevCounts[sev]++;
         const rc = getRootCause(v);
@@ -5789,7 +5802,8 @@ html[data-theme="dark"] .opacity-75,html[data-theme="dark"] .opacity-80{opacity:
       document.getElementById("modalProduct").textContent = item.product;
       document.getElementById("modalResearch").textContent = item.research || "draft-intra-handshake-fail";
       document.getElementById("modalFinders").textContent = item.finders || "See draft-intra-handshake-fail";
-      document.getElementById("modalVector").textContent = item.vector || "CVSS (draft-intra-handshake-fail)";
+      document.getElementById("modalVector").textContent = (item.vector || "CVSS (draft-intra-handshake-fail)")
+        + ((item.aliases || []).length ? ` — ${advType} advisory score; linked CVE records may have different scores (${item.aliases.join(", ")}).` : "");
       document.getElementById("modalAffectedVersions").textContent = item.affectedVersions || "See advisory";
 
       const officialRecordPanel = document.getElementById("modalOfficialRecord");
